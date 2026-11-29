@@ -10,4 +10,4 @@ MCP tool `leitvia-get-page-outline`, REST GET. Annotations: readonly true, destr
 |---|---|---|---|
 | `post` | integer, min `1` | yes | Post ID. |
 
-Output: `id` integer; `type` string; `hash` string; `title` string; `status` string; `template` string; `kind` string; `blocks` array of object { text_truncated, text_length, text_hash, image }; `shortcodes` array of object { name, block }.
+Output: `id` integer; `type` string; `hash` string; `title` string; `status` string; `template` string; `kind` string; `featured_image_place` string; `blocks` array of object { text_truncated, text_length, text_hash, image }; `shortcodes` array of object { name, block }.

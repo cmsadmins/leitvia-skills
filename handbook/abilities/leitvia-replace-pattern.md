@@ -11,7 +11,7 @@ MCP tool `leitvia-replace-pattern`, REST POST. Annotations: readonly false, dest
 | `post` | integer, min `1` | yes | Post ID from leitvia/list-content. |
 | `block` | string, min length `1`, max length `200` |  | Block ID or path ID of a top-level section from the outline. |
 | `pattern` | string, min length `1` |  | Pattern slug such as leitvia/cta-split, or block:\<ID> for a Lab pattern, that replaces the section given by block. |
-| `edits` | array of object { block\*, text, link_text, url, add_link, emphasis, strike, mark, replace_text, caption, anchor, bind, table, columns, image, video, remove, repeat, move, position, insert, attributes }, max items `250` |  |  |
+| `edits` | array of object { block\*, text, link_text, url, add_link, unlink, emphasis, strike, nowrap, mark, replace_text, caption, anchor, bind, table, columns, image, video, remove, repeat, move, position, insert, replace, attributes }, max items `250` |  |  |
 | `carry` | boolean |  | With pattern: whether texts and button links of the old section move over before the edits; true by default. |
 | `base_hash` | string | yes | Hash of the target as last read; empty for a new object. |
 | `package` | string, max length `64` |  | Key of the task: a write with a key always goes into the change package of that key, even where the autonomy would allow it live, and operations with the same key share that package. |

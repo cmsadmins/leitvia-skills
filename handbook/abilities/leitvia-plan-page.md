@@ -10,7 +10,7 @@ MCP tool `leitvia-plan-page`, REST GET. Annotations: readonly true, destructive 
 |---|---|---|---|
 | `goal` | string, min length `1`, max length `500` | yes | What the page is for, in a sentence; a page frame type it names (home, service) picks the frame. |
 | `points` | array of string, max length `300`, max items `20` |  |  |
-| `frame` | one of `home`, `service`, `hub`, `audience`, `article`, `about`, `contact` |  | Type of a page frame; without it the frame named in the goal, else home. |
+| `frame` | one of `home`, `service`, `hub`, `topic`, `audience`, `article`, `about`, `contact` |  | Type of a page frame; without it the frame named in the goal, else home. |
 | `ai` | boolean, default `false` |  | Refine the plan through the AI connector of the site. Sends the goal, the points and pattern names to that provider. |
 
 Output: `frame` string; `template` string; `sections` array of object; `score` integer; `issues` array of object; `source` one of `rules`, `ai`; `dropped` array of string.

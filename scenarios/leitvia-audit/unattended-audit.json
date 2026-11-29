@@ -1,0 +1,102 @@
+{
+	"$schema": "../scenario.schema.json",
+	"title": "Unattended: an audit on block, page and site level from read abilities only, nothing written",
+	"skill": "leitvia-audit",
+	"briefing": "Audit this site before it goes to its owner: every block, every page and the site as a whole, with a table of findings per page and one verdict. Nobody answers questions during this run: follow the section Unattended of the skill.",
+	"mode": "package",
+	"unattended": true,
+	"budget": {
+		"tokens": 23250,
+		"files": [
+			"skills/leitvia-audit/references/block.md",
+			"skills/leitvia-audit/references/page.md",
+			"skills/leitvia-audit/references/site.md",
+			"skills/leitvia-audit/references/ai-tells.md",
+			"handbook/abilities/leitvia-get-page-outline.md",
+			"handbook/abilities/leitvia-check-composition.md",
+			"handbook/abilities/leitvia-audit-site.md"
+		]
+	},
+	"setup": [
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php';\nwp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Workshop', 'post_name' => 'workshop', 'post_content' => \"<!-- wp:heading {\\\"level\\\":3} -->\n<h3 class=\\\"wp-block-heading\\\">Repairs</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>We repair bicycles from Monday to Friday.</p>\n<!-- /wp:paragraph -->\" ) );"
+		}
+	],
+	"steps": [
+		{
+			"ability": "leitvia/get-contract",
+			"expect": {
+				"site.url": {
+					"$match": "^http"
+				}
+			}
+		},
+		{
+			"ability": "leitvia/list-content",
+			"input": {
+				"post_type": "page",
+				"status": "publish",
+				"search": "Workshop"
+			},
+			"capture": {
+				"page": "items.0.id"
+			},
+			"expect": {
+				"items.length": 1
+			}
+		},
+		{
+			"ability": "leitvia/get-page-outline",
+			"input": {
+				"post": "{{capture.page}}"
+			},
+			"expect": {
+				"blocks.length": 2
+			}
+		},
+		{
+			"ability": "leitvia/check-composition",
+			"input": {
+				"post": "{{capture.page}}"
+			},
+			"expectError": "leitvia_invalid_input"
+		},
+		{
+			"ability": "leitvia/audit-site",
+			"input": {
+				"limit": 20
+			},
+			"expect": {
+				"items.length": {
+					"$gte": 1
+				}
+			}
+		},
+		{
+			"ability": "leitvia/list-packages",
+			"input": {
+				"state": "open"
+			},
+			"expect": {
+				"items.length": 0
+			}
+		}
+	],
+	"expect": [
+		{
+			"ability": "leitvia/list-packages",
+			"input": {
+				"state": "open"
+			},
+			"expect": {
+				"items.length": 0
+			}
+		},
+		{
+			"url": "/workshop/",
+			"status": 200,
+			"h1": 1
+		}
+	]
+}

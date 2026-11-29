@@ -9,8 +9,9 @@
  * 1920, 1440, 390 and 320 px and checks:
  *
  * - overflow: the page is wider than the window (all widths), with the elements that stick out
- * - squeezed: p and li in main with fewer than 25 characters per line or narrower than 20 ch, headings with fewer than
- *   12 characters per line (1920, 1440); form fields (a p or li holding an input, select or textarea) do not count
+ * - squeezed: p and li in main with fewer than 25 characters per line (20 in a row of four or more columns, which is
+ *   narrow as designed) or narrower than 20 ch, headings with fewer than 12 characters per line (1920, 1440); form
+ *   fields (a p or li holding an input, select or textarea) do not count
  * - axe: WCAG 2.2 A and AA rules of axe-core with reduced motion (1440 and 390)
  * - foreignHosts: requests to other hosts before any consent, after scrolling the page once (lazy images, embeds)
  * - httpErrors, brokenImages, h1 (not exactly one), shortcodes (text such as [vc_row] in the content; a bare
@@ -165,6 +166,17 @@ function layout( { squeeze } ) {
 	if ( squeeze ) {
 		const canvas = document.createElement( 'canvas' ).getContext( '2d' );
 		const block = 'p, div, ul, ol, li, h1, h2, h3, h4, h5, h6, figure, table';
+		// How many boxes stand side by side in the nearest row around the element: the columns of its grid.
+		const columns = ( el ) => {
+			for ( let up = el; up.parentElement && up !== document.body; up = up.parentElement ) {
+				const top = up.getBoundingClientRect().top;
+				const row = [ ...up.parentElement.children ].filter( ( box ) => box.getBoundingClientRect().width && Math.abs( box.getBoundingClientRect().top - top ) < 2 );
+				if ( row.length > 1 ) {
+					return row.length;
+				}
+			}
+			return 1;
+		};
 		for ( const el of document.querySelectorAll( 'main p, main li, main h1, main h2, main h3, main h4, main h5, main h6' ) ) {
 			const text = el.innerText.trim();
 			const r = el.getBoundingClientRect();
@@ -186,7 +198,7 @@ function layout( { squeeze } ) {
 			const perLine = text.replace( /\n/g, '' ).length / Math.max( 1, lineCount - 0.5 );
 			// Headings run large: a display heading has 15 ch in a wide hero and a card title 16 characters per line in a
 			// column of four, both as designed. A heading counts when it breaks after almost every word.
-			const squeezed = /^H\d$/.test( el.tagName ) ? wraps >= 2 && perLine < 12 : ch < 20 || ( wraps >= 2 && perLine < 25 );
+			const squeezed = /^H\d$/.test( el.tagName ) ? wraps >= 2 && perLine < 12 : ch < 20 || ( wraps >= 2 && perLine < ( columns( el ) > 3 ? 20 : 25 ) );
 			if ( squeezed ) {
 				result.squeezed.push( `${ name( el ) } ${ Math.round( r.width ) }px ${ Math.round( ch ) }ch, ${ Math.round( perLine ) } chars per line: ${ text.slice( 0, 50 ).replace( /\s+/g, ' ' ) }` );
 			}
