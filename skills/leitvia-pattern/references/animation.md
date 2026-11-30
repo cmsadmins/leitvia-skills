@@ -16,7 +16,7 @@ Leitvia Studio gives every block two attributes, core blocks included. `leitviaA
 | `blur` | fades in out of an 8 px / 16 px blur | images, a quote |
 | `mask` | an image uncovers itself from its centre, 15 % / 30 % of each side | images, galleries |
 | `stagger` | each direct child as `rise`, each when it comes into view itself; children that come into view together start 100 ms apart up to the sixth. A child with an effect of its own keeps it | cards, columns, icon lists, grids |
-| `parallax` | bound to the scroll position: the background of a cover moves by up to 4 % / 8 % of its height, the line of a timeline (`leitvia/timeline`) draws itself along | `core/cover`, `leitvia/timeline` only |
+| `parallax` | bound to the scroll position: the background of a cover moves by up to 8 % / 14 % of its height, the line of a timeline (`leitvia/timeline`) draws itself along | `core/cover`, `leitvia/timeline` only |
 
 Every reveal runs once, in 800 ms (subtle) or 1200 ms (bold) on a soft curve (GSAP power3.out, bold expo.out). Parallax only runs in browsers with scroll-driven animations; elsewhere the cover and the line stand still. Effects use opacity, transform, clip-path and filter only, so nothing moves the layout.
 

@@ -42,6 +42,7 @@ Details for `leitvia-page`. Read it before you write the edits of step 4.
 - Decorative drawing: `leitvia/content-text-illustration` (beside a text) or `leitvia/content-ornament` (divider), `decorative: true`. Without a drawn motif `leitvia/content-divider`, a fine line in the accent color. Dividers of both kinds together at most twice per page.
 - An ornament of the brand: a flat SVG or transparent PNG (about 8:1, 960 px wide, lines 3:1 against the page background) from `leitvia/add-media`, set with an `image` edit and `decorative: true` on the image of `leitvia/content-ornament`. Never draw one yourself or recolor a file.
 - In another slot a cut-out drawing takes the image style Illustration (no radius, no shadow, at most 20 rem): `leitvia/update-block` with `className` `is-style-illustration` and `scale` `contain`. Add `leitviaAnimation` `none` only when the image carries an effect and `leitvia/list-blocks` lists the attribute for the block.
+- Real screenshots, never mockups: image style `is-style-screen` (browser frame). One screen per feature: `leitvia/content-feature-tabs`.
 
 ## Files to download
 
@@ -57,7 +58,7 @@ Details for `leitvia-page`. Read it before you write the edits of step 4.
 - Where uploads wait in a package, the still has no ID yet: add the image first, then the video with `poster_file` (file name of the image) and the same `package` key.
 - Use `leitvia/content-video` (text width), `leitvia/content-video-wide` (the video is the main content) or `leitvia/content-video-split` (up to 300 characters of text beside it). The transcript holds one list item per scene in the words on screen; without the script of the video, ask. Spoken words need captions: a WebVTT file as `tracks`.
 - The small paragraph below the transcript labels the video or names its source. An AI-generated image or voice always keeps it ("AI-generated content, AI voice"); otherwise `remove: true`.
-- The video block of all three is empty: fill it with a `video` edit, `{"video": {"id": <attachment>, "poster": <image ID>}, "caption": "..."}`, in compose-page or `leitvia/update-block`. It sets `src`, poster, `controls` and `preload` `none`. Never `autoplay` or `loop`. Without `poster` it takes the one the video got in the library. Never write video markup yourself.
+- The video block of all three is empty: fill it with a `video` edit, `{"video": {"id": <attachment>, "poster": <image ID>}, "caption": "..."}`, in compose-page or `leitvia/update-block`. It sets `src`, poster, `controls` and `preload` `none`. Never `autoplay` or `loop`. Exception: a silent real product loop up to 60 s may take `className` `is-style-loop` (muted loop with pause button, no autoplay with reduced motion), transcript as usual.
 - Another video in the same place: the same `video` edit with the new ID; set `tracks` anew when the words changed. A new cut of the same video: `replace` in `leitvia/add-media`.
 - A video without speech still needs its content as text (WCAG 1.2.1) in caption and transcript.
 - Wider than the text: `align` `wide` or `full` on the `core/video` with `leitvia/update-block`, `null` back to the text width. Also on any block whose `supports.align` has it.
