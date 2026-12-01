@@ -24,7 +24,7 @@ Each `SKILL.md` is built like the skills of [WordPress/agent-skills](https://git
 - The theme **Leitvia** and the plugin **Leitvia Studio**, both free on WordPress.org: search for them under **Appearance, Themes, Add New Theme** and **Plugins, Add New Plugin**, or see [Leitvia on WordPress.org](https://wordpress.org/themes/leitvia/) and [Leitvia Studio on WordPress.org](https://wordpress.org/plugins/leitvia-studio/). The zips of every version are also in the releases of [cmsadmins/leitvia](https://github.com/cmsadmins/leitvia/releases) and [cmsadmins/leitvia-studio](https://github.com/cmsadmins/leitvia-studio/releases).
 - For MCP nothing else: Leitvia Studio brings its MCP server. The plugin **MCP Adapter** is not needed; when active, its default server lists the Leitvia abilities too, with the same checks.
 
-With WP-CLI on the server, the bootstrap in [workflows/new-site.md](workflows/new-site.md#bootstrap-the-operator-or-the-runner-before-the-agent) does this step and creates the agent user of step 2. For a test site on your own machine the same section starts WordPress Playground from a blueprint, without a server.
+With WP-CLI on the server, the bootstrap in [workflows/new-site.md](workflows/new-site.md#bootstrap-the-operator-or-the-runner-before-the-agent) does this step and creates the agent user of step 2. For a test site on your own machine the same section starts WordPress Playground from a blueprint, without a server. For a lasting local project with Leitvia Pro, [Start a local project with an AI agent](https://leitvia.com/docs/agents/local-project/) has one prompt for Claude Code or Codex that sets up @wordpress/env, the skills and the MCP connection in an empty folder.
 
 ### Test site with WordPress Playground
 
