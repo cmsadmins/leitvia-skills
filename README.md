@@ -253,7 +253,7 @@ Name the task and the site; the agent picks the skill from its description. Star
 
 Each workflow asks for the mode at the start:
 
-- **package:** every write of the task goes into one change package, whatever the autonomy levels allow. Nothing changes on the site until a person reviews the package in **Leitvia Studio, Agents, tab Inbox** (block diff and preview) and applies it.
+- **package:** every write of the task goes into one change package, whatever the autonomy levels allow. Nothing changes on the site until a person reviews the package in **Leitvia Studio, Inbox** (block diff and preview) and applies it.
 - **direct:** only with a person present; the autonomy levels of the site decide what goes live, and with the default levels new pages, header, footer and navigation stay drafts the person publishes. Legal texts, prices, slugs and organization data still wait in a package for a person. Unattended runs always use mode package.
 
 ## WordPress standards
