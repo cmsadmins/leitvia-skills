@@ -6,7 +6,7 @@
 	"mode": "package",
 	"unattended": true,
 	"budget": {
-		"tokens": 16400,
+		"tokens": 16600,
 		"files": [
 			"skills/leitvia-seo-geo/references/seo.md",
 			"handbook/abilities/leitvia-list-content.md",

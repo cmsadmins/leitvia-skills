@@ -1,5 +1,5 @@
 {
-	"studio": "1.3.67",
+	"studio": "1.3.68",
 	"abilities": [
 		{
 			"name": "leitvia/activate-token-set",
@@ -647,6 +647,70 @@
 						"default": false,
 						"description": "Report what each step would do (new, replace, exists, package, waiting) and the parts it replaces, without writing anything."
 					},
+					"overrides": {
+						"type": "object",
+						"properties": {
+							"look": {
+								"type": "object",
+								"properties": {
+									"variation": {
+										"type": "string",
+										"pattern": "^[a-z0-9-]+$"
+									},
+									"colors": {
+										"type": "string",
+										"pattern": "^[a-z0-9-]+$"
+									},
+									"typography": {
+										"type": "string",
+										"pattern": "^[a-z0-9-]+$"
+									},
+									"heading": {
+										"type": "string",
+										"pattern": "^[a-z0-9-]+$"
+									},
+									"body": {
+										"type": "string",
+										"pattern": "^[a-z0-9-]+$"
+									},
+									"accent": {
+										"type": "string",
+										"pattern": "^#[0-9a-fA-F]{6}$"
+									}
+								},
+								"additionalProperties": false
+							},
+							"templateParts": {
+								"type": "object",
+								"properties": {
+									"header": {
+										"type": "string",
+										"pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+									},
+									"footer": {
+										"type": "string",
+										"pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+									}
+								},
+								"additionalProperties": false
+							},
+							"sections": {
+								"type": "object",
+								"additionalProperties": {
+									"type": "object",
+									"patternProperties": {
+										"^[0-9]+$": {
+											"type": "string",
+											"pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+										}
+									},
+									"additionalProperties": false
+								}
+							}
+						},
+						"additionalProperties": false,
+						"description": "Changes to the recipe for this run. look replaces its style variation: variation, colors and typography as slugs from leitvia/get-contract, heading and body as fonts from leitvia/list-fonts and accent as #rrggbb, all sent to leitvia/set-variation. templateParts names another pattern for header or footer, sections another pattern per page slug of the recipe (as list-recipes names it, before slugs) and section index (from 0), such as {\"home\": {\"0\": \"leitvia/hero-editorial\"}}; the edits of a replaced section are dropped. A pattern must be registered and have the same first category as the one it replaces, else leitvia_override_pattern."
+					},
 					"settle": {
 						"type": "boolean",
 						"default": false,
@@ -1039,7 +1103,7 @@
 											},
 											"replace_text": {
 												"type": "object",
-												"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Not together with text.",
+												"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. So does any other block with markup of its own, such as a classic block (core/freeform, tadv/classic-paragraph) or a table: only its text changes, the markup stays byte for byte and only the new words are checked. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Words also kept in its comment attributes are refused. Not together with text.",
 												"properties": {
 													"find": {
 														"type": "string",
@@ -1224,18 +1288,18 @@
 												"description": "With insert or move only: after (the default) or before the block of the edit, or of move."
 											},
 											"insert": {
-												"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of older content (a paragraph, an image, a classic block, no section of a pattern) the top level is the parent.",
+												"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of a page (a paragraph, an image or a classic block of older content, or a section of a pattern, which stays as it is) the top level is the parent. For steps that replace a block, insert the new one first, check it, then remove the old one.",
 												"type": "object",
 												"properties": {
 													"block": {
 														"type": "string",
 														"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 													},
 													"text": {
 														"type": "string",
 														"maxLength": 5000,
-														"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+														"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 													},
 													"link_text": {
 														"type": "string",
@@ -1299,6 +1363,11 @@
 															"rows"
 														],
 														"additionalProperties": false
+													},
+													"caption": {
+														"type": "string",
+														"maxLength": 1000,
+														"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 													},
 													"attributes": {
 														"type": "object",
@@ -1438,12 +1507,12 @@
 																"block": {
 																	"type": "string",
 																	"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 																},
 																"text": {
 																	"type": "string",
 																	"maxLength": 5000,
-																	"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+																	"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 																},
 																"link_text": {
 																	"type": "string",
@@ -1507,6 +1576,11 @@
 																		"rows"
 																	],
 																	"additionalProperties": false
+																},
+																"caption": {
+																	"type": "string",
+																	"maxLength": 1000,
+																	"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 																},
 																"attributes": {
 																	"type": "object",
@@ -1646,12 +1720,12 @@
 																			"block": {
 																				"type": "string",
 																				"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-																				"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+																				"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 																			},
 																			"text": {
 																				"type": "string",
 																				"maxLength": 5000,
-																				"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+																				"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 																			},
 																			"link_text": {
 																				"type": "string",
@@ -1715,6 +1789,11 @@
 																					"rows"
 																				],
 																				"additionalProperties": false
+																			},
+																			"caption": {
+																				"type": "string",
+																				"maxLength": 1000,
+																				"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 																			},
 																			"attributes": {
 																				"type": "object",
@@ -1866,6 +1945,31 @@
 											"replace": {
 												"description": "A new block in place of the block, as insert and then remove, with the rules of both, such as leitvia/consent-embed with url and title in place of a video, audio file or player of another host, or a core/paragraph in place of a classic block. Works on the top level of older content as well. It takes the same block as insert.",
 												"type": "object"
+											},
+											"wrap": {
+												"type": "object",
+												"description": "Puts the block and the blocks after it in the same parent, unchanged, into a new core/group with a block style, such as a heading and a list into a notice box: their text, bold, code and links stay as they are. Works in a section and on the top level of running text. The group gets the ID of the block, the blocks move one level deeper. To rewrite the text, use insert instead.",
+												"properties": {
+													"count": {
+														"type": "integer",
+														"minimum": 1,
+														"maximum": 50,
+														"description": "Number of blocks from this one on that go into the group, 1 (the default) for the block alone."
+													},
+													"className": {
+														"type": "string",
+														"pattern": "^is-style-[a-z0-9-]+$",
+														"description": "Block style of the group: is-style-note, is-style-tip, is-style-warning or is-style-success for a notice box, or another style of core/group from leitvia/list-blocks."
+													}
+												},
+												"required": [
+													"className"
+												],
+												"additionalProperties": false
+											},
+											"unwrap": {
+												"type": "boolean",
+												"description": "Replaces a core/group, such as a notice box, by its blocks, unchanged; the reverse of wrap. The blocks take the place and the ID of the group and of the blocks after it."
 											},
 											"attributes": {
 												"type": "object",
@@ -2180,7 +2284,7 @@
 											},
 											"replace_text": {
 												"type": "object",
-												"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Not together with text.",
+												"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. So does any other block with markup of its own, such as a classic block (core/freeform, tadv/classic-paragraph) or a table: only its text changes, the markup stays byte for byte and only the new words are checked. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Words also kept in its comment attributes are refused. Not together with text.",
 												"properties": {
 													"find": {
 														"type": "string",
@@ -2365,18 +2469,18 @@
 												"description": "With insert or move only: after (the default) or before the block of the edit, or of move."
 											},
 											"insert": {
-												"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of older content (a paragraph, an image, a classic block, no section of a pattern) the top level is the parent.",
+												"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of a page (a paragraph, an image or a classic block of older content, or a section of a pattern, which stays as it is) the top level is the parent. For steps that replace a block, insert the new one first, check it, then remove the old one.",
 												"type": "object",
 												"properties": {
 													"block": {
 														"type": "string",
 														"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 													},
 													"text": {
 														"type": "string",
 														"maxLength": 5000,
-														"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+														"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 													},
 													"link_text": {
 														"type": "string",
@@ -2440,6 +2544,11 @@
 															"rows"
 														],
 														"additionalProperties": false
+													},
+													"caption": {
+														"type": "string",
+														"maxLength": 1000,
+														"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 													},
 													"attributes": {
 														"type": "object",
@@ -2579,12 +2688,12 @@
 																"block": {
 																	"type": "string",
 																	"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 																},
 																"text": {
 																	"type": "string",
 																	"maxLength": 5000,
-																	"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+																	"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 																},
 																"link_text": {
 																	"type": "string",
@@ -2648,6 +2757,11 @@
 																		"rows"
 																	],
 																	"additionalProperties": false
+																},
+																"caption": {
+																	"type": "string",
+																	"maxLength": 1000,
+																	"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 																},
 																"attributes": {
 																	"type": "object",
@@ -2787,12 +2901,12 @@
 																			"block": {
 																				"type": "string",
 																				"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-																				"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+																				"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 																			},
 																			"text": {
 																				"type": "string",
 																				"maxLength": 5000,
-																				"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+																				"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 																			},
 																			"link_text": {
 																				"type": "string",
@@ -2856,6 +2970,11 @@
 																					"rows"
 																				],
 																				"additionalProperties": false
+																			},
+																			"caption": {
+																				"type": "string",
+																				"maxLength": 1000,
+																				"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 																			},
 																			"attributes": {
 																				"type": "object",
@@ -3007,6 +3126,31 @@
 											"replace": {
 												"description": "A new block in place of the block, as insert and then remove, with the rules of both, such as leitvia/consent-embed with url and title in place of a video, audio file or player of another host, or a core/paragraph in place of a classic block. Works on the top level of older content as well. It takes the same block as insert.",
 												"type": "object"
+											},
+											"wrap": {
+												"type": "object",
+												"description": "Puts the block and the blocks after it in the same parent, unchanged, into a new core/group with a block style, such as a heading and a list into a notice box: their text, bold, code and links stay as they are. Works in a section and on the top level of running text. The group gets the ID of the block, the blocks move one level deeper. To rewrite the text, use insert instead.",
+												"properties": {
+													"count": {
+														"type": "integer",
+														"minimum": 1,
+														"maximum": 50,
+														"description": "Number of blocks from this one on that go into the group, 1 (the default) for the block alone."
+													},
+													"className": {
+														"type": "string",
+														"pattern": "^is-style-[a-z0-9-]+$",
+														"description": "Block style of the group: is-style-note, is-style-tip, is-style-warning or is-style-success for a notice box, or another style of core/group from leitvia/list-blocks."
+													}
+												},
+												"required": [
+													"className"
+												],
+												"additionalProperties": false
+											},
+											"unwrap": {
+												"type": "boolean",
+												"description": "Replaces a core/group, such as a notice box, by its blocks, unchanged; the reverse of wrap. The blocks take the place and the ID of the group and of the blocks after it."
 											},
 											"attributes": {
 												"type": "object",
@@ -5340,7 +5484,7 @@
 		{
 			"name": "leitvia/get-seo",
 			"label": "Get SEO data",
-			"description": "Returns the SEO data of posts, pages and entries from the active SEO plugin. Supported are Yoast SEO, Rank Math, SEOPress and The SEO Framework. Per item: title, meta description, canonical, noindex, nofollow, Open Graph title, description and image, focus keyword and schema type. schema_type is the type set with leitvia/update-seo (a page type such as AboutPage, an article type such as NewsArticle, or none for no article), else what the SEO plugin keeps for the post, else the article type Leitvia Studio prints for a post without an SEO plugin (NewsArticle or BlogPosting); null where the plugin uses its default; structure holds the page frame, hub, service and offerings of a page (leitvia/set-page-structure). indexable says whether the site is open to search engines, news_sitemap is the address of the news sitemap of Leitvia Studio or null and news_sitemap_held_back why it is not served (site closed to search engines, setting off, another news sitemap plugin), an empty string while it is served; organization_hash is the base_hash of leitvia/set-organization, organization holds its details: type, name, url, description, logo (media ID, 0 for the logo of the header), address, phone, email, founding date, founder, people (profiles of persons), start year and holder of the copyright line, area served, opening hours, profiles and aggregate_rating. redirects lists the rows of leitvia/set-redirects, llms whether llms.txt was asked for (requested) and is served (enabled), held_back why a requested file is not served (site closed to search engines, SEO plugin), its address, which software answers it (served_by: studio, rank_math, yoast, file for a file in the root folder, none), whether Leitvia Studio serves it while an SEO plugin is active (take_over), summary, extra pages, the number of latest posts (news), the Disallow paths of robots.txt (disallow), whether AI crawlers may crawl and hash, the base_hash of leitvia/set-llms. robots says who answers robots.txt (served_by: WordPress or file), its address and, per AI crawler, whether the rules allow it (ai_crawlers, read from the robots.txt as WordPress builds it with every plugin, or from the file). With probe true both addresses are fetched from the site itself and status gives the HTTP status (0 when the request failed), so a server that answers 404 before WordPress shows; without it status is null. An empty value means the plugin falls back to its template. defaults holds what WordPress itself would print and a description suggested from the excerpt; without an SEO plugin plugin names Leitvia Studio, with an unsupported one seo is null, and notice says why. hash is the base_hash of leitvia/update-seo. terms reads categories, tags and other terms by ID (terms_of of leitvia/list-content): name, taxonomy, address, hash and seo with the title and description the plugin keeps for the term (null where Leitvia Studio cannot read them). IDs that are no readable content or term come back under skipped.",
+			"description": "Returns the SEO data of posts, pages and entries from the active SEO plugin. Supported are Yoast SEO, Rank Math, SEOPress and The SEO Framework. Per item: title, meta description, canonical, noindex, nofollow, Open Graph title, description and image, focus keyword and schema type. schema_type is the type set with leitvia/update-seo (a page type such as AboutPage, an article type such as NewsArticle, or none for no article), else what the SEO plugin keeps for the post, else the article type Leitvia Studio prints for a post without an SEO plugin (NewsArticle or BlogPosting); null where the plugin uses its default; structure holds the page frame, hub, service and offerings of a page (leitvia/set-page-structure). indexable says whether the site is open to search engines, news_sitemap is the address of the news sitemap of Leitvia Studio or null and news_sitemap_held_back why it is not served (site closed to search engines, setting off, another news sitemap plugin), an empty string while it is served; organization_hash is the base_hash of leitvia/set-organization, organization holds its details: type, name, url, description, logo (media ID, 0 for the logo of the header), address, phone, email, founding date, founder, people (profiles of persons), start year and holder of the copyright line, area served, opening hours, profiles and aggregate_rating. redirects lists the rows of leitvia/set-redirects, llms whether llms.txt was asked for (requested) and is served (enabled), held_back why a requested file is not served (site closed to search engines, SEO plugin), its address, which software answers it (served_by: studio, rank_math, yoast, file for a file in the root folder, none), whether Leitvia Studio serves it while an SEO plugin is active (take_over), summary, extra pages, the number of latest posts (news), the Disallow paths of robots.txt (disallow), whether AI crawlers may crawl and hash, the base_hash of leitvia/set-llms. robots says who answers robots.txt (served_by: WordPress or file), its address and, per AI crawler, whether the rules allow it (ai_crawlers, read from the robots.txt as WordPress builds it with every plugin, or from the file). With probe true both addresses are fetched from the site itself and status gives the HTTP status (0 when the request failed), so a server that answers 404 before WordPress shows; without it status is null. An empty value means the plugin falls back to its template. effective is what the page prints: title, description and source per field (stored, excerpt, term_description, content, template, none); null with SEOPress and The SEO Framework. defaults holds what WordPress itself would print and a description suggested from the excerpt; without an SEO plugin plugin names Leitvia Studio, with an unsupported one seo is null, and notice says why. hash is the base_hash of leitvia/update-seo. terms reads categories, tags and other terms by ID (terms_of of leitvia/list-content): name, taxonomy, address, hash, seo with the title and description the plugin keeps for the term (null where Leitvia Studio cannot read them) and effective. IDs that are no readable content or term come back under skipped.",
 			"category": "leitvia",
 			"group": "read",
 			"input_schema": {
@@ -5426,6 +5570,47 @@
 										"null"
 									]
 								},
+								"effective": {
+									"type": [
+										"object",
+										"null"
+									],
+									"properties": {
+										"title": {
+											"type": "string"
+										},
+										"description": {
+											"type": "string"
+										},
+										"source": {
+											"type": "object",
+											"properties": {
+												"title": {
+													"type": "string",
+													"enum": [
+														"stored",
+														"excerpt",
+														"term_description",
+														"content",
+														"template",
+														"none"
+													]
+												},
+												"description": {
+													"type": "string",
+													"enum": [
+														"stored",
+														"excerpt",
+														"term_description",
+														"content",
+														"template",
+														"none"
+													]
+												}
+											}
+										}
+									}
+								},
 								"defaults": {
 									"type": "object"
 								},
@@ -5487,6 +5672,47 @@
 										"object",
 										"null"
 									]
+								},
+								"effective": {
+									"type": [
+										"object",
+										"null"
+									],
+									"properties": {
+										"title": {
+											"type": "string"
+										},
+										"description": {
+											"type": "string"
+										},
+										"source": {
+											"type": "object",
+											"properties": {
+												"title": {
+													"type": "string",
+													"enum": [
+														"stored",
+														"excerpt",
+														"term_description",
+														"content",
+														"template",
+														"none"
+													]
+												},
+												"description": {
+													"type": "string",
+													"enum": [
+														"stored",
+														"excerpt",
+														"term_description",
+														"content",
+														"template",
+														"none"
+													]
+												}
+											}
+										}
+									}
 								}
 							}
 						}
@@ -6257,7 +6483,7 @@
 											},
 											"replace_text": {
 												"type": "object",
-												"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Not together with text.",
+												"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. So does any other block with markup of its own, such as a classic block (core/freeform, tadv/classic-paragraph) or a table: only its text changes, the markup stays byte for byte and only the new words are checked. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Words also kept in its comment attributes are refused. Not together with text.",
 												"properties": {
 													"find": {
 														"type": "string",
@@ -6442,18 +6668,18 @@
 												"description": "With insert or move only: after (the default) or before the block of the edit, or of move."
 											},
 											"insert": {
-												"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of older content (a paragraph, an image, a classic block, no section of a pattern) the top level is the parent.",
+												"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of a page (a paragraph, an image or a classic block of older content, or a section of a pattern, which stays as it is) the top level is the parent. For steps that replace a block, insert the new one first, check it, then remove the old one.",
 												"type": "object",
 												"properties": {
 													"block": {
 														"type": "string",
 														"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 													},
 													"text": {
 														"type": "string",
 														"maxLength": 5000,
-														"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+														"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 													},
 													"link_text": {
 														"type": "string",
@@ -6517,6 +6743,11 @@
 															"rows"
 														],
 														"additionalProperties": false
+													},
+													"caption": {
+														"type": "string",
+														"maxLength": 1000,
+														"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 													},
 													"attributes": {
 														"type": "object",
@@ -6656,12 +6887,12 @@
 																"block": {
 																	"type": "string",
 																	"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 																},
 																"text": {
 																	"type": "string",
 																	"maxLength": 5000,
-																	"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+																	"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 																},
 																"link_text": {
 																	"type": "string",
@@ -6725,6 +6956,11 @@
 																		"rows"
 																	],
 																	"additionalProperties": false
+																},
+																"caption": {
+																	"type": "string",
+																	"maxLength": 1000,
+																	"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 																},
 																"attributes": {
 																	"type": "object",
@@ -6864,12 +7100,12 @@
 																			"block": {
 																				"type": "string",
 																				"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-																				"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+																				"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 																			},
 																			"text": {
 																				"type": "string",
 																				"maxLength": 5000,
-																				"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+																				"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 																			},
 																			"link_text": {
 																				"type": "string",
@@ -6933,6 +7169,11 @@
 																					"rows"
 																				],
 																				"additionalProperties": false
+																			},
+																			"caption": {
+																				"type": "string",
+																				"maxLength": 1000,
+																				"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 																			},
 																			"attributes": {
 																				"type": "object",
@@ -7084,6 +7325,31 @@
 											"replace": {
 												"description": "A new block in place of the block, as insert and then remove, with the rules of both, such as leitvia/consent-embed with url and title in place of a video, audio file or player of another host, or a core/paragraph in place of a classic block. Works on the top level of older content as well. It takes the same block as insert.",
 												"type": "object"
+											},
+											"wrap": {
+												"type": "object",
+												"description": "Puts the block and the blocks after it in the same parent, unchanged, into a new core/group with a block style, such as a heading and a list into a notice box: their text, bold, code and links stay as they are. Works in a section and on the top level of running text. The group gets the ID of the block, the blocks move one level deeper. To rewrite the text, use insert instead.",
+												"properties": {
+													"count": {
+														"type": "integer",
+														"minimum": 1,
+														"maximum": 50,
+														"description": "Number of blocks from this one on that go into the group, 1 (the default) for the block alone."
+													},
+													"className": {
+														"type": "string",
+														"pattern": "^is-style-[a-z0-9-]+$",
+														"description": "Block style of the group: is-style-note, is-style-tip, is-style-warning or is-style-success for a notice box, or another style of core/group from leitvia/list-blocks."
+													}
+												},
+												"required": [
+													"className"
+												],
+												"additionalProperties": false
+											},
+											"unwrap": {
+												"type": "boolean",
+												"description": "Replaces a core/group, such as a notice box, by its blocks, unchanged; the reverse of wrap. The blocks take the place and the ID of the group and of the blocks after it."
 											},
 											"attributes": {
 												"type": "object",
@@ -7297,6 +7563,57 @@
 				"destructive": false,
 				"idempotent": false,
 				"openWorldHint": false
+			}
+		},
+		{
+			"name": "leitvia/install-font",
+			"label": "Install font",
+			"description": "Adds a family of the collection google-fonts (slug from leitvia/list-fonts with search) to the font library of the site: regular, semibold, bold and italic where the family has them. The site downloads the files and serves them itself, so visitors never contact Google. A family the site has already comes back as it is. Then set it with heading or body of leitvia/set-variation. Needs a user who may change the design of the site.",
+			"category": "leitvia",
+			"group": "setup",
+			"input_schema": {
+				"type": "object",
+				"properties": {
+					"slug": {
+						"type": "string",
+						"pattern": "^[a-z0-9-]+$",
+						"maxLength": 100,
+						"description": "Slug of the family in the collection google-fonts."
+					}
+				},
+				"required": [
+					"slug"
+				],
+				"additionalProperties": false
+			},
+			"output_schema": {
+				"type": "object",
+				"required": [
+					"slug",
+					"name",
+					"family",
+					"source"
+				],
+				"properties": {
+					"slug": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"family": {
+						"type": "string"
+					},
+					"source": {
+						"type": "string"
+					}
+				}
+			},
+			"annotations": {
+				"readonly": false,
+				"destructive": false,
+				"idempotent": true,
+				"openWorldHint": true
 			}
 		},
 		{
@@ -7691,6 +8008,90 @@
 				"destructive": false,
 				"idempotent": true,
 				"openWorldHint": false
+			}
+		},
+		{
+			"name": "leitvia/list-fonts",
+			"label": "List fonts",
+			"description": "Returns the fonts this site can use: the local fonts of the theme, the families of the WordPress font library and the fonts Studio and add-ons bundle, each with slug, name, CSS family and source; pairs of theme fonts that go well together (heading over body); and the fonts in effect for headings and text. Set one with heading or body of leitvia/set-variation. With search it also lists matching families of the collection google-fonts, which leitvia/install-font adds to the site.",
+			"category": "leitvia",
+			"group": "read",
+			"input_schema": {
+				"type": "object",
+				"properties": {
+					"search": {
+						"type": "string",
+						"maxLength": 100,
+						"description": "Part of a font name to look up in the collection google-fonts, such as \"serif\" or \"Lora\"; at most 24 matches."
+					}
+				},
+				"additionalProperties": false,
+				"default": {}
+			},
+			"output_schema": {
+				"type": "object",
+				"required": [
+					"fonts",
+					"pairs",
+					"current"
+				],
+				"properties": {
+					"fonts": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"slug": {
+									"type": "string"
+								},
+								"name": {
+									"type": "string"
+								},
+								"family": {
+									"type": "string"
+								},
+								"source": {
+									"type": "string",
+									"enum": [
+										"theme",
+										"library",
+										"bundled"
+									]
+								}
+							}
+						}
+					},
+					"pairs": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						}
+					},
+					"current": {
+						"type": "object",
+						"properties": {
+							"heading": {
+								"type": "string"
+							},
+							"body": {
+								"type": "string"
+							}
+						}
+					},
+					"collection": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "Matches of search in the collection: slug, name, category and whether the site has the font already."
+					}
+				}
+			},
+			"annotations": {
+				"readonly": true,
+				"destructive": false,
+				"idempotent": true,
+				"openWorldHint": true
 			}
 		},
 		{
@@ -8888,7 +9289,7 @@
 								},
 								"replace_text": {
 									"type": "object",
-									"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Not together with text.",
+									"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. So does any other block with markup of its own, such as a classic block (core/freeform, tadv/classic-paragraph) or a table: only its text changes, the markup stays byte for byte and only the new words are checked. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Words also kept in its comment attributes are refused. Not together with text.",
 									"properties": {
 										"find": {
 											"type": "string",
@@ -9073,18 +9474,18 @@
 									"description": "With insert or move only: after (the default) or before the block of the edit, or of move."
 								},
 								"insert": {
-									"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of older content (a paragraph, an image, a classic block, no section of a pattern) the top level is the parent.",
+									"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of a page (a paragraph, an image or a classic block of older content, or a section of a pattern, which stays as it is) the top level is the parent. For steps that replace a block, insert the new one first, check it, then remove the old one.",
 									"type": "object",
 									"properties": {
 										"block": {
 											"type": "string",
 											"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-											"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+											"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 										},
 										"text": {
 											"type": "string",
 											"maxLength": 5000,
-											"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+											"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 										},
 										"link_text": {
 											"type": "string",
@@ -9148,6 +9549,11 @@
 												"rows"
 											],
 											"additionalProperties": false
+										},
+										"caption": {
+											"type": "string",
+											"maxLength": 1000,
+											"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 										},
 										"attributes": {
 											"type": "object",
@@ -9287,12 +9693,12 @@
 													"block": {
 														"type": "string",
 														"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 													},
 													"text": {
 														"type": "string",
 														"maxLength": 5000,
-														"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+														"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 													},
 													"link_text": {
 														"type": "string",
@@ -9356,6 +9762,11 @@
 															"rows"
 														],
 														"additionalProperties": false
+													},
+													"caption": {
+														"type": "string",
+														"maxLength": 1000,
+														"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 													},
 													"attributes": {
 														"type": "object",
@@ -9495,12 +9906,12 @@
 																"block": {
 																	"type": "string",
 																	"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 																},
 																"text": {
 																	"type": "string",
 																	"maxLength": 5000,
-																	"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+																	"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 																},
 																"link_text": {
 																	"type": "string",
@@ -9564,6 +9975,11 @@
 																		"rows"
 																	],
 																	"additionalProperties": false
+																},
+																"caption": {
+																	"type": "string",
+																	"maxLength": 1000,
+																	"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 																},
 																"attributes": {
 																	"type": "object",
@@ -9715,6 +10131,31 @@
 								"replace": {
 									"description": "A new block in place of the block, as insert and then remove, with the rules of both, such as leitvia/consent-embed with url and title in place of a video, audio file or player of another host, or a core/paragraph in place of a classic block. Works on the top level of older content as well. It takes the same block as insert.",
 									"type": "object"
+								},
+								"wrap": {
+									"type": "object",
+									"description": "Puts the block and the blocks after it in the same parent, unchanged, into a new core/group with a block style, such as a heading and a list into a notice box: their text, bold, code and links stay as they are. Works in a section and on the top level of running text. The group gets the ID of the block, the blocks move one level deeper. To rewrite the text, use insert instead.",
+									"properties": {
+										"count": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 50,
+											"description": "Number of blocks from this one on that go into the group, 1 (the default) for the block alone."
+										},
+										"className": {
+											"type": "string",
+											"pattern": "^is-style-[a-z0-9-]+$",
+											"description": "Block style of the group: is-style-note, is-style-tip, is-style-warning or is-style-success for a notice box, or another style of core/group from leitvia/list-blocks."
+										}
+									},
+									"required": [
+										"className"
+									],
+									"additionalProperties": false
+								},
+								"unwrap": {
+									"type": "boolean",
+									"description": "Replaces a core/group, such as a notice box, by its blocks, unchanged; the reverse of wrap. The blocks take the place and the ID of the group and of the blocks after it."
 								},
 								"attributes": {
 									"type": "object",
@@ -12395,7 +12836,7 @@
 		{
 			"name": "leitvia/set-variation",
 			"label": "Set style variation",
-			"description": "Applies a style variation of the contract to the global styles of the active theme: a full variation replaces them, a colors or typography variation replaces only its part. Names come from the style variations of leitvia/get-contract. The base hash is the hash of the global styles. leitvia/get-tokens returns it as hash.",
+			"description": "Applies a style variation of the contract to the global styles of the active theme: a full variation replaces them, a colors or typography variation replaces only its part. Names come from the style variations of leitvia/get-contract. heading and body set fonts of leitvia/list-fonts for headings and text over that. The base hash is the hash of the global styles. leitvia/get-tokens returns it as hash.",
 			"category": "leitvia",
 			"group": "setup",
 			"input_schema": {
@@ -12404,6 +12845,31 @@
 						"type": "string",
 						"pattern": "^[a-z0-9-]+$",
 						"description": "Slug of a style variation from leitvia/get-contract."
+					},
+					"colors": {
+						"type": "string",
+						"pattern": "^[a-z0-9-]+$",
+						"description": "Slug of a colors variation laid over the style variation."
+					},
+					"typography": {
+						"type": "string",
+						"pattern": "^[a-z0-9-]+$",
+						"description": "Slug of a typography variation laid over the style variation."
+					},
+					"heading": {
+						"type": "string",
+						"pattern": "^[a-z0-9-]+$",
+						"description": "Slug of a font from leitvia/list-fonts for headings, laid over the variations: it replaces the font of the preset heading."
+					},
+					"body": {
+						"type": "string",
+						"pattern": "^[a-z0-9-]+$",
+						"description": "Slug of a font from leitvia/list-fonts for text, laid over the variations: it replaces the font of the preset body."
+					},
+					"accent": {
+						"type": "string",
+						"pattern": "^#[0-9a-fA-F]{6}$",
+						"description": "Own accent color as #rrggbb. Leitvia picks white or ink as text color on it and refuses colors where neither reaches 4.5:1."
 					},
 					"base_hash": {
 						"type": "string",
@@ -12621,7 +13087,7 @@
 		{
 			"name": "leitvia/update-block",
 			"label": "Update block",
-			"description": "Changes one block found by its ID or path ID: attributes from the block catalog and the level of a heading, the text of a paragraph, heading, list item or button, the citation of a quote, the summary of a details block, the link of a button or of the one link in a text (link_text names the linked part, also for a text that gets its first link), words in a text with replace_text (find and with), which keeps all links and inline formatting, also where text is refused for several links, the cells of a core/table or leitvia/comparison-table with table (head, rows, foot), or the image of an image or cover block with alt text. video sets the video of a core/video from the media library by its ID, with poster, controls and preload none, also on the empty video of a pattern. add_link sets a new link on a passage of a text, emphasis sets a passage in italics (with font in another font role), strike strikes one through, mark sets one in another font role, text color or size, caption the caption of an image, video, audio, gallery, table or embed, anchor the HTML anchor of a block with the support anchor (unique on the page), columns the column count of a grid (group or post template with the layout grid) or of a gallery. A heading or paragraph takes fontSize with a font size of the tokens, fontFamily with a font role (body, heading, mono, ui) and textAlign (left, center, right), a group with a light ground takes backgroundColor surface, surface-alt or an extra surface of the token set (surface-extra-<name>), each as attribute. A text style as className on a paragraph or heading, such as is-style-label, removes fixed textTransform, letterSpacing, fontStyle, fontWeight and lineHeight of the block, which would win over the style; notice names them. A core/cover takes overlayColor, a ground role of the palette (accent, ink, surface, surface-alt or an extra surface), in place of a fixed overlay color; null removes it. A core/navigation takes overlayMenu (never, mobile, always), overlayBackgroundColor and overlayTextColor (color roles or extra surfaces; not with the template part navigation-overlay, whose groups take backgroundColor with textColor as a pair of roles: surface, surface-alt or an extra surface with ink, ink with surface for a dark menu, accent with on-accent), hasIcon and icon (handle, menu), and text, the word on its menu button; a navigation link or submenu takes text and url. A core/column takes width in percent, a core/button fontSize. Text takes line breaks as a new line or <br>. label changes the name for screen readers (aria-label) of a slider, announcement bar or accessibility bar. A timeline entry takes date, dateLabel and heading as attributes. Attributes that a static block keeps in its markup, such as prefix, value, suffix and label of a counter, change like any other. query of a core/query merges into its settings. tracks of a core/video replaces its text tracks: each names a WebVTT file from leitvia/add-media by id, with kind, srclang and label. A spotlight point moves with attributes x and y in percent. The effect on scroll (leitviaAnimation, leitviaMotion) changes on every block that has it, core blocks and saved markup included, since only the block comment changes. Static markup is rebuilt with the HTML API; changes it cannot rebuild safely are rejected with leitvia_static_markup. remove, repeat, move, insert (with position) and replace change the blocks around it as an edit of leitvia/compose-page does: remove takes the block out of its parent, repeat adds copies, move puts it next to a sibling, insert adds a block of leitvia/list-blocks after or before it, such as core/read-more after the last block of the card of a query loop, replace puts a new block in its place, such as leitvia/consent-embed in place of a video of another host. On the top level of older content (a paragraph, an image, a classic block, no section of a pattern) they work as well, with the top level as the parent. Read the post with leitvia/get-page-outline first and send its hash as base_hash; get-block shows the current attributes. For several text changes in one post use leitvia/update-content.",
+			"description": "Changes one block found by its ID or path ID: attributes from the block catalog and the level of a heading, the text of a paragraph, heading, list item or button, the citation of a quote, the summary of a details block, the link of a button or of the one link in a text (link_text names the linked part, also for a text that gets its first link), words in a text with replace_text (find and with), which keeps all links and inline formatting, also where text is refused for several links, in classic blocks too, the cells of a core/table or leitvia/comparison-table with table (head, rows, foot), or the image of an image or cover block with alt text. video sets the video of a core/video from the media library by its ID, with poster, controls and preload none, also on the empty video of a pattern. add_link sets a new link on a passage of a text, emphasis sets a passage in italics (with font in another font role), strike strikes one through, mark sets one in another font role, text color or size, caption the caption of an image, video, audio, gallery, table or embed, anchor the HTML anchor of a block with the support anchor (unique on the page), columns the column count of a grid (group or post template with the layout grid) or of a gallery. A heading or paragraph takes fontSize with a font size of the tokens, fontFamily with a font role (body, heading, mono, ui) and textAlign (left, center, right), a group with a light ground takes backgroundColor surface, surface-alt or an extra surface of the token set (surface-extra-<name>), each as attribute. A text style as className on a paragraph or heading, such as is-style-label, removes fixed textTransform, letterSpacing, fontStyle, fontWeight and lineHeight of the block, which would win over the style; notice names them. A core/cover takes overlayColor, a ground role of the palette (accent, ink, surface, surface-alt or an extra surface), in place of a fixed overlay color; null removes it. A core/navigation takes overlayMenu (never, mobile, always), overlayBackgroundColor and overlayTextColor (color roles or extra surfaces; not with the template part navigation-overlay, whose groups take backgroundColor with textColor as a pair of roles: surface, surface-alt or an extra surface with ink, ink with surface for a dark menu, accent with on-accent), hasIcon and icon (handle, menu), and text, the word on its menu button; a navigation link or submenu takes text and url. A core/column takes width in percent, a core/button fontSize. Text takes line breaks as a new line or <br>. label changes the name for screen readers (aria-label) of a slider, announcement bar or accessibility bar. A timeline entry takes date, dateLabel and heading as attributes. Attributes that a static block keeps in its markup, such as prefix, value, suffix and label of a counter, change like any other. query of a core/query merges into its settings. tracks of a core/video replaces its text tracks: each names a WebVTT file from leitvia/add-media by id, with kind, srclang and label. A spotlight point moves with attributes x and y in percent. The effect on scroll (leitviaAnimation, leitviaMotion) changes on every block that has it, core blocks and saved markup included, since only the block comment changes. Static markup is rebuilt with the HTML API; changes it cannot rebuild safely are rejected with leitvia_static_markup. remove, repeat, move, insert (with position) and replace change the blocks around it as an edit of leitvia/compose-page does: remove takes the block out of its parent, repeat adds copies, move puts it next to a sibling, insert adds a block of leitvia/list-blocks after or before it, such as core/read-more after the last block of the card of a query loop, replace puts a new block in its place, such as leitvia/consent-embed in place of a video of another host, wrap puts the block and the blocks after it (count) unchanged into a new core/group with a block style, such as a notice box with className is-style-note, and unwrap puts the blocks of a group back in its place. On the top level of older content (a paragraph, an image, a classic block, no section of a pattern) they work as well, with the top level as the parent. Read the post with leitvia/get-page-outline first and send its hash as base_hash; get-block shows the current attributes. For several text changes in one post use leitvia/update-content.",
 			"category": "leitvia",
 			"group": "build",
 			"input_schema": {
@@ -12744,7 +13210,7 @@
 					},
 					"replace_text": {
 						"type": "object",
-						"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Not together with text.",
+						"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. So does any other block with markup of its own, such as a classic block (core/freeform, tadv/classic-paragraph) or a table: only its text changes, the markup stays byte for byte and only the new words are checked. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Words also kept in its comment attributes are refused. Not together with text.",
 						"properties": {
 							"find": {
 								"type": "string",
@@ -12929,18 +13395,18 @@
 						"description": "With insert or move only: after (the default) or before the block of the edit, or of move."
 					},
 					"insert": {
-						"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of older content (a paragraph, an image, a classic block, no section of a pattern) the top level is the parent.",
+						"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of a page (a paragraph, an image or a classic block of older content, or a section of a pattern, which stays as it is) the top level is the parent. For steps that replace a block, insert the new one first, check it, then remove the old one.",
 						"type": "object",
 						"properties": {
 							"block": {
 								"type": "string",
 								"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-								"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+								"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 							},
 							"text": {
 								"type": "string",
 								"maxLength": 5000,
-								"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+								"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 							},
 							"link_text": {
 								"type": "string",
@@ -13004,6 +13470,11 @@
 									"rows"
 								],
 								"additionalProperties": false
+							},
+							"caption": {
+								"type": "string",
+								"maxLength": 1000,
+								"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 							},
 							"attributes": {
 								"type": "object",
@@ -13143,12 +13614,12 @@
 										"block": {
 											"type": "string",
 											"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-											"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+											"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 										},
 										"text": {
 											"type": "string",
 											"maxLength": 5000,
-											"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+											"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 										},
 										"link_text": {
 											"type": "string",
@@ -13212,6 +13683,11 @@
 												"rows"
 											],
 											"additionalProperties": false
+										},
+										"caption": {
+											"type": "string",
+											"maxLength": 1000,
+											"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 										},
 										"attributes": {
 											"type": "object",
@@ -13351,12 +13827,12 @@
 													"block": {
 														"type": "string",
 														"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 													},
 													"text": {
 														"type": "string",
 														"maxLength": 5000,
-														"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+														"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 													},
 													"link_text": {
 														"type": "string",
@@ -13420,6 +13896,11 @@
 															"rows"
 														],
 														"additionalProperties": false
+													},
+													"caption": {
+														"type": "string",
+														"maxLength": 1000,
+														"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 													},
 													"attributes": {
 														"type": "object",
@@ -13572,6 +14053,31 @@
 						"description": "A new block in place of the block, as insert and then remove, with the rules of both, such as leitvia/consent-embed with url and title in place of a video, audio file or player of another host, or a core/paragraph in place of a classic block. Works on the top level of older content as well. It takes the same block as insert.",
 						"type": "object"
 					},
+					"wrap": {
+						"type": "object",
+						"description": "Puts the block and the blocks after it in the same parent, unchanged, into a new core/group with a block style, such as a heading and a list into a notice box: their text, bold, code and links stay as they are. Works in a section and on the top level of running text. The group gets the ID of the block, the blocks move one level deeper. To rewrite the text, use insert instead.",
+						"properties": {
+							"count": {
+								"type": "integer",
+								"minimum": 1,
+								"maximum": 50,
+								"description": "Number of blocks from this one on that go into the group, 1 (the default) for the block alone."
+							},
+							"className": {
+								"type": "string",
+								"pattern": "^is-style-[a-z0-9-]+$",
+								"description": "Block style of the group: is-style-note, is-style-tip, is-style-warning or is-style-success for a notice box, or another style of core/group from leitvia/list-blocks."
+							}
+						},
+						"required": [
+							"className"
+						],
+						"additionalProperties": false
+					},
+					"unwrap": {
+						"type": "boolean",
+						"description": "Replaces a core/group, such as a notice box, by its blocks, unchanged; the reverse of wrap. The blocks take the place and the ID of the group and of the blocks after it."
+					},
 					"attributes": {
 						"type": "object",
 						"description": "Attributes from leitvia/list-blocks; for a core/heading its level, 1 to 6; for a core/query query with perPage, pages, offset, postType, order, orderBy, sticky, inherit (perPage counts with inherit false), taxQuery with term IDs as core saves it ({\"category\":[12]}, IDs from terms_of of leitvia/list-content) and the keys add-ons list in leitvia/list-blocks, and namespace, the variation a query belongs to such as my-plugin/events (edits of query need none, it stays); for a core/video tracks, each with id, kind, srclang and label (its file, poster, controls and preload come from the field video); for a leitvia/timeline-item date (YYYY, YYYY-MM or YYYY-MM-DD, empty for a free label), dateLabel and heading; leitviaAnimation and leitviaMotion on every block that lists them, also next to other attributes (null removes either); className (is-style-<name>, null removes the style and keeps other classes; up to three styles that combine space separated, such as is-style-sticky-header-desktop is-style-overlay-header) on every core block with registered block styles; textColor (ink, ink-muted or accent), fontSize, fontFamily (a font role of the theme: body, heading, mono or ui) and textAlign (left, center or right) on a core/heading or core/paragraph; on a core/group with a light ground backgroundColor surface, surface-alt or an extra surface (surface-extra-<name>); on a core/navigation overlayMenu (never, mobile or always: always shows the menu button on every width), overlayBackgroundColor and overlayTextColor (surface, surface-alt, ink, accent, on-accent or surface-extra-<name>), hasIcon (false shows the word Menu, or the word of text) and icon (handle or menu), but no overlay colors when the menu opens the template part navigation-overlay (its groups take backgroundColor with textColor as a pair of roles: surface, surface-alt or an extra surface with ink, ink with surface for a dark menu, accent with on-accent; textColor may be left out); fontSize on a core/quote, so the quotes of a row match (null for the size of the theme), and on a core/button, such as a larger shape button; on a core/button style {\"color\": null}, which removes fixed colors (style.color of older content), or backgroundColor and textColor as a pair of roles (accent with on-accent, ink with surface, surface with ink; null for both gives the colors of the theme); on a core/post-featured-image aspectRatio (auto, 1, 4/3, 3/4, 3/2, 2/3, 16/9 or 9/16) and sizeSlug (an image size of the site); width on a core/column in percent, such as 66.66% (null shares the free space), set for all columns of the row together; textColor with a color role and fontSize on a block of Studio or an add-on whose supports in leitvia/list-blocks name color.text or typography.fontSize, such as leitvia/icon and leitvia/icon-list (null removes either); on a core/cover minHeight in vh, 30 to 100, and focalPoint, x and y from 0 to 1, the part of the photo that stays in view where the cover crops it, as on phones (null for the middle); align on every block whose supports.align in leitvia/list-blocks names the value (null removes it); on core/image also width, height, aspectRatio, scale, sizeSlug, linkDestination, href, lightbox (null removes one). null puts any attribute back to its default, such as {\"label\": null}: one of the block comment is left out, one kept in the markup takes the default of its block type; null for an attribute the block does not have changes nothing."
@@ -13684,7 +14190,7 @@
 		{
 			"name": "leitvia/update-content",
 			"label": "Update content",
-			"description": "Updates title, excerpt, slug, date, status, author, terms, fields, rows of repeaters, featured image, comment status and the texts and button links of several blocks of one post in one operation, blocks found by their ID from the outline. Per block, url changes the one link of a text too, link_text names the part that stays linked, add_link sets a new link on a passage, replace_text changes words in a text and keeps its links and inline formatting, and caption the caption of a figure, as in leitvia/update-block; remove, repeat, move and insert (with position) take blocks out of their parent, copy them, move them or add a block of leitvia/list-blocks next to them, such as a read more link in the card of a query loop, as the edits of leitvia/compose-page do, in order, so later IDs count from the result; replace puts a new block in place of one, and all of them work on the top level of older content too (blocks of running text, no section of a pattern). The blocks change in one write: the first edit that fails rejects the call, and target.block with edit (its index) name it. status publishes a draft, schedules it (future, with a date) or takes a post back to draft or pending; like every change it follows the autonomy level, so at a lower level it waits in a change package, and publishing needs the right to publish when it is applied. Terms, fields, rows, featured image and template follow the rules of leitvia/create-content; terms replace those of their taxonomy, and template switches the post to another template of the contract (page-landing for a page). Instead of blocks, content replaces the whole content with block markup, for example to turn classic content into blocks; the new content may hold no classic block. parent moves a page below another page of the same type, 0 to the top level; a page cannot go below itself or one of its subpages. Read the post with leitvia/get-page-outline first and send its hash as base_hash. A slug or parent change is a URL change and lands at most as a suggestion; after a slug change leitvia/repair-links with auto points the links of other posts to the new address, after a parent change leitvia/repair-links with from and to. Per block, attributes changes attributes from leitvia/list-blocks as in leitvia/update-block; for the image of a block use leitvia/update-block.",
+			"description": "Updates title, excerpt, slug, date, status, author, terms, fields, rows of repeaters, featured image, comment status and the texts and button links of several blocks of one post in one operation, blocks found by their ID from the outline. Per block, url changes the one link of a text too, link_text names the part that stays linked, add_link sets a new link on a passage, replace_text changes words in a text and keeps its links and inline formatting, in classic blocks too, and caption the caption of a figure, as in leitvia/update-block; remove, repeat, move and insert (with position) take blocks out of their parent, copy them, move them or add a block of leitvia/list-blocks next to them, such as a read more link in the card of a query loop, as the edits of leitvia/compose-page do, in order, so later IDs count from the result; replace puts a new block in place of one, wrap puts a block and the blocks after it unchanged into a group with a block style such as a notice box (unwrap takes them out again), and all of them work on the top level of older content too (blocks of running text, no section of a pattern). The blocks change in one write: the first edit that fails rejects the call, and target.block with edit (its index) name it. status publishes a draft, schedules it (future, with a date) or takes a post back to draft or pending; like every change it follows the autonomy level, so at a lower level it waits in a change package, and publishing needs the right to publish when it is applied. Terms, fields, rows, featured image and template follow the rules of leitvia/create-content; terms replace those of their taxonomy, and template switches the post to another template of the contract (page-landing for a page). Instead of blocks, content replaces the whole content with block markup, for example to turn classic content into blocks; the new content may hold no classic block. parent moves a page below another page of the same type, 0 to the top level; a page cannot go below itself or one of its subpages. Read the post with leitvia/get-page-outline first and send its hash as base_hash. A slug or parent change is a URL change and lands at most as a suggestion; after a slug change leitvia/repair-links with auto points the links of other posts to the new address, after a parent change leitvia/repair-links with from and to. Per block, attributes changes attributes from leitvia/list-blocks as in leitvia/update-block; for the image of a block use leitvia/update-block.",
 			"category": "leitvia",
 			"group": "maintain",
 			"input_schema": {
@@ -13768,7 +14274,7 @@
 								},
 								"replace_text": {
 									"type": "object",
-									"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Not together with text.",
+									"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. So does any other block with markup of its own, such as a classic block (core/freeform, tadv/classic-paragraph) or a table: only its text changes, the markup stays byte for byte and only the new words are checked. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Words also kept in its comment attributes are refused. Not together with text.",
 									"properties": {
 										"find": {
 											"type": "string",
@@ -13870,18 +14376,18 @@
 									"description": "With insert or move only: after (the default) or before the block of the edit, or of move."
 								},
 								"insert": {
-									"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of older content (a paragraph, an image, a classic block, no section of a pattern) the top level is the parent.",
+									"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of a page (a paragraph, an image or a classic block of older content, or a section of a pattern, which stays as it is) the top level is the parent. For steps that replace a block, insert the new one first, check it, then remove the old one.",
 									"type": "object",
 									"properties": {
 										"block": {
 											"type": "string",
 											"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-											"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+											"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 										},
 										"text": {
 											"type": "string",
 											"maxLength": 5000,
-											"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+											"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 										},
 										"link_text": {
 											"type": "string",
@@ -13945,6 +14451,11 @@
 												"rows"
 											],
 											"additionalProperties": false
+										},
+										"caption": {
+											"type": "string",
+											"maxLength": 1000,
+											"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 										},
 										"attributes": {
 											"type": "object",
@@ -14084,12 +14595,12 @@
 													"block": {
 														"type": "string",
 														"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 													},
 													"text": {
 														"type": "string",
 														"maxLength": 5000,
-														"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+														"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 													},
 													"link_text": {
 														"type": "string",
@@ -14153,6 +14664,11 @@
 															"rows"
 														],
 														"additionalProperties": false
+													},
+													"caption": {
+														"type": "string",
+														"maxLength": 1000,
+														"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 													},
 													"attributes": {
 														"type": "object",
@@ -14292,12 +14808,12 @@
 																"block": {
 																	"type": "string",
 																	"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 																},
 																"text": {
 																	"type": "string",
 																	"maxLength": 5000,
-																	"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+																	"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 																},
 																"link_text": {
 																	"type": "string",
@@ -14361,6 +14877,11 @@
 																		"rows"
 																	],
 																	"additionalProperties": false
+																},
+																"caption": {
+																	"type": "string",
+																	"maxLength": 1000,
+																	"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 																},
 																"attributes": {
 																	"type": "object",
@@ -14512,6 +15033,31 @@
 								"replace": {
 									"description": "A new block in place of the block, as insert and then remove, with the rules of both, such as leitvia/consent-embed with url and title in place of a video, audio file or player of another host, or a core/paragraph in place of a classic block. Works on the top level of older content as well. It takes the same block as insert.",
 									"type": "object"
+								},
+								"wrap": {
+									"type": "object",
+									"description": "Puts the block and the blocks after it in the same parent, unchanged, into a new core/group with a block style, such as a heading and a list into a notice box: their text, bold, code and links stay as they are. Works in a section and on the top level of running text. The group gets the ID of the block, the blocks move one level deeper. To rewrite the text, use insert instead.",
+									"properties": {
+										"count": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 50,
+											"description": "Number of blocks from this one on that go into the group, 1 (the default) for the block alone."
+										},
+										"className": {
+											"type": "string",
+											"pattern": "^is-style-[a-z0-9-]+$",
+											"description": "Block style of the group: is-style-note, is-style-tip, is-style-warning or is-style-success for a notice box, or another style of core/group from leitvia/list-blocks."
+										}
+									},
+									"required": [
+										"className"
+									],
+									"additionalProperties": false
+								},
+								"unwrap": {
+									"type": "boolean",
+									"description": "Replaces a core/group, such as a notice box, by its blocks, unchanged; the reverse of wrap. The blocks take the place and the ID of the group and of the blocks after it."
 								}
 							},
 							"required": [
@@ -15573,7 +16119,7 @@
 		{
 			"name": "leitvia/update-seo",
 			"label": "Update SEO data",
-			"description": "Writes SEO title, meta description, robots and Open Graph of one post through the active SEO plugin. The heading of the page stays. og_title (at most 90 characters) and og_description (at most 200) are the title and text of the preview when the page is shared, og_image its image as the ID of an image from leitvia/list-media (0 hands it back); without them the preview takes the SEO title and description and the featured image, else the logo or site icon. Without an SEO plugin Leitvia Studio prints them as Open Graph and Twitter Card tags. It covers posts, pages and entries in Yoast SEO, Rank Math, SEOPress or The SEO Framework; without an SEO plugin Leitvia Studio stores them and prints them in the head, the title as written, followed by \" | \" and the site name where it fits (leitvia/set-seo-titles); with another SEO plugin it is rejected with leitvia_no_seo_plugin. Read the post with leitvia/get-seo first and send its hash as base_hash. A title has at most 60 characters (the front page 75, for the name of the site and its claim), a description 50 to 160; an empty string hands the field back to the template of the plugin, without a plugin to what WordPress prints. Say only what the page says: every number in title or description must appear in the title, excerpt or content of the post. A star rating (a number beside a star sign or written as 4.8/5) needs the confirmed aggregate_rating of leitvia/set-organization and must equal its value; its count of reviews counts as said, and so does a number a waiting change of the same package key brings to the page. schema_type sets the type of the page in structured data (AboutPage for an about page, none for no article), in Yoast SEO, Rank Math or Leitvia Studio. Autonomy and change packages work as for leitvia/update-content; a live write gets a change package for leitvia/rollback. term in place of post sets title and description of a category, tag or other term (the meta of its archive) in Rank Math, SEOPress or Yoast SEO, without an SEO plugin in Leitvia Studio; send the hash of the term from get-seo as base_hash. The facts count against the name and description of the term. Yoast SEO keeps them in a setting of its own, so there the change waits in a change package for a person; The SEO Framework is not supported for terms.",
+			"description": "Writes SEO title, meta description, robots and Open Graph of one post through the active SEO plugin. The heading of the page stays. og_title (at most 90 characters) and og_description (at most 200) are the title and text of the preview when the page is shared, og_image its image as the ID of an image from leitvia/list-media (0 hands it back); without them the preview takes the SEO title and description and the featured image, else the logo or site icon. Without an SEO plugin Leitvia Studio prints them as Open Graph and Twitter Card tags. It covers posts, pages and entries in Yoast SEO, Rank Math, SEOPress or The SEO Framework; without an SEO plugin Leitvia Studio stores them and prints them in the head, the title as written, followed by \" | \" and the site name where it fits (leitvia/set-seo-titles); with another SEO plugin it is rejected with leitvia_no_seo_plugin. Read the post with leitvia/get-seo first and send its hash as base_hash. A title has at most 60 characters (the front page 75, for the name of the site and its claim), a description 50 to 160 (else written with a notice); an empty string hands the field back to the template of the plugin, without a plugin to what WordPress prints. Say only what the page says: every number in title or description must appear in the title, excerpt or content of the post. A star rating (a number beside a star sign or written as 4.8/5) needs the confirmed aggregate_rating of leitvia/set-organization and must equal its value; its count of reviews counts as said, and so does a number a waiting change of the same package key brings to the page. schema_type sets the type of the page in structured data (AboutPage for an about page, none for no article), in Yoast SEO, Rank Math or Leitvia Studio. Autonomy and change packages work as for leitvia/update-content; a live write gets a change package for leitvia/rollback. term in place of post sets title and description of a category, tag or other term (the meta of its archive) in Rank Math, SEOPress or Yoast SEO, without an SEO plugin in Leitvia Studio; send the hash of the term from get-seo as base_hash. The facts count against the name and description of the term. Yoast SEO keeps them in a setting of its own, so there the change waits in a change package for a person; The SEO Framework is not supported for terms.",
 			"category": "leitvia",
 			"group": "maintain",
 			"input_schema": {
@@ -15596,6 +16142,10 @@
 					"title": {
 						"type": "string",
 						"maxLength": 200
+					},
+					"keep_length": {
+						"type": "boolean",
+						"description": "true takes a longer title as it is, for a title that ranks on the old site and moves along unchanged; the length is no reason to refuse then. Never for a new title."
 					},
 					"description": {
 						"type": "string",
@@ -16121,7 +16671,7 @@
 								},
 								"replace_text": {
 									"type": "object",
-									"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Not together with text.",
+									"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. So does any other block with markup of its own, such as a classic block (core/freeform, tadv/classic-paragraph) or a table: only its text changes, the markup stays byte for byte and only the new words are checked. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Words also kept in its comment attributes are refused. Not together with text.",
 									"properties": {
 										"find": {
 											"type": "string",
@@ -16306,18 +16856,18 @@
 									"description": "With insert or move only: after (the default) or before the block of the edit, or of move."
 								},
 								"insert": {
-									"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of older content (a paragraph, an image, a classic block, no section of a pattern) the top level is the parent.",
+									"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of a page (a paragraph, an image or a classic block of older content, or a section of a pattern, which stays as it is) the top level is the parent. For steps that replace a block, insert the new one first, check it, then remove the old one.",
 									"type": "object",
 									"properties": {
 										"block": {
 											"type": "string",
 											"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-											"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+											"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 										},
 										"text": {
 											"type": "string",
 											"maxLength": 5000,
-											"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+											"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 										},
 										"link_text": {
 											"type": "string",
@@ -16381,6 +16931,11 @@
 												"rows"
 											],
 											"additionalProperties": false
+										},
+										"caption": {
+											"type": "string",
+											"maxLength": 1000,
+											"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 										},
 										"attributes": {
 											"type": "object",
@@ -16520,12 +17075,12 @@
 													"block": {
 														"type": "string",
 														"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 													},
 													"text": {
 														"type": "string",
 														"maxLength": 5000,
-														"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+														"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 													},
 													"link_text": {
 														"type": "string",
@@ -16589,6 +17144,11 @@
 															"rows"
 														],
 														"additionalProperties": false
+													},
+													"caption": {
+														"type": "string",
+														"maxLength": 1000,
+														"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 													},
 													"attributes": {
 														"type": "object",
@@ -16728,12 +17288,12 @@
 																"block": {
 																	"type": "string",
 																	"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 																},
 																"text": {
 																	"type": "string",
 																	"maxLength": 5000,
-																	"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+																	"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 																},
 																"link_text": {
 																	"type": "string",
@@ -16797,6 +17357,11 @@
 																		"rows"
 																	],
 																	"additionalProperties": false
+																},
+																"caption": {
+																	"type": "string",
+																	"maxLength": 1000,
+																	"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 																},
 																"attributes": {
 																	"type": "object",
@@ -16948,6 +17513,31 @@
 								"replace": {
 									"description": "A new block in place of the block, as insert and then remove, with the rules of both, such as leitvia/consent-embed with url and title in place of a video, audio file or player of another host, or a core/paragraph in place of a classic block. Works on the top level of older content as well. It takes the same block as insert.",
 									"type": "object"
+								},
+								"wrap": {
+									"type": "object",
+									"description": "Puts the block and the blocks after it in the same parent, unchanged, into a new core/group with a block style, such as a heading and a list into a notice box: their text, bold, code and links stay as they are. Works in a section and on the top level of running text. The group gets the ID of the block, the blocks move one level deeper. To rewrite the text, use insert instead.",
+									"properties": {
+										"count": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 50,
+											"description": "Number of blocks from this one on that go into the group, 1 (the default) for the block alone."
+										},
+										"className": {
+											"type": "string",
+											"pattern": "^is-style-[a-z0-9-]+$",
+											"description": "Block style of the group: is-style-note, is-style-tip, is-style-warning or is-style-success for a notice box, or another style of core/group from leitvia/list-blocks."
+										}
+									},
+									"required": [
+										"className"
+									],
+									"additionalProperties": false
+								},
+								"unwrap": {
+									"type": "boolean",
+									"description": "Replaces a core/group, such as a notice box, by its blocks, unchanged; the reverse of wrap. The blocks take the place and the ID of the group and of the blocks after it."
 								},
 								"attributes": {
 									"type": "object",
@@ -17334,7 +17924,7 @@
 								},
 								"replace_text": {
 									"type": "object",
-									"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Not together with text.",
+									"description": "Replaces words in the text of a paragraph, heading, list item, button, citation or summary and keeps every link with its target and inline formatting such as strong and em, also in a text with several links, where text is refused. So does any other block with markup of its own, such as a classic block (core/freeform, tadv/classic-paragraph) or a table: only its text changes, the markup stays byte for byte and only the new words are checked. find must stand once in the text and within one run of text: words across a link or formatting, such as a price in strong with the words around it, are refused, so replace the part inside on its own. Words also kept in its comment attributes are refused. Not together with text.",
 									"properties": {
 										"find": {
 											"type": "string",
@@ -17519,18 +18109,18 @@
 									"description": "With insert or move only: after (the default) or before the block of the edit, or of move."
 								},
 								"insert": {
-									"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of older content (a paragraph, an image, a classic block, no section of a pattern) the top level is the parent.",
+									"description": "A new block right after the block (or before it with position before), in the same parent, such as leitvia/form-errors with gravityforms/form inside or leitvia/consent-embed; a static block starts from the example of the catalog. Later edits reach it and its inner blocks by the IDs they get. On the top level of a page (a paragraph, an image or a classic block of older content, or a section of a pattern, which stays as it is) the top level is the parent. For steps that replace a block, insert the new one first, check it, then remove the old one.",
 									"type": "object",
 									"properties": {
 										"block": {
 											"type": "string",
 											"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-											"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+											"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 										},
 										"text": {
 											"type": "string",
 											"maxLength": 5000,
-											"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+											"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 										},
 										"link_text": {
 											"type": "string",
@@ -17594,6 +18184,11 @@
 												"rows"
 											],
 											"additionalProperties": false
+										},
+										"caption": {
+											"type": "string",
+											"maxLength": 1000,
+											"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 										},
 										"attributes": {
 											"type": "object",
@@ -17733,12 +18328,12 @@
 													"block": {
 														"type": "string",
 														"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+														"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 													},
 													"text": {
 														"type": "string",
 														"maxLength": 5000,
-														"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+														"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 													},
 													"link_text": {
 														"type": "string",
@@ -17802,6 +18397,11 @@
 															"rows"
 														],
 														"additionalProperties": false
+													},
+													"caption": {
+														"type": "string",
+														"maxLength": 1000,
+														"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 													},
 													"attributes": {
 														"type": "object",
@@ -17941,12 +18541,12 @@
 																"block": {
 																	"type": "string",
 																	"pattern": "^[a-z0-9-]+/[a-z0-9-]+$",
-																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button) or core/button (text and url; className is-style-outline for the second one). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
+																	"description": "Name of a block from leitvia/list-blocks, such as leitvia/consent-embed, or core/paragraph, core/heading, core/separator, core/site-logo, core/image (image with id and alt), core/buttons (inner: one or two core/button), core/button (text and url; className is-style-outline for the second one), core/list (inner: core/list-item with text; attributes ordered true for numbered steps), core/table (table with head and rows, caption), core/code (text, line breaks kept; className is-style-terminal for commands), core/group (inner; className is-style-note, is-style-tip, is-style-warning or is-style-success for a notice) or core/details (text is the question, inner the answer; inside leitvia/faq as its questions). Inner blocks may also be other blocks that render on the server, such as gravityforms/form."
 																},
 																"text": {
 																	"type": "string",
 																	"maxLength": 5000,
-																	"description": "Plain text of a new paragraph, heading, list item or button; a line break (a new line or <br>) becomes a br, other markup stays text."
+																	"description": "Plain text of a new paragraph, heading, list item, button or details summary; a line break (a new line or <br>) becomes a br, other markup stays text. In a core/code the text stays as typed, line breaks included."
 																},
 																"link_text": {
 																	"type": "string",
@@ -18010,6 +18610,11 @@
 																		"rows"
 																	],
 																	"additionalProperties": false
+																},
+																"caption": {
+																	"type": "string",
+																	"maxLength": 1000,
+																	"description": "Caption of an image, video, audio, gallery, table or embed as plain text; empty removes it."
 																},
 																"attributes": {
 																	"type": "object",
@@ -18161,6 +18766,31 @@
 								"replace": {
 									"description": "A new block in place of the block, as insert and then remove, with the rules of both, such as leitvia/consent-embed with url and title in place of a video, audio file or player of another host, or a core/paragraph in place of a classic block. Works on the top level of older content as well. It takes the same block as insert.",
 									"type": "object"
+								},
+								"wrap": {
+									"type": "object",
+									"description": "Puts the block and the blocks after it in the same parent, unchanged, into a new core/group with a block style, such as a heading and a list into a notice box: their text, bold, code and links stay as they are. Works in a section and on the top level of running text. The group gets the ID of the block, the blocks move one level deeper. To rewrite the text, use insert instead.",
+									"properties": {
+										"count": {
+											"type": "integer",
+											"minimum": 1,
+											"maximum": 50,
+											"description": "Number of blocks from this one on that go into the group, 1 (the default) for the block alone."
+										},
+										"className": {
+											"type": "string",
+											"pattern": "^is-style-[a-z0-9-]+$",
+											"description": "Block style of the group: is-style-note, is-style-tip, is-style-warning or is-style-success for a notice box, or another style of core/group from leitvia/list-blocks."
+										}
+									},
+									"required": [
+										"className"
+									],
+									"additionalProperties": false
+								},
+								"unwrap": {
+									"type": "boolean",
+									"description": "Replaces a core/group, such as a notice box, by its blocks, unchanged; the reverse of wrap. The blocks take the place and the ID of the group and of the blocks after it."
 								},
 								"attributes": {
 									"type": "object",
