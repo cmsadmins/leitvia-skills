@@ -1,5 +1,5 @@
 {
-	"studio": "1.3.68",
+	"studio": "1.3.69",
 	"abilities": [
 		{
 			"name": "leitvia/activate-token-set",
@@ -89,6 +89,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -327,6 +334,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -471,6 +485,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -739,6 +760,10 @@
 					},
 					"dryRun": {
 						"type": "boolean"
+					},
+					"complete": {
+						"type": "boolean",
+						"description": "Whether the run is done: package 0 and no step waiting or rejected. With package 0 and complete false another run changes nothing; report the steps that wait or were rejected to a person."
 					},
 					"applied": {
 						"type": "array",
@@ -2102,6 +2127,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -3395,6 +3427,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -3518,6 +3557,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -3694,6 +3740,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -3815,6 +3868,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -3972,6 +4032,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -4083,6 +4150,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -4200,6 +4274,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -4420,6 +4501,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -4552,6 +4640,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -4683,6 +4778,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -5157,7 +5259,7 @@
 		{
 			"name": "leitvia/get-package",
 			"label": "Get change package",
-			"description": "Returns a change package with its operations: status, the post each applied operation wrote, conflicts and, for open operations, a block diff against the current state (per block added, removed, moved or changed with text before and after and the changed attributes). applied.post is the ID a new post got, applied.hash its hash after the write. preview is the link to the changed page with the open operations applied: it shows them only to a person logged in who may edit that page, a visitor without login goes to the login first; send the diff to anyone else.",
+			"description": "Returns a change package with its operations: status, the post each applied operation wrote, conflicts and, for open operations, a block diff against the current state (per block added, removed, moved or changed with text before and after, for a block without text its label, address or image, and the changed attributes with their values in attrs; a value with keys such as the content model one entry per changed key, whole). applied.post is the ID a new post got, applied.hash its hash after the write. A large package reads in two steps: summary true gives each operation with target, status, level, findings and the number of changes (changes) instead of the diff, operations with IDs gives the full diff of those only. preview is the link to the changed page with the open operations applied: it shows them only to a person logged in who may edit that page, a visitor without login goes to the login first; send the diff to anyone else.",
 			"category": "leitvia",
 			"group": "read",
 			"input_schema": {
@@ -5167,6 +5269,19 @@
 						"type": "integer",
 						"minimum": 1,
 						"description": "Change package ID."
+					},
+					"summary": {
+						"type": "boolean",
+						"default": false,
+						"description": "true: per operation the number of changes instead of the diff."
+					},
+					"operations": {
+						"type": "array",
+						"items": {
+							"type": "integer",
+							"minimum": 1
+						},
+						"description": "IDs of the operations to return, all by default."
 					}
 				},
 				"required": [
@@ -5884,7 +5999,7 @@
 		{
 			"name": "leitvia/get-site-health",
 			"label": "Get site health",
-			"description": "Returns the versions of WordPress, PHP, the theme and the plugins and the updates WordPress knows of, read from its last update check; nothing is requested. mcp gives the address of the MCP server of Leitvia Studio (url), its protocol revisions (protocols) and the version of an active MCP Adapter (version, empty without one); the server answers without the adapter. Needs a user who may view the Site Health checks, usually an administrator, or the agent role.",
+			"description": "Returns the versions of WordPress, PHP, the theme and the plugins and the updates WordPress knows of, read from its last update check; nothing is requested. mcp gives the address of the MCP server of Leitvia Studio (url), its protocol revisions (protocols) and the version of an active MCP Adapter (version, empty without one); the server answers without the adapter. addons holds what add-ons report about themselves by their slug, such as whether they are set up. Needs a user who may view the Site Health checks, usually an administrator, or the agent role.",
 			"category": "leitvia",
 			"group": "read",
 			"input_schema": [],
@@ -6310,6 +6425,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -7541,6 +7663,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -8524,6 +8653,9 @@
 						},
 						"reason": {
 							"type": "string"
+						},
+						"reasonCode": {
+							"type": "string"
 						}
 					}
 				}
@@ -8636,6 +8768,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -8975,6 +9114,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -9117,6 +9263,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -10248,6 +10401,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -10509,6 +10669,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -10661,6 +10828,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -10773,6 +10947,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -10919,6 +11100,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -11054,6 +11242,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -11181,6 +11376,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -11524,6 +11726,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -11910,6 +12119,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -12038,6 +12254,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -12203,6 +12426,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -12316,6 +12546,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -12428,6 +12665,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -12573,6 +12817,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -12685,6 +12936,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -12712,7 +12970,7 @@
 		{
 			"name": "leitvia/set-site-identity",
 			"label": "Set site identity",
-			"description": "Sets the site title, the tagline, the logo and the site icon. logo and icon are image IDs from leitvia/list-media or leitvia/add-media, 0 removes them. The logo is the one core/site-logo shows in the header and WordPress hands out as custom logo, the title is the text of core/site-title and the start of every page title in the browser, the tagline that of core/site-tagline; so the header needs no image block for the logo. The icon is the small image of browser tabs and bookmarks, square and at least 512 pixels wide; notice says so otherwise. Only the fields you send change, an empty string clears the tagline. base_hash is empty. Like every setting it waits in a change package for a person.",
+			"description": "Sets the site title, the tagline, the logo and the site icon. logo and icon are image IDs from leitvia/list-media or leitvia/add-media, 0 removes them. The logo is the one core/site-logo shows in the header and WordPress hands out as custom logo, the title is the text of core/site-title and the start of every page title in the browser, the tagline that of core/site-tagline; so the header needs no image block for the logo. The icon is the small image of browser tabs and bookmarks, square and at least 512 pixels wide; notice says so otherwise. logo_dark is a light version of the logo that core/site-logo shows instead while the active token set has a dark background (surface). Only the fields you send change, an empty string clears the tagline. base_hash is empty. Like every setting it waits in a change package for a person.",
 			"category": "leitvia",
 			"group": "setup",
 			"input_schema": {
@@ -12731,6 +12989,10 @@
 						"minimum": 0
 					},
 					"icon": {
+						"type": "integer",
+						"minimum": 0
+					},
+					"logo_dark": {
 						"type": "integer",
 						"minimum": 0
 					},
@@ -12809,6 +13071,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -12836,7 +13105,7 @@
 		{
 			"name": "leitvia/set-variation",
 			"label": "Set style variation",
-			"description": "Applies a style variation of the contract to the global styles of the active theme: a full variation replaces them, a colors or typography variation replaces only its part. Names come from the style variations of leitvia/get-contract. heading and body set fonts of leitvia/list-fonts for headings and text over that. The base hash is the hash of the global styles. leitvia/get-tokens returns it as hash.",
+			"description": "Applies a style variation of the contract to the global styles of the active theme: a full variation replaces them, a colors or typography variation replaces only its part. Names come from the style variations of leitvia/get-contract. heading and body set fonts of leitvia/list-fonts for headings and text over that. It replaces the presets of an active token set, which notice then names: set the variation first and the token set after it. The base hash is the hash of the global styles. leitvia/get-tokens returns it as hash.",
 			"category": "leitvia",
 			"group": "setup",
 			"input_schema": {
@@ -12946,6 +13215,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -13059,6 +13335,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -14162,6 +14445,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -15267,6 +15557,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -15464,6 +15761,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -15656,6 +15960,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -15822,6 +16133,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -15956,6 +16274,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -16088,6 +16413,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -16266,6 +16598,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -16387,6 +16726,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -16506,6 +16852,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -17634,6 +17987,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -17756,6 +18116,13 @@
 					},
 					"notice": {
 						"type": "string"
+					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
 					},
 					"slug_changed": {
 						"type": "object",
@@ -18879,6 +19246,13 @@
 					"notice": {
 						"type": "string"
 					},
+					"notices": {
+						"type": "array",
+						"items": {
+							"type": "object"
+						},
+						"description": "The notice as data: code, message and what it concerns, such as setting_shadowed_by_organization with the setting, the fields of the business details and the ability that changes them."
+					},
 					"slug_changed": {
 						"type": "object",
 						"description": "The slug asked for (requested) is taken or reserved, so the address uses slug instead, on publishing at the latest."
@@ -18916,6 +19290,7 @@
 			"leitvia_check_failed",
 			"leitvia_cli_no_user",
 			"leitvia_deprecated_pattern",
+			"leitvia_dry_run",
 			"leitvia_empty_block",
 			"leitvia_execution_failed",
 			"leitvia_forbidden",
@@ -18934,6 +19309,7 @@
 			"leitvia_no_seo_plugin",
 			"leitvia_not_found",
 			"leitvia_out_of_scope",
+			"leitvia_override_pattern",
 			"leitvia_package_changed",
 			"leitvia_package_closed",
 			"leitvia_page_missing",
@@ -19105,6 +19481,16 @@
 					"leitvia/get-pattern"
 				],
 				"retry": "once"
+			},
+			{
+				"code": "leitvia_dry_run",
+				"status": 409,
+				"reason": "dry_run",
+				"message": "A dry run writes nothing. Run the recipe without dryRun to write.",
+				"next_ability": [
+					""
+				],
+				"retry": "never"
 			},
 			{
 				"code": "leitvia_empty_block",
@@ -19335,6 +19721,16 @@
 			{
 				"code": "leitvia_invalid_input",
 				"status": 422,
+				"reason": "provider",
+				"message": "Coordinates are off on this site. Ask a person to choose a service under Leitvia › Settings › Coordinates; until then leave latitude and longitude empty.",
+				"next_ability": [
+					""
+				],
+				"retry": "never"
+			},
+			{
+				"code": "leitvia_invalid_input",
+				"status": 422,
 				"reason": "groups",
 				"message": "Every form key needs lower case letters, digits or hyphens and a group name of 1 to 160 characters.",
 				"next_ability": [
@@ -19346,7 +19742,7 @@
 				"code": "leitvia_invalid_input",
 				"status": 422,
 				"reason": "types",
-				"message": "Every kind needs a key of lower case letters, digits or hyphens, a name, at least one duration of 15, 30 or 60 minutes, at least one time window as HH:MM from and to, and a place: phone, or link with an https link_url.",
+				"message": "Every kind needs a key of lower case letters, digits or hyphens, a name, at least one duration of 15, 30, 45, 60, 90 or 120 minutes, at least one time window as HH:MM from and to, and a place: phone, onsite, entry, or link with an https link_url.",
 				"next_ability": [
 					""
 				],
@@ -19929,6 +20325,16 @@
 					""
 				],
 				"retry": "once"
+			},
+			{
+				"code": "leitvia_override_pattern",
+				"status": 422,
+				"reason": "overrides",
+				"message": "The pattern %1$s cannot replace %2$s: it must be registered and have the same first category. List the patterns and pick one of that category.",
+				"next_ability": [
+					"leitvia/list-patterns"
+				],
+				"retry": "never"
 			},
 			{
 				"code": "leitvia_package_changed",
