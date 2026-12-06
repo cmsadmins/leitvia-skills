@@ -28,17 +28,28 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual, parseArgs } from 'node:util';
 
-const root = resolve( dirname( fileURLToPath( import.meta.url ) ), '../../..' );
-const scenarios = join( root, 'packages/leitvia-skills/scenarios' );
-const fixtures = join( root, 'packages/leitvia-skills/tests/fixtures' );
+// The package folder holds scenarios, fixtures and handbook, in the monorepo and in the standalone mirror alike. The
+// root is the monorepo (dev/playground, .cache) or, in the mirror, the package folder itself.
+const pkg = resolve( dirname( fileURLToPath( import.meta.url ) ), '..' );
+const monorepo = ( () => {
+	try {
+		return JSON.parse( readFileSync( join( pkg, '../../package.json' ), 'utf8' ) ).name === 'leitvia-monorepo';
+	} catch {
+		return false;
+	}
+} )();
+const root = monorepo ? resolve( pkg, '../..' ) : pkg;
+const scenarios = join( pkg, 'scenarios' );
+const fixtures = join( pkg, 'tests/fixtures' );
 const annotations = new Map(
-	JSON.parse( readFileSync( join( root, 'packages/leitvia-skills/handbook/abilities.json' ), 'utf8' ) )
+	JSON.parse( readFileSync( join( pkg, 'handbook/abilities.json' ), 'utf8' ) )
 		.abilities.map( ( ability ) => [ ability.name, ability.annotations ] )
 );
 
 const { values, positionals } = parseArgs( {
 	allowPositionals: true,
 	options: {
+		help: { type: 'boolean', default: false },
 		port: { type: 'string', default: '9400' },
 		'expect-only': { type: 'boolean', default: false },
 		url: { type: 'string' },
@@ -48,6 +59,10 @@ const { values, positionals } = parseArgs( {
 		'boot-timeout': { type: 'string', default: '180' },
 	},
 } );
+if ( values.help ) {
+	console.log( readFileSync( fileURLToPath( import.meta.url ), 'utf8' ).match( /\/\*\*\r?\n([\s\S]*?)\*\// )[ 1 ].replace( /^ \* ?/gm, '' ) );
+	process.exit( 0 );
+}
 if ( values[ 'expect-only' ] && ! values.url ) {
 	console.error( '--expect-only needs --url <url> of the running site.' );
 	process.exit( 2 );
@@ -124,6 +139,9 @@ function running() {
  * @return {Promise<{url: string, password: string, stop: Function}>} Site.
  */
 async function boot( setup ) {
+	if ( ! existsSync( join( root, 'dev/playground/start.mjs' ) ) ) {
+		throw new Error( 'Booting a site needs dev/playground/start.mjs of the monorepo; in the standalone mirror use --expect-only --url <url> against a running site.' );
+	}
 	const dir = mkdtempSync( join( tmpdir(), 'leitvia-scenario-' ) );
 	const steps = join( dir, 'steps.json' );
 	writeFileSync( steps, JSON.stringify( setup ) );

@@ -1,6 +1,6 @@
 # Free and Leitvia Pro
 
-Free is the theme Leitvia, Leitvia Studio and the skills of this package. Leitvia Pro is a plugin of its own with a license from https://leitvia.com/pricing/. It adds recipes per industry, more patterns, token sets, fonts and blocks; its larger plans add moving page builder content, stage to live, Figma and many sites at once. Pro brings its own abilities and skills.
+Free is the theme Leitvia, Leitvia Studio and the skills of this package. Leitvia Pro is a plugin of its own with a license from its plans page ([links](links.md#pro)). It adds recipes per industry, more patterns, token sets, fonts and blocks; its larger plans add moving page builder content, stage to live, Figma and many sites at once. Pro brings its own abilities and skills.
 
 **Is Pro on the site.** Pro is active when `leitvia/get-site-health` lists the plugin Leitvia Pro with `active` true, or when `tools/list` holds tools that are not in the index of [the handbook](README.md#abilities). A recipe of Pro that the license does not unlock has `available` false, a `reason` and a `reasonCode` in `leitvia/list-recipes` that names the cause: `plugins_missing`, `invalid`, `unavailable` from Studio, or a code of Pro. `leitvia/get-site-health` reports the license of Pro under `addons`: plan, whether it is valid and active, whether it is a test license, and what it unlocks. An ability that needs a larger plan answers `leitvia_forbidden`; do not repeat it, tell the person. Check this once per task, before you choose a skill.
 

@@ -81,11 +81,15 @@ Keep the password out of files you commit and out of chats.
 
 Leitvia Studio runs the MCP server `leitvia` at `https://example.org/wp-json/leitvia-studio/v1/mcp` (streamable HTTP, revisions 2026-07-28 and 2025-11-25); no other plugin is needed. On a site of a multisite network in a subdirectory the path starts at the site: `https://example.org/club/wp-json/leitvia-studio/v1/mcp`. Replace `example.org` with your site in each example.
 
+To keep the context of the agent small, add the task as `group`: `https://example.org/wp-json/leitvia-studio/v1/mcp?group=build` lists the read tools and those that build pages, `setup` those that set up the site, `maintain` those that maintain content, `read` the read tools alone; `setup,build` combines groups. Without it every tool is listed. The assistant Connect agent of Leitvia Studio fills it in under What for.
+
 A client signs in in one of two ways: with OAuth, where a person agrees in the browser, or with the application password of the agent user as a header.
 
 #### Sign in with OAuth
 
-OAuth needs HTTPS and the setting **Connect over OAuth** under **Leitvia › AI and agents › Agents › Connections** (on by default). When you add the server, the client opens the page **Connect agent** of the site. Sign in there as an administrator, choose the agent user the client works as and tick write if it may change the site; reading is always included. You can also choose yourself: then the connection reads only, unless an add-on shows change packages for approval in the chat, where you approve them in its view, never the model. A connection as yourself has no refresh token: after an hour you agree again. Every connection is listed under **Connections**, where you close it.
+OAuth needs HTTPS and the setting **Connect over OAuth** under **Leitvia › AI and agents › Agents › Advanced** (on by default). When you add the server, the client opens the page **Connect agent** of the site. Sign in there as an administrator, choose the agent user the client works as and tick write if it may change the site; reading is always included. You can also choose yourself: then the connection reads only, unless an add-on shows change packages for approval in the chat, where you approve them in its view, never the model. A connection as yourself has no refresh token: after an hour you agree again. Every connection is listed under **Connections**, where you close it.
+
+Dynamic client registration (**Allow dynamic client registration** under Advanced) is off by default: Claude and other current clients name themselves by URL (CIMD) and need none. The assistant Connect agent turns it on for ChatGPT and says so. Turn it on yourself only for an older client that registers itself; a site that had it on keeps it on.
 
 - **claude.ai and Claude Desktop:** add a custom connector (Customize, Connectors, Add custom connector) with the address of the MCP server.
 - **ChatGPT:** add a custom MCP server with the address and OAuth as authentication. The menus of ChatGPT change often; the help of OpenAI names the current path.
