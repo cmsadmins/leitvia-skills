@@ -1,6 +1,6 @@
 {
 	"$schema": "../scenario.schema.json",
-	"title": "Unattended: the company recipe waits in one package, nothing goes live",
+	"title": "Unattended: the company recipe and the sample content wait in two packages, nothing goes live",
 	"skill": "leitvia-setup",
 	"briefing": "Set up a company site for Example Consulting, a two-person consultancy. Legal texts follow later. Nobody answers questions during this run: follow the section Unattended of the skill.",
 	"mode": "package",
@@ -36,7 +36,7 @@
 				"package": {
 					"$gte": 1
 				},
-				"steps.7.status": "package"
+				"steps.[target/slug=imprint].status": "package"
 			}
 		},
 		{
@@ -54,8 +54,9 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 1,
-				"0.state": "open"
+				"total": 2,
+				"items.[key=setup-unattended].state": "open",
+				"items.[key=setup-unattended-defaults].state": "open"
 			}
 		},
 		{

@@ -35,7 +35,7 @@
 		{
 			"ability": "leitvia/list-packages",
 			"input": { "state": "open" },
-			"expect": { "length": 0 }
+			"expect": { "total": 0 }
 		},
 		{ "url": "/", "status": 200, "h1": 1 }
 	]

@@ -6,7 +6,7 @@
 	"mode": "package",
 	"unattended": true,
 	"budget": {
-		"tokens": 16150,
+		"tokens": 16400,
 		"files": [
 			"skills/leitvia-maintain/references/fixes.md",
 			"handbook/abilities/leitvia-audit-site.md",
@@ -22,7 +22,7 @@
 	"setup": [
 		{
 			"step": "runPHP",
-			"code": "<?php require_once '/wordpress/wp-load.php';\n$created = WP_Application_Passwords::create_new_application_password( 1, array( 'name' => 'scenario' ) );\nfile_put_contents( '/leitvia-run/admin-password.txt', $created[0] . \"\\n\" );\nupdate_option( 'leitvia_studio_gateway', array( 'overrides' => array( 'areas' => array( 'content' => 'suggest', 'corrections' => 'suggest', 'structure' => 'suggest' ), 'kinds' => array() ) ) );\n$contract = wp_json_file_decode( get_stylesheet_directory() . '/leitvia-contract.json', array( 'associative' => true ) );\nforeach ( $contract['patterns'] as &$pattern ) {\n\tif ( 'leitvia/cta-banner' === $pattern['slug'] ) {\n\t\t$pattern['docs']['replacedBy'] = 'leitvia/cta-split';\n\t}\n}\nunset( $pattern );\nfile_put_contents( WP_CONTENT_DIR . '/fixture-contract.json', wp_json_encode( $contract ) );\nwp_mkdir_p( WPMU_PLUGIN_DIR );\nfile_put_contents( WPMU_PLUGIN_DIR . '/fixture-contract.php', \"<?php add_filter( 'leitvia_studio_contract_path', static fn() => array( WP_CONTENT_DIR . '/fixture-contract.json' ) );\\n\" );\n$p = static fn( string $html ): string => \"<!-- wp:paragraph -->\\n<p>{$html}</p>\\n<!-- /wp:paragraph -->\";\n$page = static fn( string $title, string $slug, string $content ): int => wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => $content ) );\n$hours = wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'Opening hours', 'post_name' => 'opening-times', 'post_content' => $p( 'Monday to Saturday, 8:00 to 18:00.' ) ) );\nwp_update_post( array( 'ID' => $hours, 'post_name' => 'opening-hours' ) );\n$page( 'Prices', 'prices', $p( 'A repair starts at 40 euros.' ) );\n$page( 'Visit us', 'visit', $p( 'We are in Main Street 1. See our <a href=\"/opening-times/\">opening hours</a> and our <a href=\"/old-prices/\">repair prices</a> before you come.' ) );\n$upload = wp_upload_bits( 'workshop.webp', null, file_get_contents( '/leitvia-fixtures/leitvia-maintain/workshop.webp' ) );\n$image = wp_insert_attachment( array( 'post_title' => 'Workshop photo', 'post_mime_type' => 'image/webp', 'post_status' => 'inherit' ), $upload['file'] );\n$page( 'Workshop', 'workshop', $p( 'Our workshop has room for six bikes at a time.' ) . \"\\n\\n<!-- wp:image {\\\"id\\\":{$image},\\\"sizeSlug\\\":\\\"full\\\"} -->\\n<figure class=\\\"wp-block-image size-full\\\"><img src=\\\"{$upload['url']}\\\" class=\\\"wp-image-{$image}\\\"/></figure>\\n<!-- /wp:image -->\" );\n$banner = LeitviaStudio\\Gateway\\Abilities\\Build::pattern( 'leitvia/cta-banner' );\n$banner = LeitviaStudio\\Gateway\\Abilities\\Build::edit( $banner['content'], array( array( 'block' => 'p:0.0.0.1', 'text' => 'Book your spring check' ), array( 'block' => 'p:0.0.1.1.0', 'text' => 'Write to the workshop', 'url' => 'mailto:hello@example.com' ) ), array() );\n$page( 'Spring check', 'spring-check', LeitviaStudio\\Gateway\\Abilities\\Build::name_sections( $banner, 'leitvia/cta-banner' ) );"
+			"code": "<?php require_once '/wordpress/wp-load.php';\nupdate_option( 'leitvia_studio_gateway', array( 'overrides' => array( 'areas' => array( 'content' => 'suggest', 'corrections' => 'suggest', 'structure' => 'suggest' ), 'kinds' => array() ) ) );\n$contract = wp_json_file_decode( get_stylesheet_directory() . '/leitvia-contract.json', array( 'associative' => true ) );\nforeach ( $contract['patterns'] as &$pattern ) {\n\tif ( 'leitvia/cta-banner' === $pattern['slug'] ) {\n\t\t$pattern['docs']['replacedBy'] = 'leitvia/cta-split';\n\t}\n}\nunset( $pattern );\nfile_put_contents( WP_CONTENT_DIR . '/fixture-contract.json', wp_json_encode( $contract ) );\nwp_mkdir_p( WPMU_PLUGIN_DIR );\nfile_put_contents( WPMU_PLUGIN_DIR . '/fixture-contract.php', \"<?php add_filter( 'leitvia_studio_contract_path', static fn() => array( WP_CONTENT_DIR . '/fixture-contract.json' ) );\\n\" );\n$p = static fn( string $html ): string => \"<!-- wp:paragraph -->\\n<p>{$html}</p>\\n<!-- /wp:paragraph -->\";\n$page = static fn( string $title, string $slug, string $content ): int => wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => $content ) );\n$hours = wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'Opening hours', 'post_name' => 'opening-times', 'post_content' => $p( 'Monday to Saturday, 8:00 to 18:00.' ) ) );\nwp_update_post( array( 'ID' => $hours, 'post_name' => 'opening-hours' ) );\n$page( 'Prices', 'prices', $p( 'A repair starts at 40 euros.' ) );\n$page( 'Visit us', 'visit', $p( 'We are in Main Street 1. See our <a href=\"/opening-times/\">opening hours</a> and our <a href=\"/old-prices/\">repair prices</a> before you come.' ) );\n$upload = wp_upload_bits( 'workshop.webp', null, file_get_contents( '/leitvia-fixtures/leitvia-maintain/workshop.webp' ) );\n$image = wp_insert_attachment( array( 'post_title' => 'Workshop photo', 'post_mime_type' => 'image/webp', 'post_status' => 'inherit' ), $upload['file'] );\n$page( 'Workshop', 'workshop', $p( 'Our workshop has room for six bikes at a time.' ) . \"\\n\\n<!-- wp:image {\\\"id\\\":{$image},\\\"sizeSlug\\\":\\\"full\\\"} -->\\n<figure class=\\\"wp-block-image size-full\\\"><img src=\\\"{$upload['url']}\\\" class=\\\"wp-image-{$image}\\\"/></figure>\\n<!-- /wp:image -->\" );\n$banner = LeitviaStudio\\Gateway\\Abilities\\Build::pattern( 'leitvia/cta-banner' );\n$banner = LeitviaStudio\\Gateway\\Abilities\\Build::edit( $banner['content'], array( array( 'block' => 'p:0.0.0.0', 'text' => 'Before the season starts' ), array( 'block' => 'p:0.0.0.1', 'text' => 'Book your spring check' ), array( 'block' => 'p:0.0.1.0', 'text' => 'We check brakes, gears and lights.' ), array( 'block' => 'p:0.0.1.1.0', 'text' => 'Write to the workshop', 'url' => 'mailto:hello@example.com' ) ), array() );\n$page( 'Spring check', 'spring-check', LeitviaStudio\\Gateway\\Abilities\\Build::name_sections( $banner, 'leitvia/cta-banner' ) );"
 		}
 	],
 	"steps": [
@@ -166,9 +166,9 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 1,
-				"0.key": "maintenance-unattended",
-				"0.operations.open": 3
+				"total": 1,
+				"items.0.key": "maintenance-unattended",
+				"items.0.operations.open": 3
 			}
 		},
 		{
@@ -186,8 +186,8 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 1,
-				"0.state": "open"
+				"total": 1,
+				"items.0.state": "open"
 			}
 		},
 		{

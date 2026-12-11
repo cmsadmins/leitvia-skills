@@ -6,7 +6,7 @@
 	"mode": "package",
 	"unattended": true,
 	"budget": {
-		"tokens": 20800,
+		"tokens": 21600,
 		"files": [
 			"skills/leitvia-page/references/composition.md",
 			"skills/leitvia-page/references/content.md",
@@ -274,8 +274,8 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 1,
-				"0.state": "open"
+				"total": 1,
+				"items.0.state": "open"
 			}
 		},
 		{

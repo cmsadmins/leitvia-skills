@@ -139,9 +139,9 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 1,
-				"0.key": "catalog-unattended",
-				"0.operations.open": 4
+				"total": 1,
+				"items.0.key": "catalog-unattended",
+				"items.0.operations.open": 4
 			}
 		},
 		{

@@ -26,9 +26,9 @@
 			"ability": "leitvia/list-packages",
 			"input": { "state": "open" },
 			"expect": {
-				"length": 1,
-				"0.title": "leitvia/update-content",
-				"0.operations.open": 1
+				"total": 1,
+				"items.0.title": "leitvia/update-content",
+				"items.0.operations.open": 1
 			}
 		},
 		{ "url": "/sample-page/", "status": 200, "h1": 1 }

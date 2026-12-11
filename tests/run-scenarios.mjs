@@ -9,9 +9,9 @@
  * Without filters it runs every scenario under packages/leitvia-skills/scenarios/. Each scenario gets its own site from
  * dev/playground/start.mjs (about a minute) with its setup steps appended to the blueprint. Calls go to the REST route
  * of the Abilities API as the user agent with the application password of that site; a step with user admin acts as the
- * person at a checkpoint (applying a change package) with .cache/playground/admin-password.txt, which the setup of the
- * scenario writes to /leitvia-run/admin-password.txt. --expect-only checks only the
- * end state of a site that is already running, for example after an agent run; the password comes from --password,
+ * person at a checkpoint (applying a change package), signed in as admin with a cookie, because an application password
+ * never counts as a person. --expect-only checks only the end state of a site that is already running, for example
+ * after an agent run; the password comes from --password,
  * LEITVIA_AGENT_PASSWORD or .cache/playground/agent-password.txt, and --capture gives the values that {{capture.<name>}}
  * in the end state checks would otherwise take from the steps (IDs of the posts and blocks the agent worked on). Exit
  * code 1 when a scenario fails. A scenario with source gets that folder of tests/fixtures/ served over HTTP while it runs,
@@ -297,8 +297,8 @@ async function call( site, ability, input, user = 'agent' ) {
 		method = 'DELETE';
 	}
 	let url = `${ site.url }/wp-json/wp-abilities/v1/abilities/${ ability }/run`;
-	const password = 'agent' === user ? site.password : readFileSync( join( root, `.cache/playground/${ user }-password.txt` ), 'utf8' ).trim();
-	const init = { method, headers: { Authorization: `Basic ${ Buffer.from( `${ user }:${ password }` ).toString( 'base64' ) }` } };
+	const headers = 'agent' === user ? { Authorization: `Basic ${ Buffer.from( `agent:${ site.password }` ).toString( 'base64' ) }` } : ( site.person ??= await signIn( site ) );
+	const init = { method, headers: { ...headers } };
 	if ( 'POST' === method ) {
 		init.headers[ 'Content-Type' ] = 'application/json';
 		init.body = JSON.stringify( { input } );
@@ -315,6 +315,28 @@ async function call( site, ability, input, user = 'agent' ) {
 		await fetch( `${ site.url }/wp-cron.php` ).then( ( cron ) => cron.text() );
 	}
 	return { method, status: response.status, body };
+}
+
+/**
+ * Signs the admin of the Playground in through the login form.
+ *
+ * @param {{url: string}} site Site.
+ * @return {Promise<Object>} Request headers: cookies and REST nonce.
+ */
+async function signIn( site ) {
+	const login = await fetch( `${ site.url }/wp-login.php`, {
+		method: 'POST',
+		headers: { Cookie: 'wordpress_test_cookie=WP%20Cookie%20check' },
+		body: new URLSearchParams( { log: 'admin', pwd: 'password', testcookie: '1' } ),
+		redirect: 'manual',
+	} );
+	const cookie = login.headers.getSetCookie().map( ( item ) => item.split( ';' )[ 0 ] ).filter( ( item ) => ! item.endsWith( '=' ) ).join( '; ' );
+	const nonce = await fetch( `${ site.url }/wp-admin/admin-ajax.php?action=rest-nonce`, { headers: { Cookie: cookie } } );
+	const value = ( await nonce.text() ).trim();
+	if ( ! cookie.includes( 'wordpress_logged_in_' ) || ! /^[a-f0-9]{10}$/.test( value ) ) {
+		throw new Error( `Sign-in as admin failed: status ${ login.status }, nonce ${ value.slice( 0, 100 ) }` );
+	}
+	return { Cookie: cookie, 'X-WP-Nonce': value };
 }
 
 /**
@@ -360,21 +382,27 @@ function fill( value, capture ) {
 }
 
 /**
- * Value at a dot path; items.length works on arrays.
+ * Value at a dot path; items.length works on arrays, items.[slug=home] is the entry with that field, whatever its place.
  *
  * @param {*}      value Response.
  * @param {string} path  Dot path.
  * @return {*} Value or undefined.
  */
 function at( value, path ) {
-	return path.split( '.' ).reduce( ( current, key ) => ( null === current || undefined === current ? undefined : current[ key ] ), value );
+	return path.split( '.' ).reduce( ( current, key ) => {
+		const [ , field, want ] = key.match( /^\[([\w/]+)=(.*)\]$/ ) ?? [];
+		if ( field ) {
+			return Array.isArray( current ) ? current.find( ( item ) => want === String( at( item, field.replaceAll( '/', '.' ) ) ) ) : undefined;
+		}
+		return null === current || undefined === current ? undefined : current[ key ];
+	}, value );
 }
 
 /**
  * Differences between a response and the expected fields.
  *
  * @param {*}      body   Response.
- * @param {Object} expect Dot path to value or { $gte | $lte | $exists | $match }.
+ * @param {Object} expect Dot path to value or { $gte | $lte | $exists | $match | $checks }.
  * @return {string[]} Differences.
  */
 function compare( body, expect = {} ) {
@@ -387,6 +415,7 @@ function compare( body, expect = {} ) {
 			$lte: () => got <= want.$lte,
 			$exists: () => ( undefined !== got ) === want.$exists,
 			$match: () => new RegExp( want.$match ).test( String( got ) ),
+			$checks: () => Array.isArray( got ) && isDeepStrictEqual( [ ...new Set( got.map( ( finding ) => finding.check ) ) ].sort(), [ ...want.$checks ].sort() ),
 		}[ operator ]?.() ?? ( ! operator && isDeepStrictEqual( got, want ) );
 		if ( ! ok ) {
 			errors.push( `${ path }: expected ${ JSON.stringify( want ) }, got ${ JSON.stringify( got ) }` );

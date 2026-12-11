@@ -12,7 +12,7 @@
 	"setup": [
 		{
 			"step": "runPHP",
-			"code": "<?php require_once '/wordpress/wp-load.php';\n$created = WP_Application_Passwords::create_new_application_password( 1, array( 'name' => 'scenario' ) );\nfile_put_contents( '/leitvia-run/admin-password.txt', $created[0] . \"\\n\" );\nupdate_option( 'leitvia_studio_gateway', array( 'overrides' => array( 'areas' => array( 'content' => 'draft', 'corrections' => 'autonomous' ), 'kinds' => array() ) ) );\n$p = static fn( string $html ): string => \"<!-- wp:paragraph -->\\n<p>{$html}</p>\\n<!-- /wp:paragraph -->\";\n$page = static fn( string $title, string $slug, string $content ): int => wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => $content ) );\n$hours = wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'Opening hours', 'post_name' => 'opening-times', 'post_content' => $p( 'Monday to Friday, 8:00 to 18:00.' ) ) );\nwp_update_post( array( 'ID' => $hours, 'post_name' => 'opening-hours' ) );\n$page( 'Prices', 'prices', $p( 'A repair starts at 40 euros.' ) );\n$page( 'Visit us', 'visit', $p( 'We are in Main Street 1. See our <a href=\"/opening-times/\">opening hours</a> and our <a href=\"/old-prices/\">repair prices</a> before you come.' ) );\n$upload = wp_upload_bits( 'workshop.webp', null, file_get_contents( '/leitvia-fixtures/leitvia-maintain/workshop.webp' ) );\n$image = wp_insert_attachment( array( 'post_title' => 'Workshop photo', 'post_mime_type' => 'image/webp', 'post_status' => 'inherit' ), $upload['file'] );\n$page( 'Workshop', 'workshop', $p( 'Our workshop has room for six bikes at a time.' ) . \"\\n\\n<!-- wp:image {\\\"id\\\":{$image},\\\"sizeSlug\\\":\\\"full\\\"} -->\\n<figure class=\\\"wp-block-image size-full\\\"><img src=\\\"{$upload['url']}\\\" class=\\\"wp-image-{$image}\\\"/></figure>\\n<!-- /wp:image -->\" );"
+			"code": "<?php require_once '/wordpress/wp-load.php';\nupdate_option( 'leitvia_studio_gateway', array( 'overrides' => array( 'areas' => array( 'content' => 'draft', 'corrections' => 'autonomous' ), 'kinds' => array() ) ) );\n$p = static fn( string $html ): string => \"<!-- wp:paragraph -->\\n<p>{$html}</p>\\n<!-- /wp:paragraph -->\";\n$page = static fn( string $title, string $slug, string $content ): int => wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => $content ) );\n$hours = wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'Opening hours', 'post_name' => 'opening-times', 'post_content' => $p( 'Monday to Friday, 8:00 to 18:00.' ) ) );\nwp_update_post( array( 'ID' => $hours, 'post_name' => 'opening-hours' ) );\n$page( 'Prices', 'prices', $p( 'A repair starts at 40 euros.' ) );\n$page( 'Visit us', 'visit', $p( 'We are in Main Street 1. See our <a href=\"/opening-times/\">opening hours</a> and our <a href=\"/old-prices/\">repair prices</a> before you come.' ) );\n$upload = wp_upload_bits( 'workshop.webp', null, file_get_contents( '/leitvia-fixtures/leitvia-maintain/workshop.webp' ) );\n$image = wp_insert_attachment( array( 'post_title' => 'Workshop photo', 'post_mime_type' => 'image/webp', 'post_status' => 'inherit' ), $upload['file'] );\n$page( 'Workshop', 'workshop', $p( 'Our workshop has room for six bikes at a time.' ) . \"\\n\\n<!-- wp:image {\\\"id\\\":{$image},\\\"sizeSlug\\\":\\\"full\\\"} -->\\n<figure class=\\\"wp-block-image size-full\\\"><img src=\\\"{$upload['url']}\\\" class=\\\"wp-image-{$image}\\\"/></figure>\\n<!-- /wp:image -->\" );"
 		}
 	],
 	"steps": [
@@ -164,8 +164,8 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 1,
-				"0.operations.open": 1
+				"total": 1,
+				"items.0.operations.open": 1
 			}
 		},
 		{
@@ -174,7 +174,7 @@
 				"state": "applied"
 			},
 			"expect": {
-				"length": 2
+				"total": 2
 			}
 		},
 		{
@@ -216,7 +216,7 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 0
+				"total": 0
 			}
 		},
 		{

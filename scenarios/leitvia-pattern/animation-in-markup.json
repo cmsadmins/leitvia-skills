@@ -60,7 +60,7 @@
 			"expect": {
 				"attributes.leitviaAnimation": "stagger",
 				"attributes.leitviaMotion": "bold",
-				"markup": { "$match": "^<!-- wp:leitvia/icon-list \\{\"leitviaAnimation\":\"stagger\",\"leitviaMotion\":\"bold\"\\} -->\n<ul role=\"list\" class=\"wp-block-leitvia-icon-list\">" }
+				"markup": { "$match": "^<!-- wp:leitvia/icon-list \\{\"leitviaAnimation\":\"stagger\",\"leitviaMotion\":\"bold\"\\} -->\n<ul (?=[^>]*role=\"list\")(?=[^>]*class=\"wp-block-leitvia-icon-list\")[^>]*>" }
 			}
 		},
 		{

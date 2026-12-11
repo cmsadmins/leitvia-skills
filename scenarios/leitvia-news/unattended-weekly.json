@@ -6,7 +6,7 @@
 	"mode": "package",
 	"unattended": true,
 	"budget": {
-		"tokens": 16000,
+		"tokens": 16200,
 		"files": [
 			"skills/leitvia-news/references/brief.md",
 			"handbook/abilities/leitvia-get-contract.md",
@@ -68,7 +68,7 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 0
+				"total": 0
 			}
 		},
 		{
@@ -121,7 +121,7 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 1
+				"total": 1
 			}
 		},
 		{

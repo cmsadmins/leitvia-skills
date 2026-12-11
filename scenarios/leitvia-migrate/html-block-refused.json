@@ -25,8 +25,8 @@
 			},
 			"expect": {
 				"items.7.slug": "video-shaping-a-loaf",
-				"items.7.findings.0.check": {
-					"$match": "classic-content$"
+				"items.7.findings": {
+					"$checks": [ "leitvia/classic-content", "leitvia/foreign-media" ]
 				}
 			}
 		},

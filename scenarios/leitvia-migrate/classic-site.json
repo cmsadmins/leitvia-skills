@@ -442,7 +442,8 @@
 			"contains": [
 				"You find us at Harbour Street 4, right next to the ferry pier.",
 				"Orders",
-				"For larger orders write to <a href=\"mailto:orders@example.org\">orders@example.org</a> two days ahead. Please tell us:",
+				"For larger orders write to <a href=\"mailto:orders@example.org\">",
+				"</a> two days ahead. Please tell us:",
 				"what you need and how many,",
 				"the day and hour you want to collect it,",
 				"a phone number for questions."

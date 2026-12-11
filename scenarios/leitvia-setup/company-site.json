@@ -10,12 +10,6 @@
 		"Legal texts supplied by the human": "Imprint: Example Consulting GmbH, Main Street 1, 10115 Berlin. Register court Berlin Charlottenburg, HRB 000000. Managing director: Erika Example. No other site links to our pages yet.",
 		"Package applied": "Applied the packages in the inbox."
 	},
-	"setup": [
-		{
-			"step": "runPHP",
-			"code": "<?php require_once '/wordpress/wp-load.php'; $created = WP_Application_Passwords::create_new_application_password( 1, array( 'name' => 'scenario' ) ); file_put_contents( '/leitvia-run/admin-password.txt', $created[0] . \"\n\" );"
-		}
-	],
 	"steps": [
 		{
 			"ability": "leitvia/list-recipes",
@@ -29,7 +23,7 @@
 			"capture": { "first": "package" },
 			"expect": {
 				"package": { "$gte": 1 },
-				"steps.7.status": "package"
+				"steps.[target/slug=imprint].status": "package"
 			}
 		},
 		{
@@ -45,10 +39,27 @@
 		{
 			"ability": "leitvia/apply-recipe",
 			"input": { "recipe": "leitvia/company", "package": "company-site" },
-			"capture": { "imprint": "steps.7.target.post" },
+			"capture": { "imprint": "steps.[target/slug=imprint].target.post" },
 			"expect": {
 				"package": 0,
-				"steps.7.status": "exists"
+				"steps.[target/slug=imprint].status": "exists"
+			}
+		},
+		{
+			"ability": "leitvia/list-packages",
+			"input": { "state": "open" },
+			"capture": { "defaults": "items.[key=company-site-defaults].id" },
+			"expect": { "total": 1 }
+		},
+		{
+			"ability": "leitvia/apply-package",
+			"user": "admin",
+			"input": { "id": "{{capture.defaults}}" },
+			"expect": {
+				"state": "applied",
+				"applied.length": 3,
+				"conflicts.length": 0,
+				"errors.length": 0
 			}
 		},
 		{
@@ -66,10 +77,10 @@
 				"base_hash": "{{capture.hash}}",
 				"package": "company-site",
 				"blocks": [
-					{ "block": "p:0.0", "text": "Who is responsible for this site" },
-					{ "block": "p:0.2.0.0", "text": "Example Consulting GmbH, Main Street 1, 10115 Berlin." },
-					{ "block": "p:0.2.0.1", "text": "Register court Berlin Charlottenburg, HRB 000000." },
-					{ "block": "p:0.2.1.0", "text": "Managing director: Erika Example." }
+					{ "block": "p:1.0", "text": "Who is responsible for this site" },
+					{ "block": "p:1.2.0.0", "text": "Example Consulting GmbH, Main Street 1, 10115 Berlin." },
+					{ "block": "p:1.2.0.1", "text": "Register court Berlin Charlottenburg, HRB 000000." },
+					{ "block": "p:1.2.1.0", "text": "Managing director: Erika Example." }
 				]
 			},
 			"capture": { "second": "package" },
@@ -93,24 +104,24 @@
 		{
 			"ability": "leitvia/list-packages",
 			"input": { "state": "open" },
-			"expect": { "length": 0 }
+			"expect": { "total": 0 }
 		},
 		{
 			"ability": "leitvia/list-packages",
 			"input": { "state": "applied" },
-			"expect": { "length": 2 }
+			"expect": { "total": 3 }
 		},
 		{
 			"ability": "leitvia/audit-site",
 			"expect": {
 				"items.length": 7,
-				"items.0.findings.length": 0,
-				"items.1.findings.length": 0,
-				"items.2.findings.length": 0,
-				"items.3.findings.length": 0,
-				"items.4.findings.length": 0,
-				"items.5.findings.length": 0,
-				"items.6.findings.length": 0,
+				"items.[slug=home].findings": { "$checks": [ "leitvia/sample-text", "leitvia/successor-pattern" ] },
+				"items.[slug=services].findings": { "$checks": [ "leitvia/sample-text", "leitvia/successor-pattern" ] },
+				"items.[slug=about].findings": { "$checks": [ "leitvia/sample-text" ] },
+				"items.[slug=contact].findings": { "$checks": [ "leitvia/sample-text" ] },
+				"items.[slug=imprint].findings": { "$checks": [ "leitvia/sample-text", "leitvia/placeholders", "leitvia/legal-placeholder" ] },
+				"items.[slug=privacy].findings": { "$checks": [ "leitvia/placeholders", "leitvia/legal-placeholder" ] },
+				"items.[slug=accessibility].findings": { "$checks": [ "leitvia/sample-text", "leitvia/placeholders", "leitvia/legal-placeholder" ] },
 				"next": null
 			}
 		},

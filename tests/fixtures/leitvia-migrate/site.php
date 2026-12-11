@@ -6,8 +6,7 @@
  *
  *   { "step": "runPHP", "code": "<?php require '/leitvia-fixtures/leitvia-migrate/site.php';" }
  *
- * It also writes the application password of user 1 to /leitvia-run/admin-password.txt (the person at a checkpoint)
- * and the IDs it created to /leitvia-run/fixture.json. All texts are written for this fixture.
+ * It also writes the IDs it created to /leitvia-run/fixture.json. All texts are written for this fixture.
  *
  * @package LeitviaSkills
  */
@@ -151,6 +150,4 @@ update_option(
 );
 update_option( 'blogname', 'Harbour Bakery' );
 
-$admin = WP_Application_Passwords::create_new_application_password( 1, array( 'name' => 'scenario' ) );
-file_put_contents( '/leitvia-run/admin-password.txt', $admin[0] . "\n" );
 file_put_contents( '/leitvia-run/fixture.json', wp_json_encode( $ids, JSON_PRETTY_PRINT ) . "\n" );

@@ -83,7 +83,7 @@
 				"properties": {
 					"ability": { "$ref": "#/definitions/ability" },
 					"user": {
-						"description": "admin: the person at a checkpoint, for example applying a change package. Needs a setup step that writes the application password of user 1 to /leitvia-run/admin-password.txt.",
+						"description": "admin: the person at a checkpoint, for example applying a change package. Signed in with a cookie, because an application password never counts as a person.",
 						"enum": [ "agent", "admin" ],
 						"default": "agent"
 					},
@@ -154,7 +154,7 @@
 	"definitions": {
 		"ability": { "type": "string", "pattern": "^leitvia/[a-z0-9-]+$" },
 		"match": {
-			"description": "Dot path in the response to the expected value. A value is compared deeply; an object with one operator compares otherwise: $gte, $lte, $exists, $match (regular expression). The path items.length is the length of an array.",
+			"description": "Dot path in the response to the expected value. A value is compared deeply; an object with one operator compares otherwise: $gte, $lte, $exists, $match (regular expression), $checks (the different checks of a list of findings, in any order). The path items.length is the length of an array, items.[slug=home] its entry with that field (a nested one with a slash: steps.[target/slug=imprint]).",
 			"type": "object",
 			"additionalProperties": {
 				"anyOf": [
@@ -167,7 +167,8 @@
 							"$gte": { "type": "number" },
 							"$lte": { "type": "number" },
 							"$exists": { "type": "boolean" },
-							"$match": { "type": "string" }
+							"$match": { "type": "string" },
+							"$checks": { "type": "array", "items": { "type": "string" } }
 						},
 						"additionalProperties": false
 					},

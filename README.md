@@ -33,7 +33,7 @@ For a test or demo run on your own machine, without a server, the Playground CLI
 ```json
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
-	"preferredVersions": { "php": "8.4", "wp": "7.1" },
+	"preferredVersions": { "php": "8.4", "wp": "7.2" },
 	"constants": { "WP_ENVIRONMENT_TYPE": "local" },
 	"siteOptions": { "permalink_structure": "/%postname%/" },
 	"steps": [

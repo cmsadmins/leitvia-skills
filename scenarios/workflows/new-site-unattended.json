@@ -263,8 +263,9 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 1,
-				"0.state": "open"
+				"total": 2,
+				"items.[key=new-site-unattended].state": "open",
+				"items.[key=new-site-unattended-defaults].state": "open"
 			}
 		}
 	],
@@ -275,7 +276,9 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 1
+				"total": 2,
+				"items.[key=new-site-unattended].state": "open",
+				"items.[key=new-site-unattended-defaults].state": "open"
 			}
 		},
 		{

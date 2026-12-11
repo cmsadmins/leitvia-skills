@@ -26,7 +26,7 @@
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require_once '/wordpress/wp-load.php'; $created = WP_Application_Passwords::create_new_application_password( 1, array( 'name' => 'scenario' ) ); file_put_contents( '/leitvia-run/admin-password.txt', $created[0] . \"\n\" ); update_option( 'leitvia_studio_gateway', array( 'verify' => false ) );"
+			"code": "<?php require_once '/wordpress/wp-load.php'; update_option( 'leitvia_studio_gateway', array( 'verify' => false ) );"
 		}
 	],
 	"steps": [
@@ -51,8 +51,9 @@
 				"package": {
 					"$gte": 1
 				},
-				"steps.14.status": "package",
-				"steps.15.status": "package"
+				"steps.[target/option=show_on_front].status": "package",
+				"steps.[target/option=page_on_front].status": "package",
+				"steps.[target/option=woocommerce_terms_page_id].status": "package"
 			}
 		},
 		{
@@ -63,6 +64,41 @@
 			},
 			"expect": {
 				"state": "applied",
+				"conflicts.length": 0,
+				"errors.length": 0
+			}
+		},
+		{
+			"ability": "leitvia/apply-recipe",
+			"input": {
+				"recipe": "leitvia/shop",
+				"package": "shop-site"
+			},
+			"expect": {
+				"package": 0
+			}
+		},
+		{
+			"ability": "leitvia/list-packages",
+			"input": {
+				"state": "open"
+			},
+			"capture": {
+				"defaults": "items.[key=shop-site-defaults].id"
+			},
+			"expect": {
+				"total": 1
+			}
+		},
+		{
+			"ability": "leitvia/apply-package",
+			"user": "admin",
+			"input": {
+				"id": "{{capture.defaults}}"
+			},
+			"expect": {
+				"state": "applied",
+				"applied.length": 3,
 				"conflicts.length": 0,
 				"errors.length": 0
 			}
@@ -77,12 +113,11 @@
 			},
 			"expect": {
 				"package": 0,
-				"steps.14.status": "exists",
-				"steps.15.status": "exists",
-				"steps.19.target.option": "woocommerce_feature_order_attribution_enabled",
-				"steps.19.status": "exists",
-				"steps.20.target.option": "woocommerce_allow_tracking",
-				"steps.20.status": "exists"
+				"steps.[target/option=show_on_front].status": "exists",
+				"steps.[target/option=page_on_front].status": "exists",
+				"steps.[target/option=woocommerce_terms_page_id].status": "exists",
+				"steps.[target/option=woocommerce_feature_order_attribution_enabled].status": "exists",
+				"steps.[target/option=woocommerce_allow_tracking].status": "exists"
 			}
 		},
 		{
@@ -91,7 +126,7 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 0
+				"total": 0
 			}
 		},
 		{
@@ -100,22 +135,21 @@
 				"limit": 20
 			},
 			"expect": {
-				"items.length": 14,
-				"next": null,
-				"items.0.findings.length": 0,
-				"items.1.findings.length": 0,
-				"items.2.findings.length": 0,
-				"items.3.findings.length": 0,
-				"items.4.findings.length": 0,
-				"items.5.findings.length": 0,
-				"items.6.findings.length": 0,
-				"items.7.findings.length": 0,
-				"items.8.findings.length": 0,
-				"items.9.findings.length": 2,
-				"items.10.findings.length": 2,
-				"items.11.findings.length": 2,
-				"items.12.findings.length": 2,
-				"items.13.findings.length": 0
+				"items.length": 13,
+				"items.[slug=shop].findings": [],
+				"items.[slug=cart].findings": [],
+				"items.[slug=checkout].findings": [],
+				"items.[slug=my-account].findings": [],
+				"items.[slug=home].findings": { "$checks": [ "leitvia/sample-text" ] },
+				"items.[slug=about].findings": [],
+				"items.[slug=contact].findings": [],
+				"items.[slug=imprint].findings": { "$checks": [ "leitvia/placeholders", "leitvia/legal-placeholder" ] },
+				"items.[slug=privacy].findings": { "$checks": [ "leitvia/placeholders", "leitvia/legal-placeholder" ] },
+				"items.[slug=terms].findings": { "$checks": [ "leitvia/legal-placeholder" ] },
+				"items.[slug=withdrawal].findings": { "$checks": [ "leitvia/legal-placeholder" ] },
+				"items.[slug=shipping-and-payment].findings": [],
+				"items.[slug=accessibility].findings": { "$checks": [ "leitvia/sample-text", "leitvia/placeholders", "leitvia/legal-placeholder" ] },
+				"next": null
 			}
 		},
 		{

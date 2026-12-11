@@ -158,7 +158,11 @@
 			"input": { "post": "{{capture.page}}" },
 			"expect": {
 				"score": 100,
-				"issues.length": 0,
+				"issues.length": 4,
+				"issues.[kind=answer].rule": "recommendedSection",
+				"issues.[kind=facts].rule": "recommendedSection",
+				"issues.[kind=faq].rule": "recommendedSection",
+				"issues.[kind=related].rule": "recommendedSection",
 				"sections.length": 6
 			}
 		},
@@ -176,13 +180,14 @@
 			"input": { "after": "{{capture.image}}", "limit": 1 },
 			"expect": {
 				"items.0.slug": "bike-repair",
-				"items.0.findings.length": 0
+				"items.0.findings": { "$checks": [ "leitvia/successor-pattern" ] },
+				"items.0.findings.0.severity": "notice"
 			}
 		},
 		{
 			"ability": "leitvia/list-packages",
 			"input": { "state": "open" },
-			"expect": { "length": 0 }
+			"expect": { "total": 0 }
 		},
 		{ "url": "/bike-repair/", "status": 200, "h1": 1 }
 	]

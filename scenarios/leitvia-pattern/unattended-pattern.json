@@ -6,7 +6,7 @@
 	"mode": "package",
 	"unattended": true,
 	"budget": {
-		"tokens": 12400,
+		"tokens": 12500,
 		"files": [
 			"skills/leitvia-pattern/references/markup.md",
 			"handbook/abilities/leitvia-list-patterns.md",
@@ -75,8 +75,8 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 1,
-				"0.state": "open"
+				"total": 1,
+				"items.0.state": "open"
 			}
 		}
 	]

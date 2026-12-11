@@ -13,10 +13,6 @@
 		{
 			"step": "runPHP",
 			"code": "<?php require_once '/wordpress/wp-load.php'; wp_set_current_user( 1 ); $variation = json_decode( file_get_contents( get_theme_file_path( 'styles/corporate-light.json' ) ), true ); wp_update_post( array( 'ID' => WP_Theme_JSON_Resolver::get_user_global_styles_post_id(), 'post_content' => wp_slash( wp_json_encode( array( 'version' => WP_Theme_JSON::LATEST_SCHEMA, 'isGlobalStylesUserThemeJSON' => true ) + array_intersect_key( $variation, array_flip( array( 'settings', 'styles' ) ) ) ) ) ) );"
-		},
-		{
-			"step": "runPHP",
-			"code": "<?php require_once '/wordpress/wp-load.php'; $created = WP_Application_Passwords::create_new_application_password( 1, array( 'name' => 'scenario' ) ); file_put_contents( '/leitvia-run/admin-password.txt', $created[0] . \"\n\" );"
 		}
 	],
 	"steps": [
@@ -1467,7 +1463,7 @@
 				"state": "open"
 			},
 			"expect": {
-				"length": 0
+				"total": 0
 			}
 		},
 		{

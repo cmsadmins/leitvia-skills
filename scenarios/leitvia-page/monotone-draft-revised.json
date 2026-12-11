@@ -19,7 +19,19 @@
 				"score": 75,
 				"issues.0.rule": "noAdjacentRepeat",
 				"issues.0.index": 2,
-				"suggestions.0.replace_with": [ "leitvia/content-break-image", "leitvia/teaser-posts-list", "leitvia-studio/content-story-highlight" ]
+				"suggestions.0.replace_with.length": 3
+			},
+			"capture": { "suggested": "suggestions.0.replace_with.0" }
+		},
+		{
+			"ability": "leitvia/check-composition",
+			"input": {
+				"slugs": [ "leitvia/hero-centered", "leitvia/content-two-columns", "{{capture.suggested}}", "leitvia/content-steps", "leitvia/cta-contact" ],
+				"template": "page-landing"
+			},
+			"expect": {
+				"score": { "$gte": 90 },
+				"issues.[rule=noAdjacentRepeat]": { "$exists": false }
 			}
 		},
 		{
