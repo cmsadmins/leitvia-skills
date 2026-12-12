@@ -1,6 +1,6 @@
 {
 	"name": "leitvia-skills",
-	"version": "1.4.90",
+	"version": "1.4.91",
 	"displayName": "Leitvia Skills",
 	"description": "Set up, design, build, maintain, check and migrate a WordPress site with Leitvia and Leitvia Studio, look after its shop, write its news, improve its search data, report on it and audit it before a handover, through the abilities of Leitvia Studio.",
 	"author": {
@@ -10,5 +10,15 @@
 	"homepage": "https://leitvia.com/docs/",
 	"repository": "https://github.com/cmsadmins/leitvia-skills",
 	"license": "GPL-2.0-or-later",
-	"keywords": [ "wordpress", "leitvia", "abilities", "mcp" ]
+	"privacyPolicyUrl": "https://leitvia.com/privacy-policy/",
+	"keywords": [ "wordpress", "leitvia", "abilities", "mcp" ],
+	"mcpServers": "./.mcp.json",
+	"userConfig": {
+		"site": {
+			"type": "string",
+			"title": "Site address",
+			"description": "Host and path of your WordPress site with Leitvia Studio, for example example.org or example.org/club",
+			"required": true
+		}
+	}
 }

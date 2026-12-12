@@ -9,7 +9,8 @@ Agent skills and workflows for WordPress sites with the theme Leitvia and the pl
 | `skills/` | Twelve skills in the Agent Skills format, one folder each with a short `SKILL.md` and, under `references/`, the details it names when they are needed: `leitvia-setup`, `leitvia-design`, `leitvia-page`, `leitvia-pattern`, `leitvia-maintain`, `leitvia-a11y`, `leitvia-migrate`, `leitvia-shop`, `leitvia-news`, `leitvia-seo-geo`, `leitvia-report`, `leitvia-audit`. `leitvia-a11y` also brings `scripts/check-pages.mjs`, a [page check](skills/leitvia-a11y/references/page-check.md) of many public pages in one browser (widths 1920 to 320 px, axe, other hosts, squeezed text, words and links against the old site). |
 | `workflows/` | `new-site`, `new-site-operator`, `maintenance-cycle` and `migrate-site`: several skills in a row with fixed checkpoints and a mode chosen at the start. |
 | `handbook/` | The agent handbook, generated from Leitvia Studio: `README.md` (rules and an index of all abilities), one page per ability under `abilities/`, every rejection in `rejections.md`, and the abilities with their schemas in `abilities.json`. A skill loads the rules and only the pages of the abilities it calls. |
-| `.claude-plugin/` | The manifests that let Claude Code install the package as a plugin. |
+| `.claude-plugin/`, `.mcp.json` | The manifests that let Claude Code install the package as a plugin, and the MCP server of your site that the plugin connects. |
+| `plugin.json`, `.agents/` | The manifest and the marketplace that let Codex install the package as a plugin. |
 | `scenarios/`, `tests/`, `tools/` | Test scenarios, their runner and the handbook generator, for development. Agents do not need them. |
 
 Each skill stops at checkpoints and asks the person: before the first write, before anything goes live, for facts only the person knows (legal texts, prices, organization data), and after a rejection it could not fix in one attempt. When no person answers (a scheduled or hosted run), the section Unattended of each skill gives every checkpoint its answer, and the rules for every task in the [agent handbook](handbook/README.md#rules-for-every-task) hold the rest: writes only into a change package, facts only from a named source, open questions in the report, nothing live.
@@ -203,7 +204,7 @@ curl -H "Authorization: Basic $LEITVIA_AUTH" "https://example.org/wp-json/wp-abi
 
 ## 3. Install the skills
 
-The skills link to the handbook at `../../handbook/README.md`, so `handbook` and `workflows` must sit next to the folder that holds the skills. Both ways below keep that layout.
+The skills link to the handbook at `../../handbook/README.md`, so `handbook` and `workflows` must sit next to the folder that holds the skills. Every way below keeps that layout.
 
 ### Claude Code: as a plugin
 
@@ -219,6 +220,16 @@ claude plugin install leitvia-skills@leitvia
 ```
 
 The plugin brings skills, handbook and workflows in one folder. Its skills appear as `/leitvia-skills:leitvia-setup` and so on. `--scope project` turns the plugin on for everyone in the repository. `claude plugin update leitvia-skills@leitvia` fetches a new release.
+
+The plugin also brings the MCP server `leitvia`. When you turn it on, Claude Code asks for the **Site address**: host and path of your site without `https://`, such as `example.org`, or `example.org/club` for WordPress in a subfolder. Change it later under `/config`. Then run `/mcp`, choose `leitvia` and sign in on the page **Connect agent** of the site, as in [Sign in with OAuth](#sign-in-with-oauth). The plugin needs no application password; the site needs HTTPS and permalinks other than Plain, because the address ends in `/wp-json/leitvia-studio/v1/mcp`.
+
+### Codex: as a plugin
+
+```sh
+codex plugin marketplace add cmsadmins/leitvia-skills
+```
+
+Then open `/plugins` in Codex, choose **Leitvia Skills** and install it. Codex copies the whole package, so skills, handbook and workflows stay side by side. The plugin brings no MCP server: add it in `config.toml` as under [Sign in with a header](#sign-in-with-a-header).
 
 ### Every agent: copy the folders
 

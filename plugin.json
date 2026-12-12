@@ -1,0 +1,29 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "leitvia-skills",
+	"version": "1.4.91",
+	"description": "Set up, design, build, maintain, check and migrate a WordPress site with Leitvia and Leitvia Studio, look after its shop, write its news, improve its search data, report on it and audit it before a handover, through the abilities of Leitvia Studio.",
+	"author": {
+		"name": "CMS ADMINS",
+		"url": "https://leitvia.com/"
+	},
+	"homepage": "https://leitvia.com/docs/",
+	"repository": "https://github.com/cmsadmins/leitvia-skills",
+	"license": "GPL-2.0-or-later",
+	"keywords": [ "wordpress", "leitvia", "abilities", "mcp" ],
+	"extensions": {
+		"com.openai": {
+			"interface": {
+				"displayName": "Leitvia Skills",
+				"shortDescription": "Build and look after WordPress sites with Leitvia and Leitvia Studio",
+				"developerName": "CMS ADMINS",
+				"category": "Coding",
+				"websiteURL": "https://leitvia.com/",
+				"defaultPrompt": [
+					"Set up my WordPress site with Leitvia.",
+					"Check my site for accessibility and fix what you can."
+				]
+			}
+		}
+	}
+}
