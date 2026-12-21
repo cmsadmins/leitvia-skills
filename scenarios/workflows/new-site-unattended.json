@@ -6,7 +6,7 @@
 	"mode": "package",
 	"unattended": true,
 	"budget": {
-		"tokens": 21700,
+		"tokens": 22200,
 		"files": [
 			"skills/leitvia-setup/SKILL.md",
 			"skills/leitvia-page/SKILL.md",

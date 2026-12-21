@@ -195,7 +195,7 @@ Every step of the theme with its default value (theme.json) and its purpose (\`c
 
 ${ table( [ 'Group', 'Slug', 'Default value', 'Purpose' ], grouped ) }
 
-Layout: text width (\`contentSize\`) ${ s.layout.contentSize }, wide bands (\`wideSize\`) ${ s.layout.wideSize }, one left edge for every page; a token set may set \`size.content\` and \`size.wide\` ([widths](widths.md)). Optional roles a set may add: colors ${ contract.optionalRoles.color.map( ( r ) => code( r.slug ) ).join( ', ' ) }; font weights ${ contract.optionalRoles.fontWeight.map( ( r ) => code( r.slug ) ).join( ', ' ) }; ${ code( 'iconStroke' ) }.
+Layout: text width (\`contentSize\`) ${ s.layout.contentSize }, wide bands (\`wideSize\`) ${ s.layout.wideSize }, one left edge for every page; a token set may set \`size.content\` and \`size.wide\` ([widths](widths.md)). Optional roles a set may add: colors ${ contract.optionalRoles.color.map( ( r ) => code( r.slug ) ).join( ', ' ) }; font weights ${ contract.optionalRoles.fontWeight.map( ( r ) => code( r.slug ) ).join( ', ' ) }; ${ code( 'iconStroke' ) }; ${ code( 'eyebrowCase' ) } (\`none\` or \`uppercase\`).
 
 Style variations (\`contract.variations\`): ${ contract.variations.map( ( v ) => `${ code( v.slug ) } (${ [ v.kind, v.scheme ].filter( Boolean ).join( ', ' ) })` ).join( ', ' ) }.
 ${ END }`;
