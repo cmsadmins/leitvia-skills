@@ -909,7 +909,7 @@
 				"idempotent": true,
 				"openWorldHint": false
 			},
-			"details": "Runs the content checks (headings, alt text, link text, #anchor links, block validity, unregistered blocks, tokens, contrast, one h1 and landmarks) over published content, at most 20 posts per call in ID order. Also reports structured data of its own in the content beside the graph of Studio (leitvia/foreign-schema, with the types and the block; a Review or AggregateRating the site gives itself is an error), media of other hosts per block (leitvia/foreign-media: images, an error, as they load before consent; video, audio and iframes a warning while the consent placeholder holds them back), classic content without blocks, deprecated patterns, preset slugs missing from the active tokens, internal links that lead to no page or to the old address of a renamed post, links that lead nowhere (empty href, # without target) on the rendered page outside content and template parts, with their class (a notice when a plugin or shortcode in the content prints them or the page is not shown at its address), pages that look like legal texts without a page kind, placeholders left on legal pages (square brackets such as [Organization name] and sentences that say they are a placeholder), a page with the pattern Related news but no topic of its news (leitvia/related-news: it shows the posts with the page as hub, posts in a category or tag with the slug of the page, else the latest posts of the site), and uneven motion (leitvia/motion): leitviaMotion other than the site setting, fade and rise on one page, more than one kind of striking effect, more than 3 striking or 6 animated blocks. The first page (after 0) also returns site: an error when the site is closed to search engines outside a local or staging site, a warning when Gravity Forms loads a captcha from another host (a captcha add-on or a reCAPTCHA field), a warning for open or partly applied change packages older than a day (leitvia/stale-package), an error per header or footer part with such links and one with its menu links without a target, a warning with the IDs of images of the media library without alt text that published content uses (in its markup or as featured image), warnings for a missing imprint, contact or editorial page while there are posts, and for the latest 20 news posts without a featured image of at least 1200 px width or whose author has no biography, and for authors whose archive slug is their login. Pass next as after for the following page; next is null at the end."
+			"details": "Runs the content checks (headings, alt text, link text, #anchor links, block validity, unregistered blocks, tokens, contrast, one h1 and landmarks) over published content, at most 20 posts per call in ID order. Also reports structured data of its own in the content beside the graph of Studio (leitvia/foreign-schema, with the types and the block; a Review or AggregateRating the site gives itself is an error), media of other hosts per block (leitvia/foreign-media: images, an error, as they load before consent; video, audio and iframes a warning while the consent placeholder holds them back), classic content without blocks, deprecated patterns, preset slugs missing from the active tokens, internal links that lead to no page or to the old address of a renamed post, links that lead nowhere (empty href, # without target) on the rendered page outside content and template parts, with their class (a notice when a plugin or shortcode in the content prints them or the page is not shown at its address), pages that look like legal texts without a page kind, placeholders left on legal pages (square brackets such as [Organization name] and sentences that say they are a placeholder), a page with the pattern Related news but no topic of its news (leitvia/related-news: it shows the posts with the page as hub, posts in a category or tag with the slug of the page, else the latest posts of the site), and uneven motion (leitvia/motion): leitviaMotion other than the site setting, fade and rise on one page, more than one kind of striking effect, more than 3 striking or 6 animated blocks. The first page (after 0) also returns site: an error when the site is closed to search engines outside a local or staging site, a warning when Gravity Forms loads a captcha from another host (a captcha add-on or a reCAPTCHA field), a warning for open or partly applied change packages older than a day (leitvia/stale-package), an error per header or footer part with such links and one with its menu links without a target, a warning with the IDs of images of the media library without alt text that published content uses (in its markup or as featured image), warnings for a missing imprint, contact or editorial page while there are posts, and for the latest 20 news posts without a featured image of at least 1200 px width or whose author has no biography, and for authors whose archive slug is their login. Pass next as after for the following page; next is null at the end. Also links by post ID (leitvia/query-link), Custom HTML pages and templates (leitvia/custom-render) with forms (leitvia/own-form), links of an imported post waiting for the import (a notice), and on the site leitvia/theme-missing and leitvia/sample-content."
 		},
 		{
 			"name": "leitvia/check-composition",
@@ -2360,9 +2360,10 @@
 					"status": {
 						"type": "string",
 						"enum": [
-							"draft"
+							"draft",
+							"publish"
 						],
-						"description": "draft keeps a new page unpublished, whatever the autonomy allows; the result then holds preview_url, an address the person can open without a login. Publish it later with leitvia/update-content and status publish."
+						"description": "draft keeps a new page unpublished, whatever the autonomy allows; the result then holds preview_url, an address the person can open without a login. Publish it later with leitvia/update-content and status publish. publish works like no status: the autonomy decides."
 					},
 					"base_hash": {
 						"type": "string",
@@ -6052,6 +6053,10 @@
 						"type": "integer",
 						"minimum": 1,
 						"description": "Post ID."
+					},
+					"markup": {
+						"type": "boolean",
+						"description": "true adds content, the whole block markup of the post."
 					}
 				},
 				"required": [
@@ -6132,6 +6137,9 @@
 							}
 						}
 					},
+					"content": {
+						"type": "string"
+					},
 					"shortcodes": {
 						"type": "array",
 						"description": "Only when present: name and block of each.",
@@ -6155,7 +6163,7 @@
 				"idempotent": true,
 				"openWorldHint": false
 			},
-			"details": "Returns a post as a compact block tree: per block the ID, name, pattern, the first 80 characters of text (when it is longer with text_truncated true, text_length and text_hash of the whole text, which leitvia/get-block returns), the link targets of the block itself (links, only when it has any), for image and cover blocks the image with attachment ID, alt text and decorative mark, size, hash and children. shortcodes: unhandled shortcodes per block. With Polylang language and translations name the language of the post and its translations. Blocks without a stable ID have a path ID such as p:0.2.1 until the next save. Use the document hash as base_hash for changes and get-block for full attributes."
+			"details": "Returns a post as a compact block tree: per block the ID, name, pattern, the first 80 characters of text (when it is longer with text_truncated true, text_length and text_hash of the whole text, which leitvia/get-block returns), the link targets of the block itself (links, only when it has any), for image and cover blocks the image with attachment ID, alt text and decorative mark, size, hash and children. shortcodes: unhandled shortcodes per block. With Polylang language and translations name the language of the post and its translations. Blocks without a stable ID have a path ID such as p:0.2.1 until the next save. Use the document hash as base_hash for changes and get-block for full attributes. markup true: content holds the whole post as block markup, one call instead of get-block per block."
 		},
 		{
 			"name": "leitvia/get-pattern",
@@ -6583,6 +6591,10 @@
 					},
 					"robots": {
 						"type": "object"
+					},
+					"news": {
+						"type": "object",
+						"description": "The settings news_schema (schema) and news_categories (categories) of leitvia/set-organization."
 					},
 					"organization_hash": {
 						"type": "string",
@@ -7253,7 +7265,7 @@
 				"idempotent": true,
 				"openWorldHint": true
 			},
-			"details": "Imports one post, page or entry of the content model from another site for a migration: source is its old address, content its HTML. The HTML becomes core blocks; shortcodes of WPBakery and Impreza (vc_row, vc_column, vc_column_text, vc_single_image, vc_btn, us_text, us_btn and others with text) become blocks, every other shortcode leaves only its text. Only shortcodes count: those registered here, of core or of a known page builder or form plugin; any other text in square brackets stays, and inside pre and code nothing changes. Images of the source host (and of media_hosts) are loaded into the media library once, the featured image from featured_image.url too; links to the source host become paths of this site, links to an anchor (#part) stay, heading levels below the title close their gaps. A heading keeps its anchor as the attribute anchor: its id, or the id or name of an empty a right before it or in it; anchors no heading takes and links without an address are listed in report.unmapped. author takes a user ID, login or email of a user of this site; parent an ID or parent_source, the old address of an imported parent. A second call with the same source updates that post instead of creating a new one. The write follows leitvia/create-content or leitvia/update-content with their checks and autonomy. Script, style, noscript, template and form elements go with their content (report.removed counts them per tag); report lists the loaded images and everything that did not carry over. dry_run shows the block markup and the report without loading or writing anything; it refuses what the import refuses, such as a post type agents may not create."
+			"details": "Imports one post, page or entry of the content model from another site for a migration: source is its old address, content its HTML. The HTML becomes core blocks; shortcodes of WPBakery and Impreza (vc_row, vc_column, vc_column_text, vc_single_image, vc_btn, us_text, us_btn and others with text) become blocks, every other shortcode leaves only its text. Only shortcodes count: those registered here, of core or of a known page builder or form plugin; any other text in square brackets stays, and inside pre and code nothing changes. Images of the source host (and of media_hosts) are loaded into the media library once, the featured image from featured_image.url too; links to the source host become paths of this site, links to an anchor (#part) stay, heading levels below the title close their gaps. A heading keeps its anchor as the attribute anchor: its id, or the id or name of an empty a right before it or in it; anchors no heading takes and links without an address are listed in report.unmapped. author takes a user ID, login or email of a user of this site; parent an ID or parent_source, the old address of an imported parent. A second call with the same source updates that post instead of creating a new one. The write follows leitvia/create-content or leitvia/update-content with their checks and autonomy. Script, style, noscript, template and form elements go with their content (report.removed counts them per tag); report lists the loaded images and everything that did not carry over. dry_run shows the block markup and the report without loading or writing anything; it refuses what the import refuses, such as a post type agents may not create. The dry run runs every check of the import and gets the rejection the import would get, with report in its data."
 		},
 		{
 			"name": "leitvia/insert-section",
@@ -10278,7 +10290,7 @@
 		{
 			"name": "leitvia/repair-links",
 			"label": "Repair links",
-			"description": "Repairs internal links of one post: from pairs of old and new link, or with auto through the old slugs WordPress keeps for redirects; a pair may also point a link to an https, mailto or tel address. External links are never requested, only listed in the report, as are links that lead nowhere. The base hash is the hash of the post from leitvia/get-page-outline.",
+			"description": "Repairs internal links of one post: from pairs of old and new link, or with auto through the old slugs WordPress keeps for redirects; a pair may also point a link to an https, mailto or tel address. External links are never requested, only listed in the report, as are links that lead nowhere. The base hash is the hash of the post from leitvia/get-page-outline. Without post it repairs every post of the site in one call, base_hash empty.",
 			"category": "leitvia",
 			"group": "maintain",
 			"input_schema": {
@@ -10316,7 +10328,7 @@
 					},
 					"auto": {
 						"type": "boolean",
-						"description": "Find links to posts whose slug changed and point them to the current address."
+						"description": "Find links to posts whose slug changed and point them to the current address. Links that name a post by its ID (/?p=12) get its address too."
 					},
 					"base_hash": {
 						"type": "string",
@@ -10328,12 +10340,9 @@
 						"description": "Key of the task: every write with the same key waits in one change package, even where it could go live."
 					}
 				},
-				"required": [
-					"post",
-					"base_hash"
-				],
 				"additionalProperties": false,
-				"type": "object"
+				"type": "object",
+				"required": []
 			},
 			"output_schema": {
 				"type": "object",
@@ -10435,7 +10444,7 @@
 				"idempotent": false,
 				"openWorldHint": false
 			},
-			"details": "Repairs internal links of one post: from pairs of old and new link, or with auto through the old slugs WordPress keeps for redirects. The base hash is the hash of the post from leitvia/get-page-outline. A pair may also point a link to an https, mailto or tel address of another site, such as a page that moved to a shop of its own, or name an external link by its whole address as from. External links are never requested, only listed in the report, as are internal links that lead nowhere and cannot be resolved. Links with an empty href or a # without target are listed under empty, with in (content or page) and their class."
+			"details": "Repairs internal links of one post: from pairs of old and new link, or with auto through the old slugs WordPress keeps for redirects. The base hash is the hash of the post from leitvia/get-page-outline. A pair may also point a link to an https, mailto or tel address of another site, such as a page that moved to a shop of its own, or name an external link by its whole address as from. External links are never requested, only listed in the report, as are internal links that lead nowhere and cannot be resolved. Links with an empty href or a # without target are listed under empty, with in (content or page) and their class. Without post: every post with such a link, up to 50 per call in one package (notice says when to call again). A link to the site the posts are imported from is refused with old_site; links of an imported post that lead nowhere wait for their post (report.waiting): repair them after the whole import."
 		},
 		{
 			"name": "leitvia/replace-pattern",
@@ -12911,6 +12920,18 @@
 						"type": "integer",
 						"minimum": 0,
 						"description": "ID of the page with the editorial guidelines from leitvia/list-content, 0 to clear the setting."
+					},
+					"news_schema": {
+						"type": "boolean",
+						"description": "false: no structured data of Leitvia Studio for front page, posts and author pages."
+					},
+					"news_categories": {
+						"type": "array",
+						"items": {
+							"type": "integer",
+							"minimum": 1
+						},
+						"description": "IDs of the categories whose posts are news (NewsArticle, news sitemap), the others a BlogPosting; empty: every post. Set it in place of schema_type per post."
 					},
 					"street": {
 						"type": "string"
@@ -18649,7 +18670,7 @@
 		{
 			"name": "leitvia/update-seo",
 			"label": "Update SEO data",
-			"description": "Writes SEO title, meta description, robots, Open Graph and schema type of one post, or title and description of a term, through the active SEO plugin, or through Leitvia Studio without one. Read with leitvia/get-seo first and send its hash as base_hash. A title has at most 60 characters, a description 50 to 160; every number must appear in the post, a star rating needs the confirmed rating of the organization.",
+			"description": "Writes SEO title, meta description, robots, Open Graph and schema type of one post, or title and description of a term, through the active SEO plugin, or through Leitvia Studio without one. Read with leitvia/get-seo first and send its hash as base_hash. A title has at most 60 characters, a description 50 to 160; every number must appear in the post, a star rating needs the confirmed rating of the organization. Many posts go in items, one call.",
 			"category": "leitvia",
 			"group": "maintain",
 			"input_schema": {
@@ -18721,6 +18742,79 @@
 						],
 						"description": "Type of the page in structured data. A page type (WebPage, AboutPage, ContactPage, ProfilePage, FAQPage, CollectionPage, ItemPage) makes the page that type with no article; an article type (Article, BlogPosting, NewsArticle, TechArticle) prints an article of that type; none prints no article; an empty string hands it back to the default. Yoast SEO keeps it as page and article type; beside Rank Math Leitvia Studio sets the type in its graph and leaves the schema of the post as it is, so Organization, WebSite and breadcrumbs stay; without an SEO plugin Leitvia Studio prints it; SEOPress and The SEO Framework refuse it."
 					},
+					"items": {
+						"type": "array",
+						"minItems": 1,
+						"maxItems": 25,
+						"description": "In place of one post: posts or terms with their fields and base_hash, one call.",
+						"items": {
+							"type": "object",
+							"properties": {
+								"post": {
+									"type": "integer",
+									"minimum": 1
+								},
+								"term": {
+									"type": "integer",
+									"minimum": 1
+								},
+								"title": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"keep_length": {
+									"type": "boolean"
+								},
+								"description": {
+									"type": "string",
+									"maxLength": 500
+								},
+								"noindex": {
+									"type": "boolean"
+								},
+								"nofollow": {
+									"type": "boolean"
+								},
+								"og_title": {
+									"type": "string",
+									"maxLength": 200
+								},
+								"og_description": {
+									"type": "string",
+									"maxLength": 500
+								},
+								"og_image": {
+									"type": "integer",
+									"minimum": 0
+								},
+								"schema_type": {
+									"type": "string",
+									"enum": [
+										"",
+										"none",
+										"WebPage",
+										"AboutPage",
+										"ContactPage",
+										"ProfilePage",
+										"FAQPage",
+										"CollectionPage",
+										"ItemPage",
+										"Article",
+										"BlogPosting",
+										"NewsArticle",
+										"TechArticle"
+									]
+								},
+								"base_hash": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"base_hash"
+							],
+							"additionalProperties": false
+						}
+					},
 					"base_hash": {
 						"type": "string",
 						"description": "Hash of the target as last read; empty for a new object."
@@ -18733,9 +18827,7 @@
 				},
 				"additionalProperties": false,
 				"type": "object",
-				"required": [
-					"base_hash"
-				]
+				"required": []
 			},
 			"output_schema": {
 				"type": "object",
@@ -18837,7 +18929,7 @@
 				"idempotent": false,
 				"openWorldHint": false
 			},
-			"details": "Writes SEO title, meta description, robots and Open Graph of one post through the active SEO plugin. The heading of the page stays. og_title (at most 90 characters) and og_description (at most 200) are the title and text of the preview when the page is shared, og_image its image as the ID of an image from leitvia/list-media (0 hands it back); without them the preview takes the SEO title and description and the featured image, else the logo or site icon. Without an SEO plugin Leitvia Studio prints them as Open Graph and Twitter Card tags. It covers posts, pages and entries in Yoast SEO, Rank Math, SEOPress or The SEO Framework; without an SEO plugin Leitvia Studio stores them and prints them in the head, the title as written, followed by \" | \" and the site name where it fits (leitvia/set-seo-titles); with another SEO plugin it is rejected with leitvia_no_seo_plugin. Read the post with leitvia/get-seo first and send its hash as base_hash. A title has at most 60 characters as the page prints it (the front page 75, for the name of the site and its claim), a description 50 to 160 (else written with a notice); an empty string hands the field back to the template of the plugin, without a plugin to what WordPress prints. Say only what the page says: every number in title or description must appear in the title, excerpt or content of the post. A star rating (a number beside a star sign or written as 4.8/5) needs the confirmed aggregate_rating of leitvia/set-organization and must equal its value; its count of reviews counts as said, and so does a number a waiting change of the same package key brings to the page. schema_type sets the type of the page in structured data (AboutPage for an about page, none for no article), in Yoast SEO, Rank Math or Leitvia Studio. Autonomy and change packages work as for leitvia/update-content; a live write gets a change package for leitvia/rollback. term in place of post sets title and description of a category, tag or other term (the meta of its archive) in Rank Math, SEOPress or Yoast SEO, without an SEO plugin in Leitvia Studio; send the hash of the term from get-seo as base_hash. The facts count against the name and description of the term. Yoast SEO keeps them in a setting of its own, so there the change waits in a change package for a person; The SEO Framework is not supported for terms."
+			"details": "Writes SEO title, meta description, robots and Open Graph of one post through the active SEO plugin. The heading of the page stays. og_title (at most 90 characters) and og_description (at most 200) are the title and text of the preview when the page is shared, og_image its image as the ID of an image from leitvia/list-media (0 hands it back); without them the preview takes the SEO title and description and the featured image, else the logo or site icon. Without an SEO plugin Leitvia Studio prints them as Open Graph and Twitter Card tags. It covers posts, pages and entries in Yoast SEO, Rank Math, SEOPress or The SEO Framework; without an SEO plugin Leitvia Studio stores them and prints them in the head, the title as written, followed by \" | \" and the site name where it fits (leitvia/set-seo-titles); with another SEO plugin it is rejected with leitvia_no_seo_plugin. Read the post with leitvia/get-seo first and send its hash as base_hash. A title has at most 60 characters as the page prints it (the front page 75, for the name of the site and its claim), a description 50 to 160 (else written with a notice); an empty string hands the field back to the template of the plugin, without a plugin to what WordPress prints. Say only what the page says: every number in title or description must appear in the title, excerpt or content of the post. A star rating (a number beside a star sign or written as 4.8/5) needs the confirmed aggregate_rating of leitvia/set-organization and must equal its value; its count of reviews counts as said, and so does a number a waiting change of the same package key brings to the page. schema_type sets the type of the page in structured data (AboutPage for an about page, none for no article), in Yoast SEO, Rank Math or Leitvia Studio. Autonomy and change packages work as for leitvia/update-content; a live write gets a change package for leitvia/rollback. term in place of post sets title and description of a category, tag or other term (the meta of its archive) in Rank Math, SEOPress or Yoast SEO, without an SEO plugin in Leitvia Studio; send the hash of the term from get-seo as base_hash. The facts count against the name and description of the term. Yoast SEO keeps them in a setting of its own, so there the change waits in a change package for a person; The SEO Framework is not supported for terms. items takes up to 25 posts or terms with their own fields and base_hash: one call against the rate limit, one package, each item fails alone. News of a blog in own categories: news_categories of leitvia/set-organization, not schema_type per post."
 		},
 		{
 			"name": "leitvia/update-site-values",
@@ -21975,6 +22067,9 @@
 			"leitvia_page_missing",
 			"leitvia_parent_missing",
 			"leitvia_pattern_not_approved",
+			"leitvia_pro_hand_built",
+			"leitvia_pro_no_theme",
+			"leitvia_pro_theme_bypass",
 			"leitvia_pro_unmapped",
 			"leitvia_rate_limited",
 			"leitvia_recipe_unavailable",
@@ -22411,6 +22506,14 @@
 			{
 				"code": "leitvia_invalid_input",
 				"status": 422,
+				"reason": "edits",
+				"message": "Edit %1$d: find occurs %2$d times in the file, it must occur exactly once. Nothing was written. Take a longer find with the text around it; get-custom-code with search shows the lines.",
+				"next_ability": [],
+				"retry": "once"
+			},
+			{
+				"code": "leitvia_invalid_input",
+				"status": 422,
 				"reason": "groups",
 				"message": "Every form key needs lower case letters, digits or hyphens and a group name of 1 to 160 characters.",
 				"next_ability": [
@@ -22693,6 +22796,14 @@
 					""
 				],
 				"retry": "never"
+			},
+			{
+				"code": "leitvia_invalid_input",
+				"status": 422,
+				"reason": "duplicate",
+				"message": "These names exist already, a second declaration is a fatal error: %s. Prefix yours with the short name of the site, or change the file that declares them (get-custom-code lists the files).",
+				"next_ability": [],
+				"retry": "once"
 			},
 			{
 				"code": "leitvia_invalid_input",
@@ -23163,6 +23274,36 @@
 					"leitvia/list-patterns"
 				],
 				"retry": "once"
+			},
+			{
+				"code": "leitvia_pro_hand_built",
+				"status": 422,
+				"reason": "hand_built",
+				"message": "This file builds its own layout: a template or part, PHP that prints a page or its styles, a script with a whole document, or a pattern made mostly of one HTML block. Pages, templates, header and footer come from patterns and abilities (compose-page, update-template, update-template-part), their look from site.css with an anchor on the section. Do not rename classes to anchors to pass this check. Ask the person first. Only when they know that own layout is not covered by updates and checks of Leitvia and said yes, send the call again with by_hand true.",
+				"next_ability": [
+					""
+				],
+				"retry": "never"
+			},
+			{
+				"code": "leitvia_pro_no_theme",
+				"status": 409,
+				"reason": "no_theme",
+				"message": "The active theme is %s, not Leitvia or Leitvia Child. Nothing was written: restore the theme first (on Flinkpress with site_repair). Never build around another theme.",
+				"next_ability": [
+					""
+				],
+				"retry": "never"
+			},
+			{
+				"code": "leitvia_pro_theme_bypass",
+				"status": 422,
+				"reason": "theme_bypass",
+				"message": "This PHP replaces the pages of the theme with its own output (template_include, or template_redirect that prints). Pages come from Leitvia: build them from patterns with compose-page, their look goes into site.css. A redirect without output is fine. Never build around the theme.",
+				"next_ability": [
+					""
+				],
+				"retry": "never"
 			},
 			{
 				"code": "leitvia_pro_unmapped",

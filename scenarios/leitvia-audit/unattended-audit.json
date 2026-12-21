@@ -6,7 +6,7 @@
 	"mode": "package",
 	"unattended": true,
 	"budget": {
-		"tokens": 24200,
+		"tokens": 24300,
 		"files": [
 			"skills/leitvia-audit/references/block.md",
 			"skills/leitvia-audit/references/page.md",
