@@ -89,7 +89,7 @@ A briefing that says the site is invented (a demo, a test, a fictional brand) is
 
 ### 5. Legal texts and activation
 
-- **Skills:** leitvia-setup step 6 (legal texts), leitvia-design step 6 (activate the token set).
+- **Skills:** leitvia-setup step 6 (legal texts), leitvia-design step 7 (activate the token set).
 - **Input:** page IDs from the check run of step 4, the ID of the new token set from `leitvia/get-tokens`, texts the person supplied verbatim.
 - **Writes:** `leitvia/update-content` on the legal pages and `leitvia/activate-token-set`, both with the key; they form the second package.
 - **Checkpoints:** "Legal texts supplied by the human": "Please send the texts of imprint and privacy policy (and for a shop terms and withdrawal), and the facts of the accessibility statement. Until then the placeholders stay and the site is not finished." Then "Package applied" for the second package, with the same question as in step 4.

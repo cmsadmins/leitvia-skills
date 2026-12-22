@@ -133,7 +133,7 @@ Colors as `{"colorSpace": "srgb", "components": [r, g, b], "hex": "#rrggbb"}` wi
 
 ## Extra surfaces
 
-Extra surfaces go in `color.surface-extra`: at most eight color tokens, names of lowercase letters and hyphens (`mint`), digits only after a hyphen (`blue-2`, not `blue2`), label in `com.leitvia` `name`. `ink` needs 4.5:1 on each. Errors: `leitvia_studio_dtcg_extra_contrast`, `leitvia_studio_dtcg_extra_limit`, `leitvia_studio_dtcg_extra_slug`. Use them for cards only, `"backgroundColor":"surface-extra-mint"`, text `ink`. Links turn `ink` where `accent` is below 4.5:1 (`accent_on_extra`, class `has-ink-links` on the group).
+Extra surfaces go in `color.surface-extra`: at most eight color tokens, names of lowercase letters and hyphens (`mint`), digits only after a hyphen (`blue-2`, not `blue2`), label in `com.leitvia` `name`. `ink` needs 4.5:1 on each. Errors: `leitvia_studio_dtcg_extra_contrast`, `leitvia_studio_dtcg_extra_limit`, `leitvia_studio_dtcg_extra_slug`. Use them as a light ground, for a card, a section, a cover or the menu panel, `"backgroundColor":"surface-extra-mint"`, text `ink`. Links turn `ink` where `accent` is below 4.5:1 (`accent_on_extra`, class `has-ink-links` on the group).
 
 ## Contrast
 
@@ -166,9 +166,8 @@ A brand font that is neither bundled nor in the collection is a step of the pers
 
 ## Limits
 
-Tell the person; there is no ability for these:
+A token set does not carry these; tell the person what is left to them:
 
-- Page widths: [widths](widths.md).
 - A logo as SVG: `leitvia/set-site-identity` proposes the site logo, but it needs a raster image. WordPress refuses SVG uploads, for administrators too, `leitvia/add-media` takes JPEG, PNG, GIF, WebP and AVIF, and Leitvia has no SVG sanitizer; do not suggest a plugin that lifts the limit. From an SVG, render a PNG with a transparent background at twice the display width or more: 400 px wide covers the header patterns (`width` up to 200), 960 px the masthead. Add it with `leitvia/add-media`, set it with `leitvia/set-site-identity`, and afterwards check on the front end that the logo image has a width and a height.
 - A light logo for dark bands: on an Inverse band the Site Logo block takes the block style On dark band, which draws a transparent logo in white (the pattern `leitvia/footer-mega` has it). When the brand has its own light file in several colors, add it with `leitvia/add-media` and write a `core/image` block linked to the start page in place of the Site Logo block with `leitvia/update-template-part`.
 - Brand rules about composition, for example "accent never as a section background", are not a contrast question. Pass them on to `leitvia-page` and check the front end for `has-accent-background-color` on sections.
