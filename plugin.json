@@ -1,7 +1,7 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "leitvia-skills",
-	"version": "1.4.96",
+	"version": "1.4.97",
 	"description": "Set up, design, build, maintain, check and migrate a WordPress site with Leitvia and Leitvia Studio, look after its shop, write its news, improve its search data, report on it and audit it before a handover, through the abilities of Leitvia Studio.",
 	"author": {
 		"name": "CMS ADMINS",
