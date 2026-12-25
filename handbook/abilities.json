@@ -1,5 +1,5 @@
 {
-	"studio": "1.3.80",
+	"studio": "1.3.81",
 	"abilities": [
 		{
 			"name": "leitvia/activate-token-set",
@@ -5197,7 +5197,7 @@
 		{
 			"name": "leitvia/define-content-type",
 			"label": "Define content type",
-			"description": "Adds entries to the content model (postTypes, taxonomies, relations, settings) and keeps the others; an entry that exists is merged, and nothing is removed through this ability. Read the declaration with leitvia/get-content-model first; its hash is the base_hash. A new address that a published page or another public type already has is refused; with migration true a published page keeps its addresses until entries replace it. adoptedPostTypes opens public post types of other plugins to the abilities without registering them again.",
+			"description": "Adds entries to the content model (postTypes, taxonomies, relations, settings) and keeps the others; an entry that exists is merged, and nothing is removed through this ability. Read the declaration with leitvia/get-content-model first; its hash is the base_hash. A new address that a published page or another public type already has is refused; with migration true a published page keeps its addresses until entries replace it. adoptedPostTypes opens post types of other plugins to the abilities without registering them again.",
 			"category": "leitvia",
 			"group": "setup",
 			"input_schema": {
@@ -5328,7 +5328,7 @@
 				"idempotent": false,
 				"openWorldHint": false
 			},
-			"details": "Adds entries to the content model (postTypes, taxonomies, relations, settings) and keeps the others. An entry that exists is merged: the input sets its own keys and fields, fields, repeaters and supports it does not name stay, and the postTypes of a taxonomy are joined; relations and settings are replaced whole. Nothing is removed through this ability: an entry, field, repeater or supports value can only be removed by a person on the Model screen. Read the declaration with leitvia/get-content-model first. The base hash is the hash of the content model. leitvia/get-content-model returns it as hash. showInAbilities stays a decision of a person: agents may not change it, but the declaration of leitvia/get-content-model may come back whole, with its showInAbilities and the unchanged entries declared in code. A new address (slug, or the key) that a published page or another public type already has is refused: the subpages of such a page would lead to a 404. With migration true a published page may keep the base while the type moves in: each address stays with its published page until an entry of the type with that path is published, and the archive follows once no published page has the base (set that page to draft, which keeps its subpages working; trash renames its slug). keepPages false on the type hands every address to it; hideKeptPages true on a type with keepPages, also one of a building block, leaves its kept pages out of the site search in every language. languageLabels on a type or taxonomy names it per Polylang language ({\"de\": {\"label\": \"Dokumentation\"}}) for breadcrumbs, archive title and structured data. adoptedPostTypes lists public post types of other plugins with show_in_rest, such as news of a news plugin: agents then list them and change their entries (leitvia/list-content, leitvia/update-content with content, SEO and template) and their templates single-<type> and archive-<type> (leitvia/update-template), while the type stays as its plugin registered it and new entries come from that plugin; posts, pages and types of the content model are no adopted types."
+			"details": "Adds entries to the content model (postTypes, taxonomies, relations, settings) and keeps the others. An entry that exists is merged: the input sets its own keys and fields, fields, repeaters and supports it does not name stay, and the postTypes of a taxonomy are joined; relations and settings are replaced whole. Nothing is removed through this ability: an entry, field, repeater or supports value can only be removed by a person on the Model screen. Read the declaration with leitvia/get-content-model first. The base hash is the hash of the content model. leitvia/get-content-model returns it as hash. showInAbilities stays a decision of a person: agents may not change it, but the declaration of leitvia/get-content-model may come back whole, with its showInAbilities and the unchanged entries declared in code. A new address (slug, or the key) that a published page or another public type already has is refused: the subpages of such a page would lead to a 404. With migration true a published page may keep the base while the type moves in: each address stays with its published page until an entry of the type with that path is published, and the archive follows once no published page has the base (set that page to draft, which keeps its subpages working; trash renames its slug). keepPages false on the type hands every address to it; hideKeptPages true on a type with keepPages, also one of a building block, leaves its kept pages out of the site search in every language. languageLabels on a type or taxonomy names it per Polylang language ({\"de\": {\"label\": \"Dokumentation\"}}) for breadcrumbs, archive title and structured data. adoptedPostTypes lists post types of other plugins with show_in_rest and a screen in the admin, such as news of a news plugin or its products without pages of their own: agents then list them and change their entries (leitvia/list-content, leitvia/update-content with content, SEO and template) and their templates single-<type> and archive-<type> (leitvia/update-template), while the type stays as its plugin registered it and new entries come from that plugin; posts, pages and types of the content model are no adopted types."
 		},
 		{
 			"name": "leitvia/delete-media",
@@ -9588,20 +9588,25 @@
 		{
 			"name": "leitvia/list-blocks",
 			"label": "List blocks",
-			"description": "Returns the block catalog of Leitvia Studio and its add-ons with attribute schema and usage rules, and the registered block styles of every block, core blocks included, by block name; a style is set as the class is-style-<name>. With post_type only the blocks the editor allows for that post type.",
+			"description": "Returns the block catalog of Leitvia Studio and its add-ons with attribute schema and usage rules, and the registered block styles of every block, core blocks included, by block name; a style is set as the class is-style-<name>. core lists the core blocks with the attributes an edit takes on each. With post_type only the blocks the editor allows for that post type, with search only those with the word in name or title.",
 			"category": "leitvia",
 			"group": "read",
 			"input_schema": {
 				"type": "object",
 				"properties": {
+					"search": {
+						"type": "string",
+						"maxLength": 100,
+						"description": "Word in the name or title of a block, such as timeline or core/column."
+					},
 					"post_type": {
 						"type": "string",
-						"maxLength": 20,
+						"maxLength": 100,
 						"description": "Limit to the blocks allowed for this post type."
 					},
 					"type": {
 						"type": "string",
-						"maxLength": 20,
+						"maxLength": 100,
 						"description": "The same as post_type."
 					}
 				},
@@ -9750,6 +9755,13 @@
 									"minLength": 1
 								}
 							}
+						}
+					},
+					"core": {
+						"type": "object",
+						"description": "Attributes update-block and the other edits take on a core block, by block name, each with its JSON schema; null removes one. A block style goes into className. What is not listed here comes from a block style or a pattern.",
+						"additionalProperties": {
+							"type": "object"
 						}
 					},
 					"styles": {
