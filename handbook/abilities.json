@@ -1,5 +1,5 @@
 {
-	"studio": "1.3.82",
+	"studio": "1.3.83",
 	"abilities": [
 		{
 			"name": "leitvia/activate-token-set",
@@ -1096,7 +1096,7 @@
 												"type": "string",
 												"minLength": 1,
 												"maxLength": 500,
-												"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it the link stays around its old text, and a text without that is refused unless the link only points to #."
+												"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it a link around the whole text stays around the whole new text, a mailto: or tel: link only when url goes with it, any other link around its old words, and a text without them is refused unless the link only points to #."
 											},
 											"url": {
 												"type": "string",
@@ -2786,7 +2786,7 @@
 												"type": "string",
 												"minLength": 1,
 												"maxLength": 500,
-												"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it the link stays around its old text, and a text without that is refused unless the link only points to #."
+												"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it a link around the whole text stays around the whole new text, a mailto: or tel: link only when url goes with it, any other link around its old words, and a text without them is refused unless the link only points to #."
 											},
 											"url": {
 												"type": "string",
@@ -6009,7 +6009,7 @@
 		{
 			"name": "leitvia/get-block",
 			"label": "Get block",
-			"description": "Returns one block of a post by its ID or path ID with all attributes, its markup alone and with children, the image attachments, its hash, the IDs of its children and the document hash. Classic content without blocks is one block p:0 named core/freeform.",
+			"description": "Returns one block of a post by its ID or path ID (for several blocks read the whole post once with leitvia/get-page-outline and markup true) with all attributes, its markup alone and with children, the image attachments, its hash, the IDs of its children and the document hash. Classic content without blocks is one block p:0 named core/freeform.",
 			"category": "leitvia",
 			"group": "read",
 			"input_schema": {
@@ -6534,7 +6534,7 @@
 		{
 			"name": "leitvia/get-page-outline",
 			"label": "Get page outline",
-			"description": "Returns a post as a compact block tree: per block the ID, name, pattern, the first 80 characters of text, its links, the image of image and cover blocks, size, hash and children, plus unhandled shortcodes. Blocks without a stable ID have a path ID such as p:0.2.1 until the next save. Use the document hash as base_hash for changes and leitvia/get-block for full attributes.",
+			"description": "Returns a post as a compact block tree, or with detail slots as one line per block, the short form for finding and changing texts: per block the ID, name, pattern, the first 80 characters of text, its links, the image of image and cover blocks, size, hash and children, plus unhandled shortcodes. Blocks without a stable ID have a path ID such as p:0.2.1 until the next save. Use the document hash as base_hash for changes and leitvia/get-block for full attributes.",
 			"category": "leitvia",
 			"group": "read",
 			"input_schema": {
@@ -6559,6 +6559,15 @@
 					"markup": {
 						"type": "boolean",
 						"description": "true adds content, the whole block markup of the post."
+					},
+					"detail": {
+						"type": "string",
+						"enum": [
+							"slots",
+							"full"
+						],
+						"default": "full",
+						"description": "slots for one line per block (changing texts), full for the block tree with size and hash per block."
 					}
 				},
 				"additionalProperties": false,
@@ -6637,6 +6646,13 @@
 							}
 						}
 					},
+					"slots": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Only with detail slots, in place of blocks: one line per block, indented by depth, with ID, name, text, links, image with its attachment ID, pattern and template part."
+					},
 					"content": {
 						"type": "string"
 					},
@@ -6677,7 +6693,7 @@
 				"idempotent": true,
 				"openWorldHint": false
 			},
-			"details": "Returns a post as a compact block tree: per block the ID, name, pattern, the first 80 characters of text (when it is longer with text_truncated true, text_length and text_hash of the whole text, which leitvia/get-block returns), the link targets of the block itself (links, only when it has any), for image and cover blocks the image with attachment ID, alt text and decorative mark, size, hash and children. shortcodes: unhandled shortcodes per block. With Polylang language and translations name the language of the post and its translations. Blocks without a stable ID have a path ID such as p:0.2.1 until the next save. Use the document hash as base_hash for changes and get-block for full attributes. markup true: content holds the whole post as block markup, one call instead of get-block per block. posts in place of post reads several posts in one call, also with markup."
+			"details": "Returns a post as a compact block tree: per block the ID, name, pattern, the first 80 characters of text (when it is longer with text_truncated true, text_length and text_hash of the whole text, which leitvia/get-block returns), the link targets of the block itself (links, only when it has any), for image and cover blocks the image with attachment ID, alt text and decorative mark, size, hash and children. shortcodes: unhandled shortcodes per block. With Polylang language and translations name the language of the post and its translations. Blocks without a stable ID have a path ID such as p:0.2.1 until the next save. Use the document hash as base_hash for changes and get-block for full attributes. markup true: content holds the whole post as block markup, one call instead of get-block per block. posts in place of post reads several posts in one call, also with markup. detail slots: slots in place of blocks, one line per block with ID, name, text, links, image, pattern and template part, a fraction of the size; the document hash stays the base_hash, and a text that ends in … is cut."
 		},
 		{
 			"name": "leitvia/get-pattern",
@@ -7859,7 +7875,7 @@
 												"type": "string",
 												"minLength": 1,
 												"maxLength": 500,
-												"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it the link stays around its old text, and a text without that is refused unless the link only points to #."
+												"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it a link around the whole text stays around the whole new text, a mailto: or tel: link only when url goes with it, any other link around its old words, and a text without them is refused unless the link only points to #."
 											},
 											"url": {
 												"type": "string",
@@ -9859,7 +9875,7 @@
 		{
 			"name": "leitvia/list-content",
 			"label": "List content",
-			"description": "Lists posts, pages and entries of the content model, newest first, with ID, type, status, title, slug, dates, author, excerpt, terms, fields, rows, link, hash, the open package that waits for each, protected for content behind a password (open to users who may edit it, the password never shows) and, if hierarchical, parent and path. With Polylang also language and translations. Filter by type, status, parent, language, search text and dates. terms_of adds the terms of one taxonomy with their IDs, 500 per page. Only content agents may read.",
+			"description": "Lists posts, pages and entries of the content model, newest first; to find a post, fields compact gives ID, type, status, title, slug, link and hash only. In full also dates, author, excerpt, terms, fields, rows, the open package that waits for each, protected for content behind a password (open to users who may edit it, the password never shows) and, if hierarchical, parent and path. With Polylang also language and translations. Filter by type, status, parent, language, search text and dates. terms_of adds the terms of one taxonomy with their IDs, 500 per page. Only content agents may read.",
 			"category": "leitvia",
 			"group": "read",
 			"input_schema": {
@@ -9896,6 +9912,15 @@
 						"type": "string",
 						"pattern": "^[a-z0-9_-]+$",
 						"description": "With Polylang: only this language (slug)."
+					},
+					"fields": {
+						"type": "string",
+						"enum": [
+							"full",
+							"compact"
+						],
+						"default": "full",
+						"description": "compact returns only id, type, status, title, slug, link and hash per item, with path, language and package where it has them: enough to find a post, at a fraction of the size."
 					},
 					"since": {
 						"description": "Only content modified after this date.",
@@ -10013,7 +10038,7 @@
 				"idempotent": true,
 				"openWorldHint": false
 			},
-			"details": "Lists posts, pages and entries of the content model, newest first, with hash, terms and the open package that waits for each. Per item: ID, type, status, title, slug, date, modified, author (ID) and author_name as visitors see it, excerpt, terms, fields, rows of repeaters, link, hash and package. Filter by type, status, search text, modified since and published after a date. terms_of adds the terms of one taxonomy with their IDs (term_list), such as the categories for taxQuery of a query loop, 500 per page (terms_page, term_list_next), found by part of their name or slug (terms_search) or by their slugs (terms_slugs). Only content agents may read; no comments, users or form entries. With Polylang items carry language and translations (IDs by language)."
+			"details": "Lists posts, pages and entries of the content model, newest first, with hash, terms and the open package that waits for each. Per item: ID, type, status, title, slug, date, modified, author (ID) and author_name as visitors see it, excerpt, terms, fields, rows of repeaters, link, hash and package. Filter by type, status, search text, modified since and published after a date. terms_of adds the terms of one taxonomy with their IDs (term_list), such as the categories for taxQuery of a query loop, 500 per page (terms_page, term_list_next), found by part of their name or slug (terms_search) or by their slugs (terms_slugs). Only content agents may read; no comments, users or form entries. With Polylang items carry language and translations (IDs by language). fields compact returns only ID, type, status, title, slug, link and hash per item, with path, language and package where it has them, to find a post before reading it."
 		},
 		{
 			"name": "leitvia/list-fonts",
@@ -11308,7 +11333,7 @@
 									"type": "string",
 									"minLength": 1,
 									"maxLength": 500,
-									"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it the link stays around its old text, and a text without that is refused unless the link only points to #."
+									"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it a link around the whole text stays around the whole new text, a mailto: or tel: link only when url goes with it, any other link around its old words, and a text without them is refused unless the link only points to #."
 								},
 								"url": {
 									"type": "string",
@@ -12845,7 +12870,7 @@
 				"idempotent": false,
 				"openWorldHint": false
 			},
-			"details": "Replaces top-level sections of one post with another pattern. Without pattern the sections that use a deprecated pattern (metadata.patternName) get the replacement the contract names, all of them or the one given by block; the one given by block also gets the successor of an older pattern (successor in leitvia/list-patterns, such as leitvia-studio/teaser-icon-areas for leitvia/teaser-services); leitvia/audit-site reports such posts, and a section without replacement is rejected with leitvia_no_replacement. With pattern the one section given by block gets that pattern, any approved one of leitvia/list-patterns, with edits at block IDs of its outline as in leitvia/compose-page (text, link, image, caption, catalog attributes such as the level of a heading, anchor, columns of a grid, remove, repeat and insert; they apply in order, and after a remove the later blocks of the same parent move up one place): so a section of an existing page changes its pattern. Texts and button links of the old section move over in order per block type (carry false keeps the texts of the pattern); a section of entries such as services or steps moves over entry by entry, with as many entries as before, headings, eyebrows, texts, links and icons by role (an eyebrow without a heading becomes the heading, labels count the steps), and texts and sample links of the pattern without a counterpart are removed, a group whose blocks all go as a whole. Questions of an FAQ (details blocks) move over as pairs with their answers, as many as the old section had, in the details blocks of the pattern. Texts of the old section the new pattern has no place for are named in notice. The edits name the path IDs of the pattern (outline of leitvia/get-pattern) and apply first; carry leaves the blocks they change, so they win and stay without a counterpart, such as a key figure the old section lacked. The HTML anchor of the old section does not move over, set it again with an anchor edit. The base hash is the hash of the post from leitvia/get-page-outline."
+			"details": "Replaces top-level sections of one post with another pattern. Without pattern the sections that use a deprecated pattern (metadata.patternName) get the replacement the contract names, all of them or the one given by block; the one given by block also gets the successor of an older pattern (successor in leitvia/list-patterns, such as leitvia-studio/teaser-icon-areas for leitvia/teaser-services); leitvia/audit-site reports such posts, and a section without replacement is rejected with leitvia_no_replacement. With pattern the one section given by block gets that pattern, any approved one of leitvia/list-patterns, with edits at block IDs of its outline as in leitvia/compose-page (text, link, image, caption, catalog attributes such as the level of a heading, anchor, columns of a grid, remove, repeat and insert; they apply in order, and after a remove the later blocks of the same parent move up one place): so a section of an existing page changes its pattern. Texts, each with its link (the first of several), and button links of the old section move over in order per block type (carry false keeps the texts of the pattern); a section of entries such as services or steps moves over entry by entry, with as many entries as before, headings, eyebrows, texts, links and icons by role (an eyebrow without a heading becomes the heading, labels count the steps), and texts and sample links of the pattern without a counterpart are removed, a group whose blocks all go as a whole. Questions of an FAQ (details blocks) move over as pairs with their answers, as many as the old section had, in the details blocks of the pattern. Texts of the old section the new pattern has no place for are named in notice. The edits name the path IDs of the pattern (outline of leitvia/get-pattern) and apply first; carry leaves the blocks they change, so they win and stay without a counterpart, such as a key figure the old section lacked. The HTML anchor of the old section does not move over, set it again with an anchor edit. The base hash is the hash of the post from leitvia/get-page-outline."
 		},
 		{
 			"name": "leitvia/rollback",
@@ -16283,7 +16308,7 @@
 						"type": "string",
 						"minLength": 1,
 						"maxLength": 500,
-						"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it the link stays around its old text, and a text without that is refused unless the link only points to #."
+						"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it a link around the whole text stays around the whole new text, a mailto: or tel: link only when url goes with it, any other link around its old words, and a text without them is refused unless the link only points to #."
 					},
 					"url": {
 						"type": "string",
@@ -17819,7 +17844,7 @@
 		{
 			"name": "leitvia/update-content",
 			"label": "Update content",
-			"description": "Updates title, excerpt, slug, date, status, author, terms, fields, rows, featured image, template, parent and the blocks of one post in one operation, blocks found by their ID with the edits of leitvia/update-block; the first edit that fails rejects the call. content replaces the whole content with block markup. Read the post with leitvia/get-page-outline first and send its hash as base_hash; a slug or parent change lands at most as a suggestion.",
+			"description": "Updates title, excerpt, slug, date, status, author, terms, fields, rows, featured image, template, parent and the blocks of one post in one operation, blocks found by their ID with the edits of leitvia/update-block; one edit that fails rejects the call, and data.errors names up to ten. content replaces the whole content with block markup. Read the post with leitvia/get-page-outline first and send its hash as base_hash; a slug or parent change lands at most as a suggestion.",
 			"category": "leitvia",
 			"group": "maintain",
 			"input_schema": {
@@ -17845,6 +17870,7 @@
 					"blocks": {
 						"type": "array",
 						"maxItems": 50,
+						"description": "Edits of single blocks; a whole section of a pattern is removed, added or swapped with leitvia/remove-section, leitvia/insert-section or leitvia/replace-pattern.",
 						"items": {
 							"type": "object",
 							"properties": {
@@ -17863,7 +17889,7 @@
 									"type": "string",
 									"minLength": 1,
 									"maxLength": 500,
-									"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it the link stays around its old text, and a text without that is refused unless the link only points to #."
+									"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it a link around the whole text stays around the whole new text, a mailto: or tel: link only when url goes with it, any other link around its old words, and a text without them is refused unless the link only points to #."
 								},
 								"url": {
 									"type": "string",
@@ -19556,7 +19582,7 @@
 				"idempotent": false,
 				"openWorldHint": false
 			},
-			"details": "Updates title, excerpt, slug, date, status, author, terms, fields, rows of repeaters, featured image, comment status and the texts and button links of several blocks of one post in one operation, blocks found by their ID from the outline. Per block, url changes the one link of a text too, link_text names the part that stays linked, add_link sets a new link on a passage, replace_text changes words in a text and keeps its links and inline formatting, in classic blocks too, caption the caption of a figure, columns the column count of a grid or a gallery and anchor the HTML anchor of a block, as in leitvia/update-block, the anchors checked on the result of all blocks, so one moves from a block to another in the same call; remove, repeat, move and insert (with position) take blocks out of their parent, copy them, move them or add a block of leitvia/list-blocks next to them, such as a read more link in the card of a query loop, as the edits of leitvia/compose-page do, in order, so later IDs count from the result; replace puts a new block in place of one, wrap puts a block and the blocks after it unchanged into a group, with a block style such as a notice box or without one and with attributes such as leitviaLang (unwrap takes them out again), and all of them work on the top level of older content too (blocks of running text, no section of a pattern). The blocks change in one write: the first edit that fails rejects the call, and target.block with edit (its index) name it. status publishes a draft, schedules it (future, with a date) or takes a post back to draft or pending; like every change it follows the autonomy level, so at a lower level it waits in a change package, and publishing needs the right to publish when it is applied. Terms, fields, rows, featured image and template follow the rules of leitvia/create-content; terms replace those of their taxonomy, and template switches the post to another template of the contract (page-landing for a page). Instead of blocks, content replaces the whole content with block markup, for example to turn classic content into blocks; the new content may hold no classic block. parent moves a page below another page of the same type, 0 to the top level; a page cannot go below itself or one of its subpages. Read the post with leitvia/get-page-outline first and send its hash as base_hash. A slug or parent change is a URL change and lands at most as a suggestion; after a slug change leitvia/repair-links with auto points the links of other posts to the new address, after a parent change leitvia/repair-links with from and to. Per block, attributes changes attributes from leitvia/list-blocks and image sets the image, both as in leitvia/update-block."
+			"details": "Updates title, excerpt, slug, date, status, author, terms, fields, rows of repeaters, featured image, comment status and the texts and button links of several blocks of one post in one operation, blocks found by their ID from the outline. Per block, url changes the one link of a text too, link_text names the part that stays linked, add_link sets a new link on a passage, replace_text changes words in a text and keeps its links and inline formatting, in classic blocks too, caption the caption of a figure, columns the column count of a grid or a gallery and anchor the HTML anchor of a block, as in leitvia/update-block, the anchors checked on the result of all blocks, so one moves from a block to another in the same call; remove, repeat, move and insert (with position) take blocks out of their parent, copy them, move them or add a block of leitvia/list-blocks next to them, such as a read more link in the card of a query loop, as the edits of leitvia/compose-page do, in order, so later IDs count from the result; replace puts a new block in place of one, wrap puts a block and the blocks after it unchanged into a group, with a block style such as a notice box or without one and with attributes such as leitviaLang (unwrap takes them out again), and all of them work on the top level of older content too (blocks of running text, no section of a pattern). The blocks change in one write: one edit that fails rejects the call, target.block with edit (its index) name the first, and data.errors lists up to ten failed edits with edit, block and message, so one more call can fix them all; after a failure the check ends at the next change of structure, such as remove or insert, because IDs move there. status publishes a draft, schedules it (future, with a date) or takes a post back to draft or pending; like every change it follows the autonomy level, so at a lower level it waits in a change package, and publishing needs the right to publish when it is applied. Terms, fields, rows, featured image and template follow the rules of leitvia/create-content; terms replace those of their taxonomy, and template switches the post to another template of the contract (page-landing for a page). Instead of blocks, content replaces the whole content with block markup, for example to turn classic content into blocks; the new content may hold no classic block. parent moves a page below another page of the same type, 0 to the top level; a page cannot go below itself or one of its subpages. Read the post with leitvia/get-page-outline first and send its hash as base_hash. A slug or parent change is a URL change and lands at most as a suggestion; after a slug change leitvia/repair-links with auto points the links of other posts to the new address, after a parent change leitvia/repair-links with from and to. Per block, attributes changes attributes from leitvia/list-blocks and image sets the image, both as in leitvia/update-block."
 		},
 		{
 			"name": "leitvia/update-navigation",
@@ -21089,7 +21115,7 @@
 									"type": "string",
 									"minLength": 1,
 									"maxLength": 500,
-									"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it the link stays around its old text, and a text without that is refused unless the link only points to #."
+									"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it a link around the whole text stays around the whole new text, a mailto: or tel: link only when url goes with it, any other link around its old words, and a text without them is refused unless the link only points to #."
 								},
 								"url": {
 									"type": "string",
@@ -22836,7 +22862,7 @@
 									"type": "string",
 									"minLength": 1,
 									"maxLength": 500,
-									"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it the link stays around its old text, and a text without that is refused unless the link only points to #."
+									"description": "Part of text that stays linked when the text holds a link, such as the mail address in a contact line; with url it links that part of a text without a link. Without it a link around the whole text stays around the whole new text, a mailto: or tel: link only when url goes with it, any other link around its old words, and a text without them is refused unless the link only points to #."
 								},
 								"url": {
 									"type": "string",
@@ -24420,6 +24446,7 @@
 			"leitvia_stale_hash",
 			"leitvia_static_markup",
 			"leitvia_too_large",
+			"leitvia_unanswered",
 			"leitvia_unknown_building_block",
 			"leitvia_unknown_package",
 			"leitvia_unknown_pattern",
@@ -25896,6 +25923,16 @@
 				"status": 413,
 				"reason": "size",
 				"message": "The change is too large to compare (more than %d KB). Split it into smaller changes.",
+				"next_ability": [
+					""
+				],
+				"retry": "once"
+			},
+			{
+				"code": "leitvia_unanswered",
+				"status": 409,
+				"reason": "unanswered",
+				"message": "The question to the person closed without an answer; this is no refusal. Nothing was changed: ask them in the chat, and send the same call again when they want it.",
 				"next_ability": [
 					""
 				],
