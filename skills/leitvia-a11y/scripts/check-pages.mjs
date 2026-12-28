@@ -12,7 +12,8 @@
  * - squeezed: p and li in main with fewer than 25 characters per line (20 in a row of four or more columns, which is
  *   narrow as designed) or narrower than 20 ch, headings with fewer than 12 characters per line (1920, 1440); form
  *   fields (a p or li holding an input, select or textarea) do not count
- * - axe: WCAG 2.2 A and AA rules of axe-core with reduced motion (1440 and 390)
+ * - axe: WCAG 2.2 A and AA rules of axe-core with reduced motion (1440 and 390). Text whose contrast axe could not
+ *   measure (on a photo or gradient) goes to byHand of the page, beside findings: it never counts as a finding
  * - foreignHosts: requests to other hosts before any consent, after scrolling the page once (lazy images, embeds)
  * - httpErrors, brokenImages, h1 (not exactly one), shortcodes (text such as [vc_row] in the content; a bare
  *   word such as [date] is a placeholder, no shortcode), redirect, parts
@@ -274,7 +275,7 @@ async function check( { url, old } ) {
 	const started = Date.now();
 	const foreign = new Set();
 	const httpErrors = [];
-	const result = { url, findings: {} };
+	const result = { url, findings: {}, byHand: [] };
 	const add = ( key, list ) => list.length && ( result.findings[ key ] = [ ...( result.findings[ key ] ?? [] ), ...list ] );
 	let context;
 	try {
@@ -310,11 +311,19 @@ async function check( { url, old } ) {
 			add( 'overflow', seen.overflow.map( ( line ) => `${ width }: ${ line }` ) );
 			add( 'squeezed', seen.squeezed.map( ( line ) => `${ width }: ${ line }` ) );
 			if ( AXE_AT.includes( width ) ) {
-				const violations = await page.evaluate( async () => ( await window.axe.run( document, {
-					runOnly: { type: 'tag', values: [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ] },
-					resultTypes: [ 'violations' ],
-				} ) ).violations.map( ( v ) => `${ v.id } (${ v.impact }, ${ v.nodes.length }): ${ v.nodes.slice( 0, 3 ).map( ( n ) => n.target.join( ' ' ) ).join( ' | ' ) }` ) );
-				add( 'axe', violations.map( ( line ) => `${ width }: ${ line }` ) );
+				const axe = await page.evaluate( async () => {
+					const { violations, incomplete } = await window.axe.run( document, {
+						runOnly: { type: 'tag', values: [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ] },
+						resultTypes: [ 'violations', 'incomplete' ],
+					} );
+					return {
+						violations: violations.map( ( v ) => `${ v.id } (${ v.impact }, ${ v.nodes.length }): ${ v.nodes.slice( 0, 3 ).map( ( n ) => n.target.join( ' ' ) ).join( ' | ' ) }` ),
+						// Every place, not the first three: each one needs a look.
+						byHand: incomplete.filter( ( v ) => 'color-contrast' === v.id ).flatMap( ( v ) => v.nodes.map( ( n ) => n.target.join( ' ' ) ) ),
+					};
+				} );
+				add( 'axe', axe.violations.map( ( line ) => `${ width }: ${ line }` ) );
+				result.byHand.push( ...axe.byHand.map( ( line ) => `${ width }: ${ line }` ) );
 			}
 			if ( opt.shots && SHOT_AT.includes( width ) ) {
 				shots.push( [ width, await page.screenshot( { fullPage: true, type: 'jpeg', quality: 50, scale: 'css' } ) ] );
@@ -391,6 +400,9 @@ await Promise.all( Array.from( { length: Math.max( 1, Math.min( Number( opt.conc
 		results[ index ] = await check( targets[ index ] );
 		const r = results[ index ];
 		console.log( `${ r.error ? 'ERROR' : Object.keys( r.findings ).join( ',' ) || 'ok' } ${ r.status ?? '' } ${ r.ms }ms ${ r.url }${ r.error ? ` ${ r.error }` : '' }` );
+		if ( r.byHand.length ) {
+			console.log( `  check by hand, no finding: axe could not measure the contrast at ${ r.byHand.length } places, see byHand` );
+		}
 	}
 } ) );
 await browser.close();

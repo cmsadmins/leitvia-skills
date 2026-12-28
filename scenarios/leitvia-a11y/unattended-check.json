@@ -6,7 +6,7 @@
 	"mode": "package",
 	"unattended": true,
 	"budget": {
-		"tokens": 16400,
+		"tokens": 17000,
 		"files": [
 			"skills/leitvia-a11y/references/checks.md",
 			"handbook/abilities/leitvia-audit-site.md",
