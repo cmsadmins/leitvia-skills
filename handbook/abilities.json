@@ -1,5 +1,5 @@
 {
-	"studio": "1.3.85",
+	"studio": "1.3.86",
 	"abilities": [
 		{
 			"name": "leitvia/activate-token-set",
@@ -909,7 +909,7 @@
 				"idempotent": true,
 				"openWorldHint": false
 			},
-			"details": "Runs the content checks (headings, alt text, link text, #anchor links, block validity, unregistered blocks, tokens, contrast, one h1 and landmarks) over published content, at most 20 posts per call in ID order. Also reports structured data of its own in the content beside the graph of Studio (leitvia/foreign-schema, with the types and the block; a Review or AggregateRating the site gives itself is an error), media of other hosts per block (leitvia/foreign-media: images, an error, as they load before consent; video, audio and iframes a warning while the consent placeholder holds them back), classic content without blocks, deprecated patterns, preset slugs missing from the active tokens, internal links that lead to no page or to the old address of a renamed post, links that lead nowhere (empty href, # without target) on the rendered page outside content and template parts, with their class (a notice when a plugin or shortcode in the content prints them or the page is not shown at its address), pages that look like legal texts without a page kind, placeholders left on legal pages (square brackets such as [Organization name] and sentences that say they are a placeholder), a page with the pattern Related news but no topic of its news (leitvia/related-news: it shows the posts with the page as hub, posts in a category or tag with the slug of the page, else the latest posts of the site), and uneven motion (leitvia/motion): leitviaMotion other than the site setting, fade and rise on one page, more than one kind of striking effect, more than 3 striking or 6 animated blocks. The first page (after 0) also returns site: an error when the site is closed to search engines outside a local or staging site, a warning when Gravity Forms loads a captcha from another host (a captcha add-on or a reCAPTCHA field), a warning for open or partly applied change packages older than a day (leitvia/stale-package), an error per header or footer part with such links and one with its menu links without a target, a warning with the IDs of images of the media library without alt text that published content uses (in its markup or as featured image), warnings for a missing imprint, contact or editorial page while there are posts, and for the latest 20 news posts without a featured image of at least 1200 px width or whose author has no biography, and for authors whose archive slug is their login. Pass next as after for the following page; next is null at the end. Also links by post ID (leitvia/query-link), Custom HTML pages and templates (leitvia/custom-render) with forms (leitvia/own-form), links of an imported post waiting for the import (a notice), and on the site leitvia/theme-missing and leitvia/sample-content. Also what a screen reader finds no name for in the rendered HTML of each page and of the header, footer and mega menu parts, whatever block, shortcode or plugin prints it: images without alt (leitvia/image-alt), links (leitvia/link-name) and buttons (leitvia/button-name) without a name, form fields without a label (leitvia/field-label), an error where the content holds them, else a warning; images of the library a block shows without alt text (a notice); and text in another language than the page names (leitvia/page-language). Not measured: contrast of text on images, videos and gradients, and what a script adds in the browser; look at those on the page. Also FAQ data in the content that names questions the page does not show (leitvia/faq-schema, an error), and three or more headings ending with a question mark outside an FAQ (leitvia/faq-headings, a notice: the block style faq of a group makes them an FAQ). Also marks of machine-written text (leitvia/ai-tells, one notice per page, none on legal texts): always tell the person."
+			"details": "Runs the content checks (headings, alt text, link text, #anchor links, block validity, unregistered blocks, tokens, contrast, one h1 and landmarks) over published content, at most 20 posts per call in ID order. Also reports structured data of its own in the content beside the graph of Studio (leitvia/foreign-schema, with the types and the block; a Review or AggregateRating the site gives itself is an error), media of other hosts per block (leitvia/foreign-media: images, an error, as they load before consent; video, audio and iframes a warning while the consent placeholder holds them back), classic content without blocks, deprecated patterns, preset slugs missing from the active tokens, internal links that lead to no page or to the old address of a renamed post, links that lead nowhere (empty href, # without target) on the rendered page outside content and template parts, with their class (a notice when a plugin or shortcode in the content prints them or the page is not shown at its address), pages that look like legal texts without a page kind, placeholders left on legal pages (square brackets such as [Organization name] and sentences that say they are a placeholder), a page with the pattern Related news but no topic of its news (leitvia/related-news: it shows the posts with the page as hub, posts in a category or tag with the slug of the page, else the latest posts of the site), and uneven motion (leitvia/motion): leitviaMotion other than the site setting, fade and rise on one page, more than one kind of striking effect, more than 3 striking or 6 animated blocks. The first page (after 0) also returns site: an error when the site is closed to search engines outside a local or staging site, a warning when Gravity Forms loads a captcha from another host (a captcha add-on or a reCAPTCHA field), a warning for open or partly applied change packages older than a day (leitvia/stale-package), an error per header or footer part with such links and one with its menu links without a target, a warning with the IDs of images of the media library without alt text that published content uses (in its markup or as featured image), warnings for a missing imprint, contact or editorial page while there are posts, and for the latest 20 news posts without a featured image of at least 1200 px width or whose author has no biography, and for authors whose archive slug is their login. Pass next as after for the following page; next is null at the end. Also links by post ID (leitvia/query-link), Custom HTML pages and templates (leitvia/custom-render) with forms (leitvia/own-form), links of an imported post waiting for the import (a notice), and on the site leitvia/theme-missing and leitvia/sample-content. Also what a screen reader finds no name for in the rendered HTML of each page and of the header, footer and mega menu parts, whatever block, shortcode or plugin prints it: images without alt (leitvia/image-alt), links (leitvia/link-name) and buttons (leitvia/button-name) without a name, form fields without a label (leitvia/field-label), an error where the content holds them, else a warning; images of the library a block shows without alt text (a notice); and text in another language than the page names (leitvia/page-language). Not measured: contrast of text on images, videos and gradients, and what a script adds in the browser; look at those on the page. Also FAQ data in the content that names questions the page does not show (leitvia/faq-schema, an error), and three or more headings ending with a question mark outside an FAQ (leitvia/faq-headings, a notice: the block style faq of a group makes them an FAQ). Also marks of machine-written text (leitvia/ai-tells, one notice per page, none on legal texts): always tell the person. On the site also one notice with the saved templates and template parts that replace a file of the theme and differ from it (leitvia/template-override); header, footer and the empty parts of the theme are there to be filled and do not count."
 		},
 		{
 			"name": "leitvia/check-composition",
@@ -5328,7 +5328,7 @@
 				"idempotent": false,
 				"openWorldHint": false
 			},
-			"details": "Adds entries to the content model (postTypes, taxonomies, relations, settings) and keeps the others. An entry that exists is merged: the input sets its own keys and fields, fields, repeaters and supports it does not name stay, and the postTypes of a taxonomy are joined; relations and settings are replaced whole. Nothing is removed through this ability: an entry, field, repeater or supports value can only be removed by a person on the Model screen. Read the declaration with leitvia/get-content-model first. The base hash is the hash of the content model. leitvia/get-content-model returns it as hash. showInAbilities stays a decision of a person: agents may not change it, but the declaration of leitvia/get-content-model may come back whole, with its showInAbilities and the unchanged entries declared in code. A new address (slug, or the key) that a published page or another public type already has is refused: the subpages of such a page would lead to a 404. With migration true a published page may keep the base while the type moves in: each address stays with its published page until an entry of the type with that path is published, and the archive follows once no published page has the base (set that page to draft, which keeps its subpages working; trash renames its slug). keepPages false on the type hands every address to it; hideKeptPages true on a type with keepPages, also one of a building block, leaves its kept pages out of the site search in every language. languageLabels on a type or taxonomy names it per Polylang language ({\"de\": {\"label\": \"Dokumentation\"}}) for breadcrumbs, archive title and structured data. adoptedPostTypes lists post types of other plugins with show_in_rest and a screen in the admin, such as news of a news plugin or its products without pages of their own: agents then list them and change their entries (leitvia/list-content, leitvia/update-content with content, SEO and template) and their templates single-<type> and archive-<type> (leitvia/update-template), while the type stays as its plugin registered it and new entries come from that plugin; posts, pages and types of the content model are no adopted types."
+			"details": "Adds entries to the content model (postTypes, taxonomies, relations, settings) and keeps the others. An entry that exists is merged: the input sets its own keys and fields, fields, repeaters and supports it does not name stay, and the postTypes of a taxonomy are joined; relations and settings are replaced whole. Nothing is removed through this ability: an entry, field, repeater or supports value can only be removed by a person on the Model screen. Read the declaration with leitvia/get-content-model first. The base hash is the hash of the content model. leitvia/get-content-model returns it as hash. showInAbilities stays a decision of a person: agents may not change it, but the declaration of leitvia/get-content-model may come back whole, with its showInAbilities and the unchanged entries declared in code. A new address (slug, or the key) that a published page or another public type already has is refused: the subpages of such a page would lead to a 404. With migration true a published page may keep the base while the type moves in: each address stays with its published page until an entry of the type with that path is published, and the archive follows once no published page has the base (set that page to draft, which keeps its subpages working; trash renames its slug). keepPages false on the type hands every address to it; hideKeptPages true on a type with keepPages, also one of a building block, leaves its kept pages out of the site search in every language. languageLabels on a type or taxonomy names it per Polylang language ({\"de\": {\"label\": \"Dokumentation\"}}) for breadcrumbs, archive title and structured data. postLabel true on a taxonomy marks its posts: the theme Leitvia shows their terms as plain text before the title in lists and at the top of the post, such as Advertisement for a paid one. adoptedPostTypes lists post types of other plugins with show_in_rest and a screen in the admin, such as news of a news plugin or its products without pages of their own: agents then list them and change their entries (leitvia/list-content, leitvia/update-content with content, SEO and template) and their templates single-<type> and archive-<type> (leitvia/update-template), while the type stays as its plugin registered it and new entries come from that plugin; posts, pages and types of the content model are no adopted types."
 		},
 		{
 			"name": "leitvia/delete-media",
@@ -7515,6 +7515,19 @@
 						"pattern": "^\\d{4}-\\d{2}-\\d{2}([T ]\\d{2}:\\d{2}(:\\d{2})?)?$",
 						"description": "Date in the time zone of the site, YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS. Leave it out to publish now: status publish without a date takes the time of the site."
 					},
+					"modified": {
+						"description": "Time of the last change on the old site, in the form of date and not in the future. A new post keeps it, also as a draft or in a change package, until its words change. It never lies before date: then the post shows date, and report.modified says so. To publish a draft later with both, send date again with the status. A second import leaves the time of the post alone.",
+						"type": "string",
+						"pattern": "^\\d{4}-\\d{2}-\\d{2}([T ]\\d{2}:\\d{2}(:\\d{2})?)?$"
+					},
+					"comment_status": {
+						"type": "string",
+						"enum": [
+							"open",
+							"closed"
+						],
+						"description": "Whether visitors may comment; without it a new post is closed for comments, whatever the default of the site. Pingbacks and trackbacks are closed on every new post."
+					},
 					"status": {
 						"type": "string",
 						"enum": [
@@ -7627,6 +7640,11 @@
 							"alt": {
 								"type": "string",
 								"maxLength": 500
+							},
+							"caption": {
+								"type": "string",
+								"maxLength": 1000,
+								"description": "Caption of the image in the media library, such as a photo credit: text with a, em and strong. Only an image this call loads gets it; for one that is in the library already report.caption_kept names the text, and leitvia/set-alt-text sets it."
 							}
 						},
 						"required": [
@@ -7827,7 +7845,7 @@
 				"idempotent": true,
 				"openWorldHint": true
 			},
-			"details": "Imports one post, page or entry of the content model from another site for a migration: source is its old address, content its HTML. The HTML becomes core blocks; shortcodes of WPBakery and Impreza (vc_row, vc_column, vc_column_text, vc_single_image, vc_btn, us_text, us_btn and others with text) become blocks, every other shortcode leaves only its text. Only shortcodes count: those registered here, of core or of a known page builder or form plugin; any other text in square brackets stays, and inside pre and code nothing changes. Images of the source host (and of media_hosts) are loaded into the media library once, the featured image from featured_image.url too; links to the source host become paths of this site, links to an anchor (#part) stay, heading levels below the title close their gaps. A heading keeps its anchor as the attribute anchor: its id, or the id or name of an empty a right before it or in it; anchors no heading takes and links without an address are listed in report.unmapped. author takes a user ID, login or email of a user of this site; parent an ID or parent_source, the old address of an imported parent. A second call with the same source updates that post instead of creating a new one. The write follows leitvia/create-content or leitvia/update-content with their checks and autonomy. Script, style, noscript, template and form elements go with their content (report.removed counts them per tag); report lists the loaded images and everything that did not carry over. dry_run shows the block markup and the report without loading or writing anything; it refuses what the import refuses, such as a post type agents may not create. The dry run runs every check of the import and gets the rejection the import would get, with report in its data."
+			"details": "Imports one post, page or entry of the content model from another site for a migration: source is its old address, content its HTML. The HTML becomes core blocks; shortcodes of WPBakery and Impreza (vc_row, vc_column, vc_column_text, vc_single_image, vc_btn, us_text, us_btn and others with text) become blocks, every other shortcode leaves only its text. Only shortcodes count: those registered here, of core or of a known page builder or form plugin; any other text in square brackets stays, and inside pre and code nothing changes. Images of the source host (and of media_hosts) are loaded into the media library once, the featured image from featured_image.url too; links to the source host become paths of this site, links to an anchor (#part) stay, heading levels below the title close their gaps. A heading keeps its anchor as the attribute anchor: its id, or the id or name of an empty a right before it or in it; anchors no heading takes and links without an address are listed in report.unmapped. author takes a user ID, login or email of a user of this site; parent an ID or parent_source, the old address of an imported parent. A second call with the same source updates that post instead of creating a new one. The write follows leitvia/create-content or leitvia/update-content with their checks and autonomy. Script, style, noscript, template and form elements go with their content (report.removed counts them per tag); report lists the loaded images and everything that did not carry over. dry_run shows the block markup and the report without loading or writing anything; it refuses what the import refuses, such as a post type agents may not create. The dry run runs every check of the import and gets the rejection the import would get, with report in its data. featured_image.caption gives an image this call loads its caption in the media library (report.caption_kept names the ones left as they are), comment_status opens or closes the comments, and modified keeps the date of the last change on the old site for a new post."
 		},
 		{
 			"name": "leitvia/insert-section",
@@ -10127,7 +10145,7 @@
 		{
 			"name": "leitvia/list-media",
 			"label": "List media",
-			"description": "Lists the media library, newest first: ID, URL, file name, MIME type, file size, alt text, whether it was made with AI, focal point, width, height, every size of the image and hash (the base_hash for leitvia/set-alt-text). Filter by IDs (include, in their order), search text, MIME type and upload date.",
+			"description": "Lists the media library, newest first: ID, URL, file name, MIME type, file size, alt text, caption, whether it was made with AI, focal point, width, height, every size of the image and hash (the base_hash for leitvia/set-alt-text). Filter by IDs (include, in their order), search text, MIME type and upload date.",
 			"category": "leitvia",
 			"group": "read",
 			"input_schema": {
@@ -10193,7 +10211,7 @@
 				"idempotent": true,
 				"openWorldHint": false
 			},
-			"details": "Lists the media library, newest first: ID, URL, file name, MIME type, file size in bytes, alt text, whether it was made with AI (ai, see ai_generated of leitvia/add-media), focal (the focal point as \"x y\" from focal of leitvia/set-alt-text, empty for the middle), width, height, sizes (every file of the image with its size name for sizeSlug, width, height, MIME type, file size in bytes and URL, lightest first; a heavy PNG has full-webp, the whole image as WebP) and hash (the base_hash for leitvia/set-alt-text). Filter by IDs (include, in their order, for example the images of a gallery), by search text in title, caption and file name, MIME type (image, image/png or application/pdf) and uploaded after a date."
+			"details": "Lists the media library, newest first: ID, URL, file name, MIME type, file size in bytes, alt text, caption (with its links, empty for none), whether it was made with AI (ai, see ai_generated of leitvia/add-media), focal (the focal point as \"x y\" from focal of leitvia/set-alt-text, empty for the middle), width, height, sizes (every file of the image with its size name for sizeSlug, width, height, MIME type, file size in bytes and URL, lightest first; a heavy PNG has full-webp, the whole image as WebP) and hash (the base_hash for leitvia/set-alt-text). Filter by IDs (include, in their order, for example the images of a gallery), by search text in title, caption and file name, MIME type (image, image/png or application/pdf) and uploaded after a date."
 		},
 		{
 			"name": "leitvia/list-packages",
@@ -13021,6 +13039,11 @@
 						],
 						"additionalProperties": false
 					},
+					"caption": {
+						"type": "string",
+						"maxLength": 1000,
+						"description": "Without post and block only: caption of the image in the media library, text with a, em and strong; \"\" deletes it. Left out, the caption stays. With caption, alt may be left out and stays."
+					},
 					"items": {
 						"type": "array",
 						"minItems": 1,
@@ -13045,6 +13068,11 @@
 									"maxLength": 500,
 									"description": "Alt text that says what the image shows."
 								},
+								"caption": {
+									"type": "string",
+									"maxLength": 1000,
+									"description": "Without post and block only: caption of the image in the media library, text with a, em and strong; \"\" deletes it. Left out, the caption stays. With caption, alt may be left out and stays."
+								},
 								"post": {
 									"type": "integer",
 									"minimum": 1,
@@ -13062,7 +13090,6 @@
 								}
 							},
 							"required": [
-								"alt",
 								"base_hash"
 							],
 							"additionalProperties": false
@@ -13182,7 +13209,7 @@
 				"idempotent": false,
 				"openWorldHint": false
 			},
-			"details": "Sets the alt text of an image: without post and block on the attachment in the media library (base_hash of the attachment), with post and block on one image or cover block that shows it (base_hash of the post). leitvia/get-page-outline returns both hashes, for the attachment with its ID as post. Many images: items, one call and package. With post and src instead of image and block it sets the alt text of every image with that address in the post, in any block: images without an attachment ID or wp-image class in paragraphs, lists and classic content of older posts (src as it stands in the content, with or without the host of this site). The alt text check applies. ai_generated marks the image in the media library as made with AI, or takes the mark off with false. focal sets the focal point of the image in the media library (x from the left, y from the top, 0 to 1): wherever the image is cropped (an image block with an aspect ratio, the featured image, cards, image pairs, media and text, a cover without a focal point of its own) it shows this point instead of the middle; alt may then be left out. Set it for every image that is cropped: the face of a portrait, the product of a product photo. leitvia/list-media returns it as focal."
+			"details": "Sets the alt text of an image: without post and block on the attachment in the media library (base_hash of the attachment), with post and block on one image or cover block that shows it (base_hash of the post). leitvia/get-page-outline returns both hashes, for the attachment with its ID as post. Many images: items, one call and package. With post and src instead of image and block it sets the alt text of every image with that address in the post, in any block: images without an attachment ID or wp-image class in paragraphs, lists and classic content of older posts (src as it stands in the content, with or without the host of this site). The alt text check applies. ai_generated marks the image in the media library as made with AI, or takes the mark off with false. focal sets the focal point of the image in the media library (x from the left, y from the top, 0 to 1): wherever the image is cropped (an image block with an aspect ratio, the featured image, cards, image pairs, media and text, a cover without a focal point of its own) it shows this point instead of the middle; alt may then be left out. Set it for every image that is cropped: the face of a portrait, the product of a product photo. leitvia/list-media returns it as focal. caption sets the caption of the image in the media library, such as a photo credit, also in items; \"\" deletes it, and alt may then be left out. A caption is visible text: like a change to a published post it waits in a change package while the autonomy of the content asks for a person; an alt text alone counts as a correction."
 		},
 		{
 			"name": "leitvia/set-consent-providers",
@@ -15085,7 +15112,7 @@
 		{
 			"name": "leitvia/set-post-details",
 			"label": "Set post details",
-			"description": "Sets texts and choices of every single post in the theme Leitvia: date labels, the heading and source of related posts, the aspect ratio and place of the featured image on posts and pages, and whether author, reading time and author box show. Only the fields you send change; \"\" brings back the default. leitvia/get-template with template single returns the values in effect. base_hash is empty; it waits in a change package for a person.",
+			"description": "Sets texts and choices of every single post in the theme Leitvia (date labels, related posts, featured image, author with photo, dates, excerpt, tags, table of contents), of the post card, the search and category pages. Only the fields you send change; \"\" brings back the default. leitvia/get-template with template single returns the values in effect. base_hash is empty; it waits in a change package for a person.",
 			"category": "leitvia",
 			"group": "setup",
 			"input_schema": {
@@ -15169,6 +15196,129 @@
 							"hidden"
 						],
 						"description": "The box About the author below a post and a page with the template page-article: shown (the default) or hidden."
+					},
+					"updated": {
+						"type": "string",
+						"enum": [
+							"shown",
+							"hidden"
+						],
+						"description": "The date of the last update in byline and sidebar: shown (the default) or hidden. The structured data keep it."
+					},
+					"byline": {
+						"type": "string",
+						"enum": [
+							"sidebar",
+							"title"
+						],
+						"description": "Where author and dates stand on large screens: sidebar (beside the text, the default) or title (one line under the title at every width)."
+					},
+					"author_photo": {
+						"type": "string",
+						"enum": [
+							"shown",
+							"hidden"
+						],
+						"description": "The photo of the author from the media library in the byline, the box About the author and on the author page: hidden (the default) or shown. An author without a photo there shows none; nothing loads from Gravatar."
+					},
+					"comments_count": {
+						"type": "string",
+						"enum": [
+							"shown",
+							"hidden"
+						],
+						"description": "The number of comments with a link to them at the end of the byline: hidden (the default) or shown. Posts closed for comments show none."
+					},
+					"excerpt": {
+						"type": "string",
+						"enum": [
+							"shown",
+							"hidden"
+						],
+						"description": "The own excerpt under the title of a post: shown (the default) or hidden. Cards and search engines keep it."
+					},
+					"breadcrumb_title": {
+						"type": "string",
+						"enum": [
+							"shown",
+							"hidden"
+						],
+						"description": "The title of the post as the last step of its breadcrumbs: shown (the default) or hidden."
+					},
+					"tags": {
+						"type": "string",
+						"enum": [
+							"shown",
+							"hidden"
+						],
+						"description": "The tags below the text of a post: shown (the default) or hidden, such as when tags only pick posts for the start page."
+					},
+					"post_navigation": {
+						"type": "string",
+						"enum": [
+							"shown",
+							"hidden"
+						],
+						"description": "The links to the previous and next post: shown (the default) or hidden."
+					},
+					"contents": {
+						"type": "string",
+						"enum": [
+							"auto",
+							"collapsed"
+						],
+						"description": "The table of contents beside the text of a post: auto (the default, closed from 12 entries) or collapsed (one closed line above the text on small screens however short it is, always open beside the text on large ones)."
+					},
+					"contents_heading": {
+						"type": "string",
+						"maxLength": 40,
+						"description": "Name of every table of contents, such as Contents; \"\" for the default On this page."
+					},
+					"card_excerpt": {
+						"type": "string",
+						"enum": [
+							"shown",
+							"hidden"
+						],
+						"description": "The excerpt on the post card of archives, search and related posts: shown (the default) or hidden."
+					},
+					"card_date": {
+						"type": "string",
+						"enum": [
+							"shown",
+							"hidden"
+						],
+						"description": "The date on that card: shown (the default) or hidden."
+					},
+					"card_read_more": {
+						"type": "string",
+						"enum": [
+							"shown",
+							"hidden"
+						],
+						"description": "The line Continue reading on that card: shown (the default) or hidden. The title links the whole card either way."
+					},
+					"search_results": {
+						"type": "string",
+						"enum": [
+							"list",
+							"cards"
+						],
+						"description": "How the search lists its results: list (the default, without images) or cards (the post card with its image)."
+					},
+					"category_chips": {
+						"type": "string",
+						"enum": [
+							"all",
+							"children"
+						],
+						"description": "The chips on a category page: all categories (the default) or only the children of the current one; a category without children shows none."
+					},
+					"category_lead": {
+						"type": "string",
+						"maxLength": 120,
+						"pattern": "^$|^[a-z0-9_-]+:[^\\s:]+$",
+						"description": "A term as taxonomy:slug, such as format:test: its latest post in the category or below opens the category page as a large card and is left out of the list; \"\" for none (the default)."
 					},
 					"base_hash": {
 						"type": "string",
@@ -15287,7 +15437,7 @@
 				"idempotent": false,
 				"openWorldHint": false
 			},
-			"details": "Sets texts and choices of every single post in the theme Leitvia: the labels before the publish and update date in byline and sidebar, such as \"As of %s\" for the date of the last update, the heading of the related posts below the post, where they come from (categories: all categories of the post, primary: its primary category from Yoast SEO or Rank Math, else its first, tags: its tags) the aspect ratio of the featured image above the text (auto keeps the ratio of each image) and where the featured image stands on the page of its post (featured_image) and of a page (page_featured_image): top where the template has it, after_first after the first block of the content (the lead or the first section), hidden for none; one post or page takes its own with featured_image_place of leitvia/update-content. author, reading_time and author_box (shown or hidden) switch the author in byline and sidebar, the reading time in the byline and the box About the author below the text, for posts that are no articles, such as the dates of a shop; the dates stay. Only the fields you send change; \"\" brings back the default of the theme. leitvia/get-template with template single returns the values in effect as post_details. Blocks after the text or in the sidebar go into the template parts post-after-content and post-aside (leitvia/update-template-part). base_hash is empty. Like every setting it waits in a change package for a person."
+			"details": "Sets texts and choices of every single post in the theme Leitvia: the labels before the publish and update date in byline and sidebar, such as \"As of %s\" for the date of the last update, the heading of the related posts below the post, where they come from (categories: all categories of the post, primary: its primary category from Yoast SEO or Rank Math, else its first, tags: its tags) the aspect ratio of the featured image above the text (auto keeps the ratio of each image) and where the featured image stands on the page of its post (featured_image) and of a page (page_featured_image): top where the template has it, after_first after the first block of the content (the lead or the first section), hidden for none; one post or page takes its own with featured_image_place of leitvia/update-content. author, reading_time and author_box (shown or hidden) switch the author in byline and sidebar, the reading time in the byline and the box About the author below the text, for posts that are no articles, such as the dates of a shop; the dates stay. updated, byline, author_photo, comments_count, excerpt, breadcrumb_title, tags, post_navigation, contents and contents_heading shape the rest of the post, card_excerpt, card_date and card_read_more the post card of archives, search_results the search, category_chips and category_lead the category pages: use them instead of a changed template, which gets no updates of the theme any more. Only the fields you send change; \"\" brings back the default of the theme. leitvia/get-template with template single returns the values in effect as post_details. Blocks before or after the text or in the sidebar go into the template parts post-before-content, post-after-content and post-aside, blocks above the list of a category page into category-intro; all four are empty at first (leitvia/update-template-part). base_hash is empty. Like every setting it waits in a change package for a person."
 		},
 		{
 			"name": "leitvia/set-posts-page",
@@ -25289,6 +25439,16 @@
 				"status": 422,
 				"reason": null,
 				"message": "With legal request, legal_note needs a way of contact (an email address, a phone number or a link), at most 500 characters.",
+				"next_ability": [
+					""
+				],
+				"retry": "never"
+			},
+			{
+				"code": "leitvia_invalid_input",
+				"status": 422,
+				"reason": "modified",
+				"message": "modified must be a valid date and time of the site that is not in the future.",
 				"next_ability": [
 					""
 				],
